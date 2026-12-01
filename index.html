@@ -309,6 +309,8 @@ body.game-open{overflow:hidden!important;touch-action:none}
 .brand-text-only span{font-family:var(--serif);font-size:14px;font-weight:800;letter-spacing:.09em;white-space:nowrap}
 .brand-text-only small{font-size:8px;letter-spacing:.15em;color:var(--gold);font-weight:800;white-space:nowrap}
 #headerThemeBtn{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#loginBtn{min-height:44px;max-width:none;padding:0 10px;border-radius:14px;white-space:nowrap}
+.install-copy img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:var(--surface2)}
 .service-grid,.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .service-tile{min-width:0;min-height:122px;display:flex;flex-direction:column;gap:7px;padding:13px;text-decoration:none}
 .service-tile b{font-size:13px;line-height:1.3}
@@ -412,6 +414,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
    <button class="ib" id="refreshBtn" aria-label="Refresh app and check updates" title="Refresh / Check updates"><i data-ic="download"></i></button>
    <button class="ib notification-trigger" id="notificationBtn" aria-label="Notifications" title="Notifications" aria-controls="s-updates"><i data-ic="bell"></i><span id="notificationBadge" class="notification-badge" hidden>0</span></button>
    <button class="ib" id="headerThemeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><i data-ic="moon" id="headerThemeIcon"></i></button>
+   <button class="login" id="loginBtn" type="button" aria-label="Login or My Account"><i data-ic="user"></i><span>Login</span></button>
   </div>
  </div>
 </header>
@@ -480,7 +483,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
     <a class="sc" href="mailto:jaydeepsingh3631@gmail.com" data-fallback="No email app opened. Write to jaydeepsingh3631@gmail.com"><span class="bi"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Email logo" loading="lazy"></span><span><b>Email</b><small>Get in touch</small></span></a>
    </div>
   </div>
-  <div class="sec"><div class="card row" style="justify-content:space-between"><div class="install-copy"><img src="./profile.jpg" alt="Jaydeep Singh app icon" onerror="this.onerror=null;this.src='./assets/profile-placeholder.svg'"><span><b>Install this app</b><small class="muted">Add it to your home screen.</small></span></div><button class="btn primary" id="installBtn"><i data-ic="download"></i><span>Install app</span></button></div></div>
+  <div class="sec"><div class="card row" style="justify-content:space-between"><div class="install-copy"><img src="./assets/icon-192.png" alt="Jaydeep Singh app icon" onerror="this.onerror=null;this.src='./assets/icon-512.png'"><span><b>Install this app</b><small class="muted">Add it to your home screen.</small></span></div><button class="btn primary" id="installBtn"><i data-ic="download"></i><span>Install app</span></button></div></div>
  </section>
 
  <!-- BOOKS -->
@@ -1553,11 +1556,13 @@ let activeCalc=null;
 $("#tChips").innerHTML=CALC_TOOLS.map((t,i)=>`<button class="chip ${i===0?"active":""}" data-t="${t[0]}">${t[1]}</button>`).join("");
 function openTool(k){
  if(!TOOLS.some(t=>t[0]===k))return;
+ const requested=k;if(k==="lib")k="pgen";
  $$("#tChips .chip").forEach(c=>c.classList.toggle("active",c.dataset.t===k));
  $$(".tp").forEach(p=>p.hidden=p.id!=="t-"+k);
  $("#toolsHeading").textContent=(TOOLS.find(t=>t[0]===k)||["","Calculator"])[1];
  $("#tChips").hidden=!CALC_TOOLS.some(t=>t[0]===k);
  activeCalc=k==="calc"?CALC1:k==="sci"?CALC2:null;
+ if(requested==="lib")requestAnimationFrame(()=>$("#t-lib")?.scrollIntoView({behavior:"smooth",block:"start"}));
 }
 $("#tChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)openTool(b.dataset.t)});
 function panel(k,html){const d=document.createElement("div");d.className="card tp stack";d.id="t-"+k;d.style.marginTop="12px";d.hidden=k!=="calc";d.innerHTML=html;$("#toolPanels").appendChild(d)}
@@ -1905,6 +1910,14 @@ $("#libC").addEventListener("change",e=>{Lb.c=e.target.value;Lb.n=12;renderLib()
 $("#libMore").addEventListener("click",()=>{Lb.n+=12;renderLib()});
 $("#libList").addEventListener("click",e=>{const c=e.target.closest("[data-lc]"),s=e.target.closest("[data-ls]");if(c)copyText(LIBS[Lb.d][+c.dataset.lc].p);if(s)savePrompt(LIBS[Lb.d][+s.dataset.ls].p)});
 renderLib();
+// Embed the prompt library directly inside Prompt Generator, rather than as a separate tool panel.
+(function(){
+ const generator=$("#t-pgen"),library=$("#t-lib");
+ if(!generator||!library)return;
+ library.classList.remove("tp");library.hidden=false;library.style.marginTop="18px";
+ const heading=document.createElement("div");heading.className="sec-h";heading.innerHTML='<div><h3>Prompt Library</h3><p class="muted small">Browse, search, copy and save ready-made prompts</p></div>';
+ generator.appendChild(heading);generator.appendChild(library);
+})();
 
 /* ---- AI & editing apps (external links) ---- */
 const LNK=`chat|ChatGPT|https://chatgpt.com/|Explain concepts, solve problems, plan study and write.
@@ -2275,26 +2288,30 @@ $("#notificationPublishForm").addEventListener("submit",async e=>{
  }catch(err){adminStatus("notificationStatus",err.message||"Could not publish notification.",true)}
 });
 
-// Notification bell: open the Updates screen immediately and fetch the latest announcements.
+// Notification bell: open Updates and load fresh announcements when possible.
 async function loadNotificationsScreen(){
  const box=$("#liveNotifications");
  if(box)box.innerHTML='<div class="empty">Loading notifications…</div>';
- if(!authClient){if(box)box.innerHTML='<div class="empty">Notifications are not connected yet. Check your internet connection and try again.</div>';return}
+ // Auth client is initialized shortly after page load; allow that startup to finish.
+ for(let i=0;!authClient&&i<12;i++)await new Promise(resolve=>setTimeout(resolve,250));
+ if(!authClient){
+  if(box)box.innerHTML=studyDocsCache.length?"":'<div class="empty">Notifications could not connect. Check your internet connection and try again.</div>';
+  if(box&&studyDocsCache.length)renderNotifications();
+  return;
+ }
  const loaded=await loadStudentStudyDocs();
- if(!loaded){if(box)box.innerHTML='<div class="empty">Could not load notifications. Please check your internet connection and tap the bell again.</div>';return}
+ if(!loaded){
+  if(box){if(studyDocsCache.length)renderNotifications();else box.innerHTML='<div class="empty">Could not load notifications. Please check your internet connection and tap the bell again.</div>';}
+  return;
+ }
  renderNotifications();
  markNotificationsRead();
  renderNotifications();
 }
 $("#notificationBtn")?.addEventListener("click",()=>{
- show("updates");
- if(location.hash!=="#updates"){
-  saveCurrentScroll();
-  history.replaceState({...history.state,jdScroll:0},"",location.pathname+location.search+"#updates");
- }
+ if(location.hash!=="#updates")go("updates");else show("updates");
  loadNotificationsScreen();
 });
-window.addEventListener("hashchange",()=>{route();if(location.hash==="#updates"&&document.activeElement?.id!=="notificationBtn")loadNotificationsScreen()});
 // Check for newly published admin announcements periodically while the page is active.
 setInterval(()=>{if(!document.hidden&&authClient&&typeof loadStudentStudyDocs==="function")loadStudentStudyDocs()},45000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&authClient&&typeof loadStudentStudyDocs==="function")loadStudentStudyDocs()});
@@ -2322,44 +2339,50 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
  window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").then(reg=>{reg.update().catch(()=>{});reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)toast("New app version ready. Tap Update to apply.")})})}).catch(err=>console.warn("Service worker registration failed:",err))});
 }
 const refreshApp=async()=>{
- const b=document.getElementById("refreshBtn");
- if(b){b.disabled=true;b.style.opacity=".6";b.setAttribute("aria-busy","true")}
- toast("Checking for updates…");
+ const b=$("#refreshBtn");if(b){b.disabled=true;b.setAttribute("aria-busy","true");b.style.opacity=".6"}
+ toast("Checking for app updates…");
  try{
+  let activated=false;
   if("serviceWorker" in navigator){
    const reg=await navigator.serviceWorker.getRegistration();
    if(reg){
-    await reg.update();
-    if(reg.waiting){
-     refreshing=true;
-     reg.waiting.postMessage({type:"SKIP_WAITING"});
-     setTimeout(()=>{if(refreshing){refreshing=false;location.reload()}},1800);
-     return;
+    try{await reg.update()}catch(e){console.warn("Service worker update check:",e)}
+    let worker=reg.waiting;
+    if(!worker&&reg.installing){
+     await new Promise(resolve=>{const w=reg.installing;const done=()=>{if(["installed","activated","redundant"].includes(w.state))resolve()};w.addEventListener("statechange",done);done();setTimeout(resolve,4500)});
+     worker=reg.waiting;
     }
-    if(reg.installing){
-     const worker=reg.installing;
-     await new Promise(resolve=>{
-      const done=()=>{if(worker.state==="installed"||worker.state==="activated"||worker.state==="redundant")resolve()};
-      worker.addEventListener("statechange",done);done();
-      setTimeout(resolve,5000);
-     });
-     const fresh=await navigator.serviceWorker.getRegistration();
-     if(fresh?.waiting){refreshing=true;fresh.waiting.postMessage({type:"SKIP_WAITING"});setTimeout(()=>{if(refreshing){refreshing=false;location.reload()}},1800);return;}
+    if(worker){
+     refreshing=true;
+     const onController=()=>{activated=true};
+     navigator.serviceWorker.addEventListener("controllerchange",onController,{once:true});
+     worker.postMessage({type:"SKIP_WAITING"});
+     await new Promise(resolve=>setTimeout(resolve,1600));
+     if(!activated){refreshing=false;navigator.serviceWorker.removeEventListener("controllerchange",onController)}
     }
    }
   }
-  if(typeof loadStudentStudyDocs==="function"&&authClient)await loadStudentStudyDocs();
-  toast("Update check complete. Reloading latest version…");
-  setTimeout(()=>location.reload(),500);
+  // Clear stale PWA caches before navigating so a cache-first worker cannot keep serving old HTML.
+  toast("Refreshing the latest app files…");
+  if("serviceWorker" in navigator){
+   const regs=await navigator.serviceWorker.getRegistrations().catch(()=>[]);
+   await Promise.all(regs.map(r=>r.unregister().catch(()=>false)));
+  }
+  if("caches" in window){
+   const keys=await caches.keys().catch(()=>[]);
+   await Promise.all(keys.map(k=>caches.delete(k).catch(()=>false)));
+  }
+  const url=new URL(location.href);url.searchParams.set("app_refresh",String(Date.now()));
+  location.replace(url.toString());
  }catch(e){
   console.warn("App update check failed:",e);
-  toast("Update check failed. Reloading the app…");
-  setTimeout(()=>location.reload(),700);
+  toast("Update check failed. Reloading app…");
+  setTimeout(()=>location.reload(),500);
  }finally{
-  setTimeout(()=>{if(b){b.disabled=false;b.style.opacity="";b.removeAttribute("aria-busy")}},5500);
+  setTimeout(()=>{if(b){b.disabled=false;b.style.opacity="";b.removeAttribute("aria-busy")}},5000);
  }
 };
-document.getElementById("refreshBtn")?.addEventListener("click",refreshApp);
+$("#refreshBtn")?.addEventListener("click",refreshApp);
 /* On Android, open known services in their installed app; falls back to the website if the app is missing. */
 (function(){
  const routes=[["instagram.com","com.instagram.android"],["youtube.com","com.google.android.youtube"],["youtu.be","com.google.android.youtube"],["wa.me","com.whatsapp"],["amzn.in","in.amazon.mShop.android.shopping"],["amazon.in","in.amazon.mShop.android.shopping"],["play.google.com","com.android.vending"],["chatgpt.com","com.openai.chatgpt"],["capcut.com","com.lemon.lvoverseas"],["canva.com","com.canva.editor"],["gemini.google.com","com.google.android.apps.bard"]];
