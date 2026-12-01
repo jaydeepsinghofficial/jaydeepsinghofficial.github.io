@@ -2062,7 +2062,14 @@ function renderAuth(){
 function setAuthUser(u){
  authUser=u||null;
  const n=u?(u.email?u.email.split("@")[0]:"Account"):"Login";
- $("#loginLabel").textContent=n;$("#dLogin").lastChild.textContent=u?"My account ("+n+")":"Login / My Account";
+ // Header variants differ between desktop/mobile; update only elements that exist.
+ const loginLabel=$("#loginLabel");if(loginLabel)loginLabel.textContent=n;
+ const desktopLogin=$("#dLogin");if(desktopLogin){
+  const label=desktopLogin.querySelector(".login-label")||desktopLogin.querySelector("span");
+  if(label)label.textContent=u?"My account ("+n+")":"Login / My Account";
+  else {const icon=desktopLogin.querySelector("i");if(icon){let textNode=Array.from(desktopLogin.childNodes).find(node=>node.nodeType===Node.TEXT_NODE);if(textNode)textNode.textContent=" "+(u?"My account ("+n+")":"Login / My Account");else desktopLogin.append(document.createTextNode(" "+(u?"My account ("+n+")":"Login / My Account")));} }
+ }
+ const mobileLogin=$("#loginBtn");if(mobileLogin){const label=mobileLogin.querySelector("span");if(label)label.textContent=u?"My Account":"Login";mobileLogin.setAttribute("aria-label",u?"My Account":"Login or My Account");}
  renderAuth();syncAdminAccess();
 }
 function openAuth(){closeDrawer();authMsg(authUser?"You are signed in.":"Use the email registered with your account.");renderAuth();$("#authOverlay").classList.add("open");document.body.style.overflow="hidden"}
