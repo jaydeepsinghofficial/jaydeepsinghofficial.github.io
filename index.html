@@ -15,11 +15,12 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <title>Jaydeep Singh | Author · Mentor · Creator</title>
 <script>
-(function(){try{var p=localStorage.getItem('jd-theme')||'light';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();
+(function(){try{var p=localStorage.getItem('jd-theme')||'light';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=p==='comfort'?'comfort':(d?'dark':'light');}catch(e){}})();
 </script>
 <style>
 :root{--bg:#fbfaf6;--surface:#fff;--surface2:#f2f0e8;--ink:#14201a;--muted:#5b675f;--line:#e3e0d4;--brand:#0b5d3b;--on-brand:#fff;--soft:#e4f1ea;--gold:#a8812c;--goldsoft:#f6eed8;--bad:#b3261e;--ok:#1b7f4d;--sh:0 10px 30px rgba(20,32,26,.08);--r:20px;--serif:Georgia,"Times New Roman",serif}
 [data-theme=dark]{--bg:#0b120e;--surface:#121c16;--surface2:#18251d;--ink:#eef3ef;--muted:#9eaea4;--line:#24352b;--brand:#3fb27f;--on-brand:#04130b;--soft:#14301f;--gold:#d6b45f;--goldsoft:#2b2513;--bad:#ff8a80;--ok:#6fdca5;--sh:0 10px 30px rgba(0,0,0,.45)}
+[data-theme=comfort]{--bg:#e9e6dc;--surface:#f4f1e8;--surface2:#e2ded2;--ink:#34382f;--muted:#686b60;--line:#d1cdbf;--brand:#667b68;--on-brand:#fff;--soft:#dce4d8;--gold:#927b4d;--goldsoft:#e9e1ce;--bad:#a65d55;--ok:#55785c;--sh:0 8px 24px rgba(48,52,43,.08)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:76px;min-height:100%;overscroll-behavior-y:contain}
 html,body{touch-action:pan-x pan-y; -webkit-text-size-adjust:100%;} body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:clip;overflow-y:auto;min-height:100%;overscroll-behavior-y:contain;padding-bottom:calc(70px + env(safe-area-inset-bottom));transition:background .25s,color .25s}
@@ -328,17 +329,47 @@ body.game-open{overflow:hidden!important;touch-action:none}
 @media(max-width:420px){.service-grid,.exam-grid{gap:8px}.service-tile{padding:11px;min-height:118px}.service-tile b{font-size:12px}.brand-mark-only{margin-left:auto;margin-right:auto}}
 
 
-/* Admin CMS and personal diary */
-.admin-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.admin-upload-grid>form,.admin-upload-grid>.card{margin:0!important;min-width:0;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.045)}
-.admin-upload-grid>form h3{display:flex;align-items:center;gap:9px;font-size:17px}
-.admin-upload-grid>form h3:before{content:"";width:8px;height:25px;border-radius:8px;background:var(--brand);display:inline-block}
-.diary-shell{background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 45px rgba(0,0,0,.08);padding:18px}
-.diary-top{display:flex;justify-content:space-between;gap:8px;color:var(--brand);font-size:10px;font-weight:900;letter-spacing:.16em}
-.diary-title{font-size:18px!important;font-weight:800!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;padding:12px 2px!important}
-.diary-paper{min-height:210px!important;line-height:1.9!important;font-family:Georgia,serif!important;background:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,var(--line) 31px)!important;border:0!important;border-radius:0!important;padding:8px 4px!important;resize:vertical}
-.diary-entry{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface)}
-@media(max-width:700px){.admin-upload-grid{grid-template-columns:1fr}}
+/* Admin CMS: separate dashboard cards + My Orbit personal journal */
+.admin-upload-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:16px}
+.admin-upload-grid[hidden]{display:none!important}
+.admin-upload-grid>.admin-module{display:flex;flex-direction:column;gap:11px;min-width:0;margin:0!important;padding:18px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--surface)!important;box-shadow:0 10px 28px rgba(0,0,0,.07)!important;position:relative;overflow:hidden}
+.admin-module:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--module-accent,var(--brand))}
+.admin-module-head{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.admin-module-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:14px;background:var(--surface2);font-size:21px}
+.admin-module-head h3{margin:0;font-size:16px;line-height:1.25}.admin-module-head p{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
+.admin-module .field{max-width:100%}.admin-module .admin-module-content{display:flex;flex-direction:column;gap:10px;min-width:0}.admin-module-wide{grid-column:1/-1}
+.admin-module:not(.open)>:not(.admin-module-head){display:none!important}.admin-module-head{cursor:pointer}.admin-module.open{grid-column:1/-1}
+.admin-module-test{--module-accent:#8b6be8}.admin-module-pdf{--module-accent:#d45b5b}.admin-module-notes{--module-accent:#d69b36}.admin-module-video{--module-accent:#4e9c83}.admin-module-notify{--module-accent:#648edb}.admin-module-published{--module-accent:#89939e}
+/* MY ORBIT — a private, star-map inspired journal */
+.orbit-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:22px;background:radial-gradient(circle at 82% 15%,rgba(135,157,255,.30),transparent 22%),radial-gradient(circle at 12% 100%,rgba(211,153,255,.20),transparent 28%),linear-gradient(135deg,#11182d 0%,#222c4d 52%,#3b315d 100%);color:#fff;box-shadow:0 18px 42px rgba(16,20,42,.24)}
+.orbit-hero:before,.orbit-hero:after{content:"✦　·　✧　　 ·　✦";position:absolute;color:rgba(255,255,255,.42);font-size:16px;letter-spacing:12px;pointer-events:none}.orbit-hero:before{top:14px;right:12px}.orbit-hero:after{bottom:12px;left:28%;font-size:11px}
+.orbit-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.orbit-kicker{font-size:10px;font-weight:900;letter-spacing:.18em;color:#c9c9ff}.orbit-hero h2{font-family:var(--serif);font-size:27px;margin:7px 0 4px;letter-spacing:.01em}.orbit-hero p{font-size:12px;line-height:1.55;color:#d9def3;margin:0;max-width:390px}.orbit-moon{width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff4cf,#c5b8ff 54%,#7d79b9 100%);box-shadow:0 0 0 8px rgba(255,255,255,.06),0 0 35px rgba(190,177,255,.45)}
+.orbit-stats{display:flex;gap:8px;margin-top:17px;position:relative;z-index:1}.orbit-stat{padding:8px 11px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08);font-size:10px;color:#e5e8ff}.orbit-stat b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+.orbit-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;margin-top:15px;align-items:start}.orbit-editor{border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:17px;box-shadow:0 12px 30px rgba(0,0,0,.06);min-width:0}.orbit-editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.orbit-editor-head h3{margin:0;font-size:16px}.orbit-date{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.08em}
+.orbit-label{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin:13px 0 8px}.orbit-moods{display:flex;gap:7px;flex-wrap:wrap}.orbit-mood{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--text);cursor:pointer;transition:.18s}.orbit-mood[aria-pressed="true"]{border-color:#8b7ce8;background:rgba(139,124,232,.14);box-shadow:0 0 0 2px rgba(139,124,232,.12)}.orbit-mood span{font-size:18px;display:block;margin-bottom:2px}.orbit-categories{display:flex;gap:7px;flex-wrap:wrap}.orbit-category{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer}.orbit-category.active{background:#292b50;color:#fff;border-color:#292b50}
+.orbit-prompt{border:1px dashed rgba(139,124,232,.55);background:rgba(139,124,232,.07);border-radius:15px;padding:11px 12px;color:var(--text);font-size:12px;line-height:1.5;margin:12px 0}.orbit-prompt button{border:0;background:none;color:#8b7ce8;font-weight:900;float:right;cursor:pointer}.orbit-title{font-weight:800!important;font-size:17px!important;border-radius:12px!important}.orbit-writing{min-height:190px!important;line-height:1.85!important;border-radius:15px!important;background:var(--surface2)!important;resize:vertical!important}.orbit-save-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.orbit-private{font-size:10px;color:var(--muted)}
+.orbit-side{display:flex;flex-direction:column;gap:11px}.orbit-side-card{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:14px}.orbit-side-card h3{font-size:13px;margin:0 0 10px}.orbit-quote{font-family:var(--serif);font-size:15px;line-height:1.45;color:var(--text)}.orbit-side-card p{font-size:11px;line-height:1.5;color:var(--muted);margin:7px 0 0}.orbit-mini-action{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:13px;padding:10px;margin-top:7px;color:var(--text);font-size:11px;cursor:pointer}
+.orbit-entries-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.orbit-search{max-width:220px!important}.orbit-entry{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--surface);box-shadow:0 5px 16px rgba(0,0,0,.04)}.orbit-entry-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:10px}.orbit-tag{padding:4px 8px;border-radius:999px;background:var(--surface2);font-weight:800}.orbit-entry h4{margin:9px 0 5px;font-size:14px}.orbit-entry p{white-space:pre-wrap;line-height:1.65;margin:0 0 10px;font-size:12px;color:var(--text)}
+@media(max-width:700px){.admin-upload-grid{grid-template-columns:1fr}.admin-module-wide{grid-column:auto}.orbit-layout{grid-template-columns:1fr}.orbit-side{display:grid;grid-template-columns:1fr 1fr}.orbit-hero h2{font-size:23px}.orbit-moon{width:52px;height:52px;flex-basis:52px}.orbit-stats{flex-wrap:wrap}.orbit-save-row{align-items:flex-start;flex-direction:column}.orbit-search{max-width:100%!important;width:100%}}
+
+
+/* Jaayu AI floating assistant */
+#jaayuFab{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:9990;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 25%,#b8a7ff,#7655dc 48%,#35206f 100%);box-shadow:0 8px 26px rgba(89,62,180,.42),0 0 0 5px rgba(139,111,230,.13);border:1px solid rgba(255,255,255,.55);transition:transform .2s,box-shadow .2s}
+#jaayuFab:before{content:"";position:absolute;inset:-5px;border:1px solid rgba(151,126,255,.55);border-radius:50%;animation:jaayuPulse 2.4s ease-out infinite}
+#jaayuFab:active{transform:scale(.94)}#jaayuFab svg{width:29px;height:29px;position:relative;z-index:1}
+#jaayuFab .jaayu-fab-label{position:absolute;right:70px;white-space:nowrap;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;box-shadow:var(--sh)}
+@keyframes jaayuPulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+#jaayuPanel{position:fixed;right:18px;bottom:calc(162px + env(safe-area-inset-bottom));z-index:9991;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 190px));min-height:390px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 70px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:jaayuOpen .18s ease-out}
+#jaayuPanel.fullscreen{inset:10px!important;right:10px!important;bottom:10px!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;border-radius:18px!important;z-index:10002!important}#jaayuPanel[hidden]{display:none!important}@keyframes jaayuOpen{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.jaayu-head{padding:15px 16px;background:radial-gradient(circle at 90% 0,rgba(184,167,255,.32),transparent 35%),linear-gradient(135deg,#171b36,#39276c);color:#fff;display:flex;align-items:center;gap:11px;flex:none}
+.jaayu-avatar{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#bcaeff,#7556d8);box-shadow:0 5px 18px rgba(0,0,0,.2);font-size:23px}
+.jaayu-head-copy{flex:1;min-width:0}.jaayu-head-copy b{display:block;font-size:16px}.jaayu-head-copy span{font-size:10px;color:#d8d0ff}.jaayu-close{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-size:21px;display:grid;place-items:center}
+#jaayuMessages{padding:15px;display:flex;flex-direction:column;gap:11px;overflow:auto;flex:1;background:var(--bg);overscroll-behavior:contain}
+.jaayu-welcome{padding:16px;border-radius:19px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}.jaayu-welcome .eyebrow{color:#8b70df}.jaayu-welcome h3{font-size:21px;margin:5px 0}.jaayu-welcome p{font-size:12px;color:var(--muted);line-height:1.55}
+.jaayu-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.jaayu-suggestion{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 10px;border-radius:999px;font-size:11px;text-align:left}
+.jaayu-msg{max-width:88%;padding:10px 12px;border-radius:16px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.jaayu-msg.user{align-self:flex-end;background:#7153c9;color:#fff;border-bottom-right-radius:5px}.jaayu-msg.assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}.jaayu-msg.status{align-self:center;max-width:100%;font-size:10px;color:var(--muted);background:transparent;text-align:center}
+.jaayu-compose{padding:11px;display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--line);background:var(--surface);flex:none}.jaayu-compose textarea{flex:1;min-width:0;max-height:100px;min-height:43px;resize:none;border:1px solid var(--line);background:var(--surface2);border-radius:15px;padding:11px 12px;font-size:13px;outline:none}.jaayu-compose textarea:focus{border-color:#8b70df}.jaayu-send{width:43px;height:43px;flex:none;border-radius:14px;background:#7153c9;color:#fff;display:grid;place-items:center}.jaayu-send:disabled{opacity:.5;cursor:wait}.jaayu-foot{text-align:center;font-size:9px;color:var(--muted);padding:0 8px 8px;background:var(--surface)}
+@media(max-width:520px){#jaayuFab{right:14px;bottom:calc(82px + env(safe-area-inset-bottom));width:56px;height:56px}#jaayuPanel{right:10px;bottom:calc(148px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(70dvh,590px);min-height:360px;border-radius:22px}}
 
 </style>
 </head>
@@ -349,6 +380,10 @@ body.game-open{overflow:hidden!important;touch-action:none}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></symbol>
 <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="i-diary" viewBox="0 0 24 24"><path d="M6 3h13v18H6zM6 7H3M6 12H3M6 17H3M10 8h5"/></symbol>
+<symbol id="i-practice" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M8 16h3M14 13l1.5 1.5L19 11"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4"/><path d="M12 13v4M8 21h8M10 17h4"/></symbol>
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></symbol>
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></symbol>
@@ -391,33 +426,23 @@ body.game-open{overflow:hidden!important;touch-action:none}
 
 <!-- SIDE MENU: opens from the LEFT -->
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
- <div class="d-head"><img src="./profile.jpg" alt="" onerror="this.onerror=null;this.src='./assets/profile-placeholder.svg'"><div><b>Jaydeep Singh</b><small>AUTHOR · MENTOR · CREATOR</small></div></div>
- <div class="d-label">EXPLORE</div>
+ <div class="d-label">MENU</div>
  <button class="d-link" data-go="home" data-nav="home"><i data-ic="home"></i>Home</button>
- <button class="d-link" data-go="books" data-nav="books"><i data-ic="book"></i>Books</button>
- <button class="d-link" data-go="learning" data-nav="learning"><i data-ic="cap"></i>Learning · Class 1–12</button>
- <button class="d-link" data-go="compete" data-nav="compete"><i data-ic="trophy"></i>Competitive Exams</button>
- <button class="d-link" data-go="videos" data-nav="videos"><i data-ic="video"></i>Videos &amp; YouTube</button>
- <button class="d-link" data-go="design" data-nav="design"><i data-ic="palette"></i>Design &amp; Creative</button>
- <button class="d-link" data-go="projects" data-nav="projects"><i data-ic="code"></i>Projects</button>
- <button class="d-link" data-go="updates" data-nav="updates"><i data-ic="bell"></i>Updates</button>
- <button class="d-link" data-go="services" data-nav="services"><i data-ic="brief"></i>Services</button>
- <div class="d-label">AI &amp; TOOLS</div>
- <button class="d-link" data-go="ai" data-nav="ai"><i data-ic="sparkle"></i>AI Creator Studio</button>
- <button class="d-link" data-go="tools" data-nav="tools"><i data-ic="tools"></i>Calculators &amp; Tools</button>
- <button class="d-link" data-go="tools" data-tool="pgen"><i data-ic="wand"></i>Prompt Generator</button>
- <button class="d-link" data-go="tools" data-tool="lib"><i data-ic="copy"></i>Prompt Library (200+)</button>
- <button class="d-link" data-go="aiapps" data-nav="aiapps"><i data-ic="ext"></i>AI &amp; Apps</button>
- <button class="d-link" data-go="stopwatch" data-nav="stopwatch"><i data-ic="timer"></i>Study Stopwatch<span class="dot" id="swDot" hidden></span></button>
- <button class="d-link" data-go="diary" data-nav="diary"><i data-ic="book"></i>Personal Diary</button>
- <div class="d-label">APP</div>
-  <button class="d-link" data-go="admin" id="adminMenuLink" hidden><i data-ic="upload"></i>Admin · Upload Content</button>
- <button class="d-link" id="dTheme"><i data-ic="moon" id="dThemeIc"></i><span>Dark mode</span><span class="end" id="dThemeState">OFF</span></button>
+ <button class="d-link" id="dTheme"><i data-ic="moon" id="dThemeIc"></i><span>Dark Mode</span><span class="end" id="dThemeState">OFF</span></button>
+ <button class="d-link" data-go="diary" data-nav="diary"><i data-ic="diary"></i>Personal Diary</button>
+ <button class="d-link" data-go="learning" data-start-tab="myl"><i data-ic="chart"></i>My Progress</button>
+ <button class="d-link" data-go="learning" data-start-tab="practice"><i data-ic="practice"></i>Daily Practice</button>
+ <button class="d-link" data-go="learning" data-start-tab="classes"><i data-ic="cap"></i>Class 1–12</button>
+ <button class="d-link" data-go="compete" data-nav="compete"><i data-ic="trophy"></i>Competitive Exam</button>
+ <button class="d-link" data-go="ai" data-nav="ai"><i data-ic="sparkle"></i>AI Studio</button>
+ <button class="d-link" data-go="tools" data-nav="tools"><i data-ic="tools"></i>Calculator</button>
+ <button class="d-link" data-go="books" data-nav="books"><i data-ic="book"></i>Jaydeep Books</button>
  <button class="d-link" data-go="settings" data-nav="settings"><i data-ic="settings"></i>Settings</button>
  <button class="d-link" data-go="about" data-nav="about"><i data-ic="info"></i>About Jaydeep</button>
- <button class="d-link" data-go="contact" data-nav="contact"><i data-ic="mail"></i>Contact &amp; Social</button>
- <button class="d-link" id="dLogin"><i data-ic="user"></i>Login / My Account</button>
- <button class="d-link" id="dInstall"><i data-ic="download"></i><span id="dInstallLabel">Install app</span><span class="end" id="dInstalledMark" hidden>✓</span></button>
+ <button class="d-link" id="dLogin"><i data-ic="user"></i><span class="login-label">Login and Logout</span></button>
+ <button class="d-link" id="dInstall"><i data-ic="download"></i><span id="dInstallLabel">Install App</span><span class="end" id="dInstalledMark" hidden>✓</span></button>
+ <button class="d-link" data-go="contact" data-nav="contact"><i data-ic="mail"></i>Contact and Social</button>
+ <button class="d-link" data-go="admin" id="adminMenuLink" hidden><i data-ic="upload"></i>Admin Workspace</button>
 </aside>
 
 <header class="top">
@@ -465,7 +490,10 @@ body.game-open{overflow:hidden!important;touch-action:none}
      </article>
     </div>
    </div>
-   
+  </div>
+  <div class="grid2" style="margin-top:12px">
+   <button class="card row" style="align-items:center;text-align:left" data-go="stopwatch"><span class="tile-icon">⏱️</span><b>Study Stopwatch</b><span class="dot" id="swDot" hidden></span></button>
+   <button class="card row" style="align-items:center;text-align:left" data-go="diary"><span class="tile-icon">📖</span><b>Personal Diary</b></button>
   </div>
   <div class="sec" id="exploreSection">
    <div class="sec-h"><div><h2>Explore</h2><p>Quick access</p></div></div>
@@ -493,8 +521,8 @@ body.game-open{overflow:hidden!important;touch-action:none}
    <div class="sg">
     <a class="sc" href="intent://www.instagram.com/jaydeepsingh._/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2Fjaydeepsingh._%2F;end"><span class="bi"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.3' cy='1.05' r='1.3'%3E%3Cstop offset='.05' stop-color='%23fdd835'/%3E%3Cstop offset='.45' stop-color='%23ff543e'/%3E%3Cstop offset='1' stop-color='%23c837ab'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Crect x='5' y='5' width='14' height='14' rx='4.2' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3Ccircle cx='12' cy='12' r='3.3' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3Ccircle cx='16.3' cy='7.7' r='1' fill='%23fff'/%3E%3C/svg%3E" alt="Instagram logo" loading="lazy"></span><span><b>Instagram</b><small>Follow the journey</small></span></a>
     <a class="sc" href="intent://www.youtube.com/@Jaydeepzx#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fwww.youtube.com%2F%40Jaydeepzx;end"><span class="bi"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='4.5' width='22' height='15' rx='4.5' fill='%23FF0000'/%3E%3Cpath d='M10 9v6l5.2-3z' fill='%23fff'/%3E%3C/svg%3E" alt="YouTube logo" loading="lazy"></span><span><b>YouTube</b><small>Watch videos</small></span></a>
-    <a class="sc" href="intent://send?phone=919525572534#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fwa.me%2F919525572534;end" data-fallback="WhatsApp did not open. Please install WhatsApp or try again."><span class="bi"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp logo" loading="lazy"></span><span><b>WhatsApp</b><small>Message directly</small></span></a>
-    <a class="sc" href="mailto:jaydeepsingh3631@gmail.com" data-fallback="No email app opened. Write to jaydeepsingh3631@gmail.com"><span class="bi"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Email logo" loading="lazy"></span><span><b>Email</b><small>Get in touch</small></span></a>
+    <a class="sc" href="intent://send?phone=919525572534#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fwa.me%2F919525572534;end" data-fallback="WhatsApp did not open. Please install WhatsApp or try again."><span class="bi"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp logo" width="26" height="26" loading="lazy"></span><span><b>WhatsApp</b><small>Message directly</small></span></a>
+    <a class="sc" href="mailto:jaydeepsingh3631@gmail.com" data-fallback="No email app opened. Write to jaydeepsingh3631@gmail.com"><span class="bi"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Email logo" width="26" height="26" loading="lazy"></span><span><b>Email</b><small>Get in touch</small></span></a>
    </div>
   </div>
   <div class="sec"><div class="card row" style="justify-content:space-between"><div class="install-copy"><img src="./assets/icon-192.png" alt="Jaydeep Singh app icon" onerror="this.onerror=null;this.src='./assets/icon-512.png'"><span><b>Install this app</b><small class="muted">Add it to your home screen.</small></span></div><button class="btn primary" id="installBtn"><i data-ic="download"></i><span>Install app</span></button></div></div>
@@ -522,8 +550,8 @@ body.game-open{overflow:hidden!important;touch-action:none}
    <article class="book-panel">
     <article class="card book">
      <img class="cover" src="./hindi-book-cover.jpg" alt="नियति की गूंज Hindi book cover" loading="lazy" onerror="this.onerror=null;this.src='./hindi-book-cover-placeholder.svg'">
-     <div><span class="tag green">हिंदी संस्करण · 12 नवंबर</span><h3>नियति की गूँज</h3><p class="muted small">Echoes of Destiny — The Untold Story of Our Generation</p>
-      <div class="meta"><span class="pill">By Jaydeep Singh</span><span class="pill">MRP ₹173</span><span class="pill">हिंदी संस्करण</span></div></div>
+     <div><span class="tag green">Hindi Edition</span><h3>नियति की गूँज</h3><p class="muted small">Echoes of Destiny — The Untold Story of Our Generation</p>
+      <div class="meta"><span class="pill">By Jaydeep Singh</span><span class="pill">MRP ₹173</span><span class="pill">Hindi Edition</span></div></div>
     </article>
     <div class="card stack book-details">
      <p class="muted">Echoes of Destiny का हिंदी संस्करण — अब Amazon और Flipkart पर उपलब्ध।</p>
@@ -647,16 +675,30 @@ body.game-open{overflow:hidden!important;touch-action:none}
   </div>
  </section>
 
- <!-- PERSONAL DIARY -->
+ <!-- PERSONAL DIARY / MY ORBIT -->
  <section class="screen" id="s-diary">
-  <div class="page-h"><div class="eyebrow">My private space</div><h1>Personal Diary</h1><p>Write thoughts, class notes, reminders or anything you want to remember.</p></div>
-  <div class="diary-shell card stack">
-   <div class="diary-top"><span>✦ MY LITTLE CORNER</span><span id="diaryDate"></span></div>
-   <input class="field diary-title" id="diaryTitle" maxlength="100" placeholder="Give this note a title…">
-   <textarea class="field diary-paper" id="diaryBody" rows="9" placeholder="Dear diary… write freely here."></textarea>
-   <div class="row" style="justify-content:space-between"><small class="muted" id="diaryStatus">Only saved on this device.</small><button class="btn primary" id="diarySave" type="button">Save note</button></div>
+  <div class="orbit-hero">
+   <div class="orbit-hero-top"><div><div class="orbit-kicker">A LITTLE UNIVERSE THAT'S ONLY YOURS</div><h2>My Orbit ✦</h2><p>Collect your thoughts, little wins, plans and memories. No one else needs to read them.</p></div><div class="orbit-moon" aria-hidden="true">☾</div></div>
+   <div class="orbit-stats"><div class="orbit-stat"><b id="orbitEntryCount">0</b>Pages saved</div><div class="orbit-stat"><b id="orbitDayLabel">Today</b>Your moment</div><div class="orbit-stat"><b>🔒 Private</b>On this device</div></div>
   </div>
-  <div class="sec" style="margin-top:18px"><div class="sec-h"><div><h2>My pages</h2><p>Your saved diary entries</p></div></div><div id="diaryEntries" class="stack"></div></div>
+  <div class="orbit-layout">
+   <div class="orbit-editor">
+    <div class="orbit-editor-head"><h3 id="orbitEditorHeading">Capture this moment</h3><span class="orbit-date" id="diaryDate"></span></div>
+    <div class="orbit-label">HOW ARE YOU FEELING?</div>
+    <div class="orbit-moods" id="orbitMoods"><button class="orbit-mood" type="button" data-mood="Happy" aria-pressed="false"><span>😊</span>Happy</button><button class="orbit-mood" type="button" data-mood="Calm" aria-pressed="false"><span>🌿</span>Calm</button><button class="orbit-mood" type="button" data-mood="Focused" aria-pressed="false"><span>🎯</span>Focused</button><button class="orbit-mood" type="button" data-mood="Low" aria-pressed="false"><span>🌧️</span>Low</button><button class="orbit-mood" type="button" data-mood="Excited" aria-pressed="false"><span>⚡</span>Excited</button></div>
+    <div class="orbit-label">WHAT ARE YOU WRITING TODAY?</div>
+    <div class="orbit-categories" id="orbitCategories"><button class="orbit-category active" type="button" data-category="Journal">✦ Journal</button><button class="orbit-category" type="button" data-category="Study Notes">📚 Study Notes</button><button class="orbit-category" type="button" data-category="Ideas">💡 Ideas</button><button class="orbit-category" type="button" data-category="Goals">🚀 Goals</button></div>
+    <div class="orbit-prompt"><span id="orbitPromptText">What is one small thing that made today meaningful?</span><button id="orbitNewPrompt" type="button">New prompt ↻</button></div>
+    <input class="field orbit-title" id="diaryTitle" maxlength="100" placeholder="Give this moment a name…">
+    <textarea class="field orbit-writing" id="diaryBody" rows="7" placeholder="Start anywhere. A thought, a memory, a plan… this page belongs to you."></textarea>
+    <div class="orbit-save-row"><small class="orbit-private" id="diaryStatus">🔒 Private · saved only on this device</small><div class="row"><button class="btn" id="orbitClear" type="button">Clear</button><button class="btn primary" id="diarySave" type="button">Save to my orbit ✦</button></div></div>
+   </div>
+   <aside class="orbit-side">
+    <div class="orbit-side-card"><h3>✧ A thought to keep</h3><div class="orbit-quote">“You don't have to figure out your whole life today.”</div><p>One honest line is enough to begin.</p></div>
+    <div class="orbit-side-card"><h3>Quick sparks</h3><button class="orbit-mini-action" type="button" data-orbit-quick="Today I learned…">✎ Something I learned</button><button class="orbit-mini-action" type="button" data-orbit-quick="One thing I'm grateful for is…">♡ A little gratitude</button><button class="orbit-mini-action" type="button" data-orbit-quick="My next small step is…">↗ My next step</button></div>
+   </aside>
+  </div>
+  <div class="sec" style="margin-top:22px"><div class="sec-h orbit-entries-head"><div><h2>Your constellation</h2><p>Every saved page becomes part of your story.</p></div><input class="field orbit-search" id="orbitSearch" type="search" placeholder="Search your pages…"></div><div id="diaryEntries" class="stack"></div></div>
  </section>
 
  <!-- ABOUT -->
@@ -688,8 +730,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
  <section class="screen" id="s-settings">
   <div class="page-h"><div class="eyebrow">Settings</div><h1>Settings</h1></div>
   <div class="card stack">
-   <div><b>Theme</b><div class="seg" id="themeSeg" style="margin-top:8px"><button data-th="light">Light</button><button data-th="dark">Dark</button><button data-th="system">System</button></div></div>
-   <div><b>Notes language</b><div class="seg" id="nlSeg" style="margin-top:8px"><button data-nl="both">Hindi + English</button><button data-nl="hi">हिन्दी</button><button data-nl="en">English</button></div></div>
+   <div><b>Theme</b><div class="seg" id="themeSeg" style="margin-top:8px"><button data-th="light">Light</button><button data-th="dark">Dark</button><button data-th="comfort">Eye Comfort</button><button data-th="system">System</button></div></div>
    <div class="stack"><div><b>Phone notifications</b><div class="muted small" style="margin:4px 0 8px">Allow this app to show announcement alerts on this device.</div></div><button class="btn primary" id="enablePhoneNotifications" type="button">Enable phone notifications</button><small class="muted" id="phoneNotificationStatus" aria-live="polite">Permission not requested.</small></div>
    <div data-install hidden><b>Install</b><div class="muted small" style="margin:4px 0 8px">Add this app to your home screen.</div><button class="btn primary" id="installBtn2"><i data-ic="download"></i>Install app</button></div>
    <div id="iosHint" class="small muted" hidden>On iPhone/iPad: tap Share → Add to Home Screen.</div>
@@ -700,73 +741,41 @@ body.game-open{overflow:hidden!important;touch-action:none}
 
  <!-- ADMIN CONTENT UPLOAD -->
  <section class="screen" id="s-admin">
-  <div class="page-h"><div class="eyebrow">Private workspace</div><h1>Upload study content</h1><p>Upload PDFs and publish notes directly from your phone.</p></div>
+  <div class="page-h"><div class="eyebrow">ADMIN WORKSPACE</div><h1>Upload & Publish</h1><p>Choose a section below to add learning content for your students.</p></div>
   <div id="adminDenied" class="card empty">Sign in with the administrator account to manage study content.</div>
   <div id="adminPanel" class="admin-upload-grid" hidden>
-   <form id="onlineTestPublishForm" class="card stack" style="margin-bottom:14px">
-    <h3>Publish online test</h3>
-    <p class="small muted">Create a test once and publish it to the selected class or competitive exam. Students will see it as a proper timed test.</p>
-    <label for="onlineTestKind">Publish as</label><select class="field" id="onlineTestKind"><option value="Online Test">Regular online test</option><option value="Daily Practice">Daily Practice question set</option></select>
-    <label for="onlineTestTitle">Test title</label><input class="field" id="onlineTestTitle" required maxlength="120" placeholder="e.g. Class 6 English · Unit Test 1">
-    <div class="grid2">
-     <div><label for="onlineTestAudience">Class / exam</label><select class="field" id="onlineTestAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET UG</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option></select></div>
-     <div><label for="onlineTestSubject">Subject</label><input class="field" id="onlineTestSubject" required maxlength="80" placeholder="English / Mathematics / Physics / Mixed"></div>
+   <form id="onlineTestPublishForm" class="admin-module admin-module-test">
+    <div class="admin-module-head"><span class="admin-module-icon">📝</span><div><h3>Publish Test</h3><p>Online tests and daily practice sets</p></div></div>
+    <div class="admin-module-content">
+     <label for="onlineTestKind">Publish as</label><select class="field" id="onlineTestKind"><option value="Online Test">Regular online test</option><option value="Daily Practice">Daily Practice question set</option></select>
+     <label for="onlineTestTitle">Test title</label><input class="field" id="onlineTestTitle" required maxlength="120" placeholder="e.g. Class 6 English · Unit Test 1">
+     <div class="grid2"><div><label for="onlineTestAudience">Class / exam</label><select class="field" id="onlineTestAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET UG</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option></select></div><div><label for="onlineTestSubject">Subject</label><input class="field" id="onlineTestSubject" required maxlength="80" placeholder="English / Mathematics / Mixed"></div></div>
+     <label for="onlineTestChapter">Chapter / topic (optional)</label><input class="field" id="onlineTestChapter" maxlength="120" placeholder="Unit 1 / Chapter name">
+     <div class="grid3"><div><label for="onlineTestDuration">Time (minutes)</label><input class="field" id="onlineTestDuration" type="number" min="1" max="300" value="60" required></div><div><label for="onlineTestMarks">Marks / correct</label><input class="field" id="onlineTestMarks" type="number" min="0.25" max="100" step="0.25" value="1" required></div><div><label for="onlineTestNegative">Negative mark</label><input class="field" id="onlineTestNegative" type="number" min="0" max="1" step="0.05" value="0" required></div></div>
+     <label for="onlineTestJsonFile">Question JSON file (optional)</label><input class="field" id="onlineTestJsonFile" type="file" accept=".json,application/json"><label for="onlineTestQuestions">Questions (JSON)</label><textarea class="field" id="onlineTestQuestions" required rows="8" spellcheck="false" placeholder='Paste question JSON here.'></textarea><button class="btn soft" type="button" id="fillTestTemplate">Load 2-question sample format</button><small class="muted">Each question needs question, 4 options, answer and explanation. Up to 200 questions.</small><button class="btn primary full" id="onlineTestPublishSubmit" type="submit">Publish test</button><p class="small muted" id="onlineTestStatus" aria-live="polite"></p>
     </div>
-    <label for="onlineTestChapter">Chapter / topic (optional)</label><input class="field" id="onlineTestChapter" maxlength="120" placeholder="Unit 1 / Chapter name">
-    <div class="grid3">
-     <div><label for="onlineTestDuration">Time (minutes)</label><input class="field" id="onlineTestDuration" type="number" min="1" max="300" value="60" required></div>
-     <div><label for="onlineTestMarks">Marks / correct</label><input class="field" id="onlineTestMarks" type="number" min="0.25" max="100" step="0.25" value="1" required></div>
-     <div><label for="onlineTestNegative">Negative mark</label><input class="field" id="onlineTestNegative" type="number" min="0" max="1" step="0.05" value="0" required></div>
+   </form>
+   <form id="pdfUploadForm" class="admin-module admin-module-pdf">
+    <div class="admin-module-head"><span class="admin-module-icon">📚</span><div><h3>Upload PDF</h3><p>Notes, syllabus, sample papers and more</p></div></div><div class="admin-module-content">
+     <label for="pdfTitle">PDF title</label><input class="field" id="pdfTitle" required maxlength="120" placeholder="e.g. Class 10 Maths – Chapter 1 Notes"><div class="grid2"><div><label for="pdfAudience">Class / category</label><select class="field" id="pdfAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>All users</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>Other</option></select></div><div><label for="pdfSubject">Subject</label><input class="field" id="pdfSubject" required placeholder="Mathematics / Physics..."></div></div><label for="pdfChapter">Chapter / topic (optional)</label><input class="field" id="pdfChapter" maxlength="120" placeholder="Chapter name"><label for="pdfType">Content type</label><select class="field" id="pdfType"><option>Syllabus</option><option>Notes</option><option>Question Bank</option><option>Sample Paper</option><option>Mock Test</option><option>Formula Sheet</option><option>Other</option></select><label for="pdfFile">Choose PDF from phone</label><input class="field" id="pdfFile" type="file" accept="application/pdf,.pdf" required><small class="muted">PDF only · Maximum 25 MB per file.</small><button class="btn primary full" id="pdfUploadSubmit" type="submit">Upload and publish</button><p class="small muted" id="pdfUploadStatus" aria-live="polite"></p>
     </div>
-    <label for="onlineTestJsonFile">Or choose a question JSON file</label><input class="field" id="onlineTestJsonFile" type="file" accept=".json,application/json">
-    <label for="onlineTestQuestions">Questions (JSON)</label><textarea class="field" id="onlineTestQuestions" required rows="12" spellcheck="false" placeholder='Paste question JSON here. Use the sample format below.'></textarea>
-    <button class="btn soft" type="button" id="fillTestTemplate">Load 2-question sample format</button>
-    <small class="muted">Each question needs: question, options (4 choices), answer (A/B/C/D or 0–3), and explanation. You can upload 1–200 questions in one test.</small>
-    <button class="btn primary full" id="onlineTestPublishSubmit" type="submit">Publish test</button><p class="small muted" id="onlineTestStatus" aria-live="polite"></p>
    </form>
-   <form id="pdfUploadForm" class="card stack">
-    <h3>Upload PDF</h3>
-    <label for="pdfTitle">PDF title</label><input class="field" id="pdfTitle" required maxlength="120" placeholder="e.g. Class 10 Maths – Chapter 1 Notes">
-    <div class="grid2">
-     <div><label for="pdfAudience">Category</label><select class="field" id="pdfAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>All users</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>Other</option></select></div>
-     <div><label for="pdfSubject">Subject</label><input class="field" id="pdfSubject" required placeholder="Mathematics / Physics..."></div>
+   <form id="notesPublishForm" class="admin-module admin-module-notes">
+    <div class="admin-module-head"><span class="admin-module-icon">✍️</span><div><h3>Write Notes</h3><p>Create and publish text notes directly</p></div></div><div class="admin-module-content">
+     <label for="noteTitle">Notes title</label><input class="field" id="noteTitle" required maxlength="120" placeholder="Notes title"><label for="noteAudience">Class / exam</label><select class="field" id="noteAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>All users</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>Other</option></select><label for="noteSubject">Subject</label><input class="field" id="noteSubject" required placeholder="Subject"><label for="noteBody">Notes content</label><textarea class="field" id="noteBody" required rows="8" placeholder="Write or paste notes here..."></textarea><button class="btn primary full" type="submit">Publish notes</button><p class="small muted" id="notesStatus" aria-live="polite"></p>
     </div>
-    <label for="pdfChapter">Chapter / topic (optional)</label><input class="field" id="pdfChapter" maxlength="120" placeholder="Chapter name">
-    <label for="pdfType">Content type</label><select class="field" id="pdfType"><option>Syllabus</option><option>Notes</option><option>Question Bank</option><option>Sample Paper</option><option>Mock Test</option><option>Formula Sheet</option><option>Other</option></select>
-    <label for="pdfFile">Choose PDF from phone</label><input class="field" id="pdfFile" type="file" accept="application/pdf,.pdf" required>
-    <small class="muted">PDF only · Maximum 25 MB per file.</small>
-    <button class="btn primary full" id="pdfUploadSubmit" type="submit">Upload and publish</button>
-    <p class="small muted" id="pdfUploadStatus" aria-live="polite"></p>
    </form>
-   <form id="notesPublishForm" hidden class="card stack" style="margin-top:14px">
-    <h3>Write notes directly</h3>
-    <label for="noteTitle">Notes title</label><input class="field" id="noteTitle" required maxlength="120" placeholder="Notes title">
-    <label for="noteAudience">Class / exam</label><select class="field" id="noteAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>All users</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>Other</option></select>
-    <label for="noteSubject">Subject</label><input class="field" id="noteSubject" required placeholder="Subject">
-    <label for="noteBody">Notes content</label><textarea class="field" id="noteBody" required rows="8" placeholder="Write or paste notes here..."></textarea>
-    <button class="btn primary full" type="submit">Publish notes</button><p class="small muted" id="notesStatus" aria-live="polite"></p>
+   <form id="videoPublishForm" class="admin-module admin-module-video">
+    <div class="admin-module-head"><span class="admin-module-icon">🎬</span><div><h3>Upload Video</h3><p>Publish a lesson or YouTube video</p></div></div><div class="admin-module-content">
+     <label for="videoTitle">Video title</label><input class="field" id="videoTitle" required maxlength="120" placeholder="Video title"><div class="grid2"><div><label for="videoAudience">Class / audience</label><select class="field" id="videoAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>All users</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>AI &amp; Technology</option><option>Personal Growth</option><option>Other</option></select></div><div><label for="videoSubject">Subject / category</label><input class="field" id="videoSubject" placeholder="Physics / Maths / General" value="General"></div></div><label for="videoChapter">Chapter / topic (optional)</label><input class="field" id="videoChapter" placeholder="Topic"><label for="videoUrl">YouTube URL (optional)</label><input class="field" id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=..."><label for="videoFile">Or choose MP4 video from phone</label><input class="field" id="videoFile" type="file" accept="video/mp4,.mp4"><small class="muted">MP4 size limit: 500 MB. Supabase bucket must also allow 500 MB.</small><button class="btn primary full" id="videoPublishSubmit" type="submit">Publish video</button><p class="small muted" id="videoStatus" aria-live="polite"></p>
+    </div>
    </form>
-   <form id="videoPublishForm" class="card stack" style="margin-top:14px">
-     <h3>Publish a video</h3>
-     <label for="videoTitle">Video title</label><input class="field" id="videoTitle" required maxlength="120" placeholder="Video title">
-     <div class="grid2">
-      <div><label for="videoAudience">Class / Exam / Audience</label><select class="field" id="videoAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>All users</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>AI &amp; Technology</option><option>Personal Growth</option><option>Other</option></select></div>
-      <div><label for="videoSubject">Subject / category</label><input class="field" id="videoSubject" placeholder="Physics / Maths / General" value="General"></div>
-     </div>
-     <label for="videoChapter">Chapter / topic (optional)</label><input class="field" id="videoChapter" placeholder="Topic">
-     <label for="videoUrl">YouTube URL (optional)</label><input class="field" id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=...">
-     <label for="videoFile">Or choose MP4 video from phone (optional)</label><input class="field" id="videoFile" type="file" accept="video/mp4,.mp4">
-     <small class="muted">Provide a YouTube link or MP4 file. MP4 size limit: 500 MB (Supabase bucket limit must also allow 500 MB).</small>
-     <button class="btn primary full" id="videoPublishSubmit" type="submit">Publish video</button><p class="small muted" id="videoStatus" aria-live="polite"></p>
-    </form>
-    <form id="notificationPublishForm" class="card stack" style="margin-top:14px">
-     <h3>Publish notification</h3>
-     <label for="notificationTitle">Notification title</label><input class="field" id="notificationTitle" required maxlength="120" placeholder="New syllabus uploaded">
-     <label for="notificationAudience">Show to</label><select class="field" id="notificationAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>All users</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>Other</option></select>
-     <label for="notificationBody">Message</label><textarea class="field" id="notificationBody" required rows="4" placeholder="Write the announcement..."></textarea>
-     <button class="btn primary full" type="submit">Publish notification</button><p class="small muted" id="notificationStatus" aria-live="polite"></p>
-    </form>
-    <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>Published content</h3><button class="btn" type="button" id="refreshStudyDocs">Refresh</button></div><div id="adminDocList" class="stack" style="margin-top:12px"></div></div>
+   <form id="notificationPublishForm" class="admin-module admin-module-notify">
+    <div class="admin-module-head"><span class="admin-module-icon">🔔</span><div><h3>Publish Notification</h3><p>Send an announcement to a selected audience</p></div></div><div class="admin-module-content">
+     <label for="notificationTitle">Notification title</label><input class="field" id="notificationTitle" required maxlength="120" placeholder="New syllabus uploaded"><label for="notificationAudience">Show to</label><select class="field" id="notificationAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>All users</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>Other</option></select><label for="notificationBody">Message</label><textarea class="field" id="notificationBody" required rows="4" placeholder="Write the announcement..."></textarea><button class="btn primary full" type="submit">Publish notification</button><p class="small muted" id="notificationStatus" aria-live="polite"></p>
+    </div>
+   </form>
+   <div class="card admin-module admin-module-published admin-module-wide"><div class="admin-module-head"><span class="admin-module-icon">🗂️</span><div><h3>Published Content</h3><p>Review and manage what students can see</p></div><button class="btn" type="button" id="refreshStudyDocs" style="margin-left:auto">Refresh</button></div><div id="adminDocList" class="stack"></div></div>
   </div>
  </section>
 
@@ -909,7 +918,7 @@ function go(n){if(location.hash.slice(1)===n){show(n);return}saveCurrentScroll()
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-tool]");if(t&&typeof openTool==="function"){if(t.dataset.tool==="ai"){go("ai");return}openTool(t.dataset.tool)}
- const g=e.target.closest("[data-go]");if(g){e.preventDefault();if(g.dataset.go==="tools"&&!t)openTool("calc");go(g.dataset.go)}
+ const g=e.target.closest("[data-go]");if(g){e.preventDefault();if(g.dataset.go==="tools"&&!t)openTool("calc");if(g.dataset.go==="learning"&&!g.dataset.startTab&&H.t==="myl"){H.t="home";renderLearn()}if(g.dataset.startTab){H.t=g.dataset.startTab;H.course=null;H.cat="";}go(g.dataset.go);if(g.dataset.startTab&&g.dataset.go==="learning")renderLearn()}
 });
 $("#backBtn").addEventListener("click",()=>{saveCurrentScroll();if(navCount>0){navCount--;history.back()}else go("home")});
 $("a.brand").addEventListener("click",e=>{e.preventDefault();go("home")});
@@ -924,22 +933,20 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-fallback]
 function applyTheme(pref){
  store.set("jd-theme",pref);
  const dark=pref==="dark"||(pref==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
- document.documentElement.dataset.theme=dark?"dark":"light";
- $('meta[name="theme-color"]').content=dark?"#0b120e":"#0b5d3b";
- $("#dThemeState").textContent=dark?"ON":"OFF";
- $("#dThemeIc").innerHTML=ic(dark?"sun":"moon");
- if($("#headerThemeIcon"))$("#headerThemeIcon").innerHTML=ic(dark?"sun":"moon");
- $("#headerThemeBtn")?.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+ const theme=pref==="comfort"?"comfort":(dark?"dark":"light");
+ document.documentElement.dataset.theme=theme;
+ $('meta[name="theme-color"]').content=theme==="dark"?"#0b120e":(theme==="comfort"?"#e9e6dc":"#0b5d3b");
+ $("#dThemeState").textContent=theme==="dark"?"DARK":(theme==="comfort"?"SOFT":"LIGHT");
+ $("#dThemeIc").innerHTML=ic(theme==="dark"?"sun":"moon");
+ if($("#headerThemeIcon"))$("#headerThemeIcon").innerHTML=ic(theme==="dark"?"sun":"moon");
+ $("#headerThemeBtn")?.setAttribute("aria-label","Change colour theme");
  $$("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.th===pref));
 }
 applyTheme(store.get("jd-theme","light"));
-const toggleTheme=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+const toggleTheme=()=>{const p=store.get("jd-theme","light");applyTheme(p==="light"?"dark":(p==="dark"?"comfort":"light"));};
 $("#dTheme").addEventListener("click",toggleTheme);
 $("#headerThemeBtn").addEventListener("click",toggleTheme);
 $("#themeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)applyTheme(b.dataset.th)});
-function setNL(v){store.set("jd-nl",v);$$("#nlSeg button").forEach(b=>b.classList.toggle("on",b.dataset.nl===v))}
-setNL(store.get("jd-nl","both"));
-$("#nlSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){setNL(b.dataset.nl);renderLearn();renderComp()}});
 
 /* =====================================================================
    4. HOME / BOOKS / UPDATES / SERVICES / PROJECTS / VIDEOS / DESIGN
@@ -1495,7 +1502,7 @@ function hubStreak(){const h=histGet(),days=new Set(h.map(x=>x.d));let s=0;for(l
 function renderHub(b){
  const docs=hubDocs(),done=hubProg().done;
  if(H.t==="home"){b.innerHTML=`<div class="sec"><div class="sec-h"><div><h2>Skill courses</h2><p>Hindi + English · video lessons &amp; written notes</p></div></div>${hubTiles()}</div>
- <div class="sec"><div class="sec-h"><div><h2>Start here</h2></div></div><div class="grid2"><button class="q" data-hub="tab" data-v="classes"><span class="ql">Classes 1–12<br>CBSE</span></button><button class="q" data-go="compete"><span class="ql">Competitive<br>Exams</span></button><button class="q" data-hub="tab" data-v="practice"><span class="ql">Quizzes &amp;<br>Daily Practice</span></button><button class="q" data-hub="tab" data-v="myl"><span class="ql">My Learning<br>Progress</span></button></div></div>
+ <div class="sec"><div class="sec-h"><div><h2>Start here</h2></div></div><div class="grid2"><button class="q" data-hub="tab" data-v="classes"><span class="ql">Classes 1–12<br>CBSE</span></button><button class="q" data-go="compete"><span class="ql">Competitive<br>Exams</span></button><button class="q" data-hub="tab" data-v="practice"><span class="ql">Quizzes &amp;<br>Daily Practice</span></button></div></div>
  <div class="card" style="margin-top:14px"><span class="tag">Coming Soon</span> <b>Premium</b><p class="small muted">Classes, exams and Personal Growth are free. AI &amp; Technology courses are paid.</p></div>`}
  else if(H.t==="materials"){const base=hubDocs();
   b.innerHTML=`<div class="card stack"><h2>📚 Study Materials</h2><p class="small muted">All uploads in one place: PDFs, notes, question papers.</p>
@@ -1509,9 +1516,8 @@ function renderHub(b){
   else{const L2=docs.filter(d=>d.audience===H.cat&&(d.subject||"General")===H.course);
    b.innerHTML=`<button class="btn" data-hub="back">${ic("back")}${esc(H.cat)}</button><h2 style="margin:14px 0 10px">${esc(H.course)}</h2><div class="stack">${L2.map(hubItem).join("")||'<div class="empty small">No lessons yet.</div>'}</div>`}}
  else if(H.t==="practice"){const dailyRows=studyDocsCache.filter(d=>d.content_type==="Daily Practice"&&(d.audience==="All users"||d.audience.startsWith("CBSE Class")));
-  b.innerHTML=`<div class="card stack"><b>⚡ Admin Daily Practice</b><p class="small muted">Fresh practice questions published by your admin will appear here.</p>${dailyRows.length?dailyRows.map(d=>`<article class="lib-item"><b>${esc(d.title)}</b><p>${esc(d.audience)} · ${esc(d.subject||"Mixed")}</p><button class="btn primary full" data-published-test="${esc(d.id)}">Start daily practice</button></article>`).join(""):'<div class="empty small">No daily practice set published yet. Check again later.</div>'}</div>
-  <div class="card stack" style="margin-top:12px"><b>📝 Class-wise mock test</b><p class="small muted">Time and marking follow the school-exam pattern.</p><div class="chips">${CLASSES.map(c=>`<button class="chip" data-hub="mockcls" data-v="${c}">Class ${c}</button>`).join("")}</div></div>
-  <div class="card stack" style="margin-top:12px"><b>🎯 Exam mock test</b><p class="small muted">Full-length test with the real exam's marking scheme.</p><div class="stack">${PAT_LIST.map(x=>`<button class="card" style="text-align:left;padding:12px;box-shadow:none" data-hub="mockexam" data-v="${x[0]}"><b>${x[0]}</b><div class="small muted">Marking ${x[3]} · ${x[4]}</div></button>`).join("")}</div><p class="small muted">Use Study Materials for official previous-year papers uploaded by admin.</p></div>${histHtml()}`}
+  b.innerHTML=`<div class="card stack"><b>⚡ Daily Practice</b>${dailyRows.length?dailyRows.map(d=>`<article class="lib-item"><b>${esc(d.title)}</b><p>${esc(d.audience)} · ${esc(d.subject||"Mixed")}</p><button class="btn primary full" data-published-test="${esc(d.id)}">Start daily practice</button></article>`).join(""):'<div class="empty small">No practice available.</div>'}</div>
+${histHtml()}`}
  else if(H.t==="myl"){const h=histGet(),dn=docs.filter(d=>done[d.id]),pct=docs.length?Math.round(dn.length/docs.length*100):0,st=hubStreak(),
   avg=h.length?Math.round(h.reduce((a,x)=>a+(x.m?x.s/x.m:0),0)/h.length*100):0,xp=h.length*20+dn.length*10,lv=Math.floor(xp/100)+1,C0=2*Math.PI*42,
   days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{l:d.toLocaleDateString("en-IN",{weekday:"short"}),n:h.filter(x=>x.d===d.toLocaleDateString()).length}}),mx=Math.max(1,...days.map(d=>d.n)),
@@ -1527,9 +1533,11 @@ function renderHub(b){
 }
 function renderLearn(){
  const bar=$("#hubBar"),b=$("#learnBody");if(!bar||!b)return;
- const tabs=[["home","Home"],["courses","Courses"],["classes","Classes 1–12"],["practice","Practice"],["myl","My Learning"]];
+ bar.hidden=H.t==="myl";
+ const tabs=[["home","Home"],["courses","Courses"],["classes","Classes 1–12"],["practice","Practice"]];
  bar.innerHTML=tabs.map(([k,l])=>`<button class="chip ${H.t===k?"active":""}" data-hub="tab" data-v="${k}">${l}</button>`).join("");
  if(H.t==="classes")renderLearnClassic();else renderHub(b);
+ if(H.t==="myl")b.insertAdjacentHTML("afterbegin",'<h2 style="margin:0 0 12px">My Progress</h2>');
 }
 $("#s-learning").addEventListener("click",e=>{
  const el=e.target.closest("[data-hub]");if(!el)return;const a=el.dataset.hub;
@@ -2051,7 +2059,7 @@ renderAIAppsGrid();
 /* broken remote logo -> clean text mark */
 document.addEventListener("error",e=>{const im=e.target;if(!(im instanceof HTMLImageElement))return;const h=im.closest(".bi,.ti");if(!h)return;
  const lab=(im.alt||h.parentElement.textContent||"").replace(/ logo/i,"").trim(),f=document.createElement("span");f.className="bf";f.style.cssText="font-weight:900;font-size:12px";
- f.textContent=lab.split(/\s+/).map(x=>x[0]||"").join("").slice(0,2).toUpperCase();im.remove();h.appendChild(f)},true);
+ f.textContent=lab.split(/\s+/).map(x=>x[0]||"").join("").slice(0,2).toUpperCase();const sym={whatsapp:["wa","#25D366"],email:["mail","#EA4335"]}[lab.toLowerCase()];if(sym){f.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="'+sym[1]+'" stroke-width="2" stroke-linejoin="round"><use href="#i-'+sym[0]+'"/></svg>';f.firstChild.style.display="block";}im.remove();h.appendChild(f)},true);
 
 /* =====================================================================
    12. STUDY STOPWATCH
@@ -2092,17 +2100,19 @@ function setAuthUser(u){
  const n=u?(u.email?u.email.split("@")[0]:"Account"):"Login";
  // Header variants differ between desktop/mobile; update only elements that exist.
  const loginLabel=$("#loginLabel");if(loginLabel)loginLabel.textContent=n;
- const desktopLogin=$("#dLogin");if(desktopLogin){
-  const label=desktopLogin.querySelector(".login-label")||desktopLogin.querySelector("span");
-  if(label)label.textContent=u?"My account ("+n+")":"Login / My Account";
-  else {const icon=desktopLogin.querySelector("i");if(icon){let textNode=Array.from(desktopLogin.childNodes).find(node=>node.nodeType===Node.TEXT_NODE);if(textNode)textNode.textContent=" "+(u?"My account ("+n+")":"Login / My Account");else desktopLogin.append(document.createTextNode(" "+(u?"My account ("+n+")":"Login / My Account")));} }
- }
+ const menuLogin=$("#dLogin .login-label");if(menuLogin)menuLogin.textContent=u?"Logout":"Login and Logout";
  const mobileLogin=$("#loginBtn");if(mobileLogin){const label=mobileLogin.querySelector("span");if(label)label.textContent=u?"My Account":"Login";mobileLogin.setAttribute("aria-label",u?"My Account":"Login or My Account");}
  renderAuth();syncAdminAccess();
 }
 function openAuth(){closeDrawer();authMsg(authUser?"You are signed in.":"Use the email registered with your account.");renderAuth();$("#authOverlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeAuth(){const o=$("#authOverlay");if(!o||!o.classList.contains("open"))return;o.classList.remove("open");document.body.style.overflow=""}
-$("#loginBtn").addEventListener("click",openAuth);$("#dLogin").addEventListener("click",openAuth);
+async function signOutAccount(){
+ if(!authClient){openAuth();authMsg("Login service is still connecting. Please try again.","error");return}
+ try{const {error}=await authClient.auth.signOut();if(error)throw error;setAuthUser(null);authMode="signin";closeAuth();closeDrawer();toast("You have signed out");}
+ catch(err){openAuth();authMsg((err&&err.message)||"Could not sign out. Please try again.","error")}
+}
+$("#loginBtn").addEventListener("click",openAuth);
+$("#dLogin").addEventListener("click",()=>authUser?signOutAccount():openAuth());
 $("#authClose").addEventListener("click",closeAuth);
 $("#authOverlay").addEventListener("click",e=>{if(e.target.id==="authOverlay")closeAuth()});
 function initAuth(){
@@ -2341,17 +2351,27 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&authClien
 /* Request browser permission for device-level announcement alerts. */
 (function(){const b=$("#enablePhoneNotifications"),st=$("#phoneNotificationStatus");if(!b||!("Notification" in window)){if(st)st.textContent="This browser does not support system notifications.";if(b)b.disabled=true;return}const sync=()=>{if(st)st.textContent=Notification.permission==="granted"?"Enabled on this device ✓":Notification.permission==="denied"?"Blocked by browser settings.":"Permission not requested.";b.textContent=Notification.permission==="granted"?"Notifications enabled":"Enable phone notifications"};b.addEventListener("click",async()=>{try{const p=await Notification.requestPermission();sync();if(p==="granted")toast("Phone notifications enabled on this device");else toast("Notification permission was not granted")}catch(e){if(st)st.textContent="Could not request notification permission."}});sync()})();
 
-/* Personal diary: private local notes stored on this device only. */
+/* My Orbit journal: private local pages, moods, categories and search. */
 (function(){
- const KEY="jd-personal-diary-v1",title=$("#diaryTitle"),body=$("#diaryBody"),list=$("#diaryEntries"),status=$("#diaryStatus"),date=$("#diaryDate");
+ const KEY="jd-personal-diary-v2",title=$("#diaryTitle"),body=$("#diaryBody"),list=$("#diaryEntries"),status=$("#diaryStatus"),date=$("#diaryDate");
  if(!title||!body||!list)return;
- const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+ const prompts=["What is one small thing that made today meaningful?","What did you learn about yourself today?","What is something you want your future self to remember?","Which little win deserves to be celebrated?","What is one thing you can let go of tonight?","What would make tomorrow feel like a fresh start?"];
+ let mood="",category="Journal",editingId=null,promptIndex=0;
+ const read=()=>{try{const newer=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(newer))return newer;const old=JSON.parse(localStorage.getItem("jd-personal-diary-v1")||"[]");return Array.isArray(old)?old.map((x,i)=>({...x,id:x.id||("old-"+i),category:x.category||"Journal",mood:x.mood||""})):[]}catch(e){return[]}};
  const write=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}};
  const escText=v=>esc(String(v||""));
- function render(){const a=read();list.innerHTML=a.length?a.map((x,i)=>`<article class="diary-entry"><div class="row" style="justify-content:space-between"><b>${escText(x.title||"Untitled note")}</b><small class="muted">${escText(x.date||"")}</small></div><p style="white-space:pre-wrap;line-height:1.7;margin:10px 0">${escText(x.body)}</p><div class="row"><button class="btn soft" data-diary-edit="${i}">Edit</button><button class="btn" data-diary-delete="${i}">Delete</button></div></article>`).join(""):'<div class="empty">Your diary is empty. Save your first page above ✨</div>'}
- date.textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
- $("#diarySave").addEventListener("click",()=>{const t=title.value.trim(),v=body.value.trim();if(!t&&!v){status.textContent="Write something before saving.";return}const a=read();a.unshift({title:t||"Untitled note",body:v,date:new Date().toLocaleString("en-IN")});if(!write(a)){status.textContent="Could not save. Device storage may be full.";return}title.value="";body.value="";status.textContent="Saved on this device ✓";render()});
- list.addEventListener("click",e=>{const ed=e.target.closest("[data-diary-edit]"),del=e.target.closest("[data-diary-delete]");if(ed){const a=read(),x=a[Number(ed.dataset.diaryEdit)];if(!x)return;title.value=x.title||"";body.value=x.body||"";a.splice(Number(ed.dataset.diaryEdit),1);write(a);render();status.textContent="Editing saved note — save it again when ready."}if(del){const a=read();a.splice(Number(del.dataset.diaryDelete),1);write(a);render()}});
+ const setMood=v=>{mood=v;document.querySelectorAll(".orbit-mood").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mood===v)))};
+ const setCategory=v=>{category=v;document.querySelectorAll(".orbit-category").forEach(b=>b.classList.toggle("active",b.dataset.category===v))};
+ function render(){const a=read(),q=( $("#orbitSearch")?.value||"").trim().toLowerCase();$("#orbitEntryCount").textContent=String(a.length);$("#orbitDayLabel").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short"});const shown=a.filter(x=>[x.title,x.body,x.category,x.mood].join(" ").toLowerCase().includes(q));list.innerHTML=shown.length?shown.map(x=>`<article class="orbit-entry"><div class="orbit-entry-meta"><span>${escText(x.date||"")}</span><span class="orbit-tag">${escText(x.category||"Journal")}</span>${x.mood?`<span class="orbit-tag">${escText(x.mood)}</span>`:""}</div><h4>${escText(x.title||"Untitled moment")}</h4><p>${escText(x.body||"")}</p><div class="row"><button class="btn soft" type="button" data-orbit-edit="${escText(x.id)}">Edit page</button><button class="btn" type="button" data-orbit-delete="${escText(x.id)}">Delete</button></div></article>`).join(""):'<div class="empty">'+(q?'No pages match your search.':'Your orbit is waiting for its first memory ✦')+'</div>'}
+ date.textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+ $("#orbitMoods")?.addEventListener("click",e=>{const b=e.target.closest("[data-mood]");if(b)setMood(b.dataset.mood)});
+ $("#orbitCategories")?.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)setCategory(b.dataset.category)});
+ $("#orbitNewPrompt")?.addEventListener("click",()=>{promptIndex=(promptIndex+1)%prompts.length;$("#orbitPromptText").textContent=prompts[promptIndex]});
+ $("#orbitClear")?.addEventListener("click",()=>{title.value="";body.value="";editingId=null;setMood("");setCategory("Journal");$("#orbitEditorHeading").textContent="Capture this moment";status.textContent="🔒 Private · saved only on this device"});
+ document.querySelectorAll("[data-orbit-quick]").forEach(b=>b.addEventListener("click",()=>{body.value+=(body.value.trim()?"\n\n":"")+b.dataset.orbitQuick;body.focus()}));
+ $("#orbitSearch")?.addEventListener("input",render);
+ $("#diarySave").addEventListener("click",()=>{const t=title.value.trim(),v=body.value.trim();if(!t&&!v){status.textContent="Write a thought before saving.";return}const a=read(),stamp=new Date().toLocaleString("en-IN"),item={id:editingId||("orbit-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),title:t||"Untitled moment",body:v,date:stamp,category,mood};if(editingId){const i=a.findIndex(x=>x.id===editingId);if(i>=0)a[i]=item;else a.unshift(item)}else a.unshift(item);if(!write(a)){status.textContent="Could not save. Device storage may be full.";return}title.value="";body.value="";editingId=null;setMood("");setCategory("Journal");$("#orbitEditorHeading").textContent="Capture this moment";status.textContent="Saved to your orbit ✓";render()});
+ list.addEventListener("click",e=>{const ed=e.target.closest("[data-orbit-edit]"),del=e.target.closest("[data-orbit-delete]");if(ed){const a=read(),x=a.find(z=>z.id===ed.dataset.orbitEdit);if(!x)return;editingId=x.id;title.value=x.title||"";body.value=x.body||"";setMood(x.mood||"");setCategory(x.category||"Journal");$("#orbitEditorHeading").textContent="Revisit this moment";status.textContent="Editing a saved page — save when ready.";window.scrollTo({top:0,behavior:"smooth"})}if(del){if(!confirm("Delete this page from your orbit?"))return;const a=read().filter(x=>x.id!==del.dataset.orbitDelete);write(a);render()}});
  render();
 })();
 
@@ -2362,7 +2382,7 @@ let dip=null;
 let installAccepted=false;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||installAccepted;
 const showInstall=on=>{$$('[data-install]').forEach(e=>{if(e.id!=="dInstall")e.hidden=false});const d=$("#dInstall");if(d)d.hidden=false;};
-function setInstalledUI(){const yes=standalone();document.body.classList.toggle('is-installed',yes);['installBtn','installBtn2','installBtn3','dInstall'].forEach(id=>{const b=$('#'+id);if(b){b.disabled=yes;b.classList.toggle('installed-btn',yes);if(id==='dInstall'){const t=$('#dInstallLabel');if(t)t.textContent=yes?'Installed':'Install app';const mark=$('#dInstalledMark');if(mark)mark.hidden=!yes;}else{const t=b.querySelector('span');if(t)t.textContent=yes?'Installed':'Install app';else b.innerHTML=yes?'<i data-ic="check"></i><span>Installed</span>':'<i data-ic="download"></i><span>Install app</span>';}}});const label=$('#installedContact');if(label)label.hidden=!yes;showInstall(true)}
+function setInstalledUI(){const yes=standalone();document.body.classList.toggle('is-installed',yes);['installBtn','installBtn2','installBtn3','dInstall'].forEach(id=>{const b=$('#'+id);if(b){b.disabled=yes;b.classList.toggle('installed-btn',yes);if(id==='dInstall'){const t=$('#dInstallLabel');if(t)t.textContent=yes?'Installed':'Install App';const mark=$('#dInstalledMark');if(mark)mark.hidden=!yes;}else{const t=b.querySelector('span');if(t)t.textContent=yes?'Installed':'Install app';else b.innerHTML=yes?'<i data-ic="check"></i><span>Installed</span>':'<i data-ic="download"></i><span>Install app</span>';}}});const label=$('#installedContact');if(label)label.hidden=!yes;showInstall(true)}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;setInstalledUI()});
 window.addEventListener("appinstalled",()=>{dip=null;installAccepted=true;setInstalledUI();toast("App installed")});
 async function doInstall(){closeDrawer();if(standalone()){setInstalledUI();toast("App is already installed");return}if(!dip){toast("To install: open this page in Chrome, tap ⋮, then choose ‘Install app’ or ‘Add to Home screen’. If the option is missing, check that the site is open over HTTPS.");return}const promptEvent=dip;try{promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice&&choice.outcome==="accepted"){installAccepted=true;toast("Installation accepted")}else{toast("Installation cancelled")}}catch(e){toast("Use Chrome ⋮ → Install app / Add to Home screen")};dip=null;setInstalledUI()}
@@ -2528,5 +2548,92 @@ if(typeof updateNotificationBadge==="function")updateNotificationBadge();
 })();
 </script>
 
+
+<!-- Jaayu floating AI assistant -->
+<button id="jaayuFab" type="button" aria-label="Open Jaayu AI assistant" aria-controls="jaayuPanel" aria-expanded="false" title="Ask Jaayu">
+ <span class="jaayu-fab-label">Ask Jaayu</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/><path d="m5 2 .7 1.8L7.5 4.5l-1.8.7L5 7l-.7-1.8-1.8-.7 1.8-.7L5 2Z"/></svg>
+</button>
+<section id="jaayuPanel" aria-label="Jaayu AI chat" aria-modal="false" role="dialog" hidden>
+ <header class="jaayu-head"><div class="jaayu-avatar">✦</div><div class="jaayu-head-copy"><b>Jaayu AI</b><span>Your personal AI assistant</span></div><button type="button" class="jaayu-close" id="jaayuHistory" aria-label="Chat history" title="Chat history">☷</button><button type="button" class="jaayu-close" id="jaayuFull" aria-label="Expand Jaayu" title="Full screen">⛶</button><button type="button" class="jaayu-close" id="jaayuClose" aria-label="Close Jaayu">×</button></header>
+ <div id="jaayuMessages" aria-live="polite"><div class="jaayu-welcome"><h3>Jaayu ✦</h3><p>Ask me anything.</p></div></div>
+ <form class="jaayu-compose" id="jaayuForm"><textarea id="jaayuInput" rows="1" placeholder="Message Jaayu..." aria-label="Message Jaayu"></textarea><button class="jaayu-send" id="jaayuSend" type="button" aria-label="Send message"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg></button></form>
+ <div class="jaayu-foot">AI can make mistakes. Verify important information.</div>
+</section>
+<script>
+(()=>{
+ const fab=document.getElementById('jaayuFab'),panel=document.getElementById('jaayuPanel'),close=document.getElementById('jaayuClose'),form=document.getElementById('jaayuForm'),input=document.getElementById('jaayuInput'),messages=document.getElementById('jaayuMessages'),send=document.getElementById('jaayuSend'),full=document.getElementById('jaayuFull'),histBtn=document.getElementById('jaayuHistory');
+ if(!fab||!panel||!form||!input||!messages||!send)return;
+ let history=[],sessions=[],chatId=Date.now();try{sessions=JSON.parse(localStorage.getItem('jaayu-chat-history')||'[]')}catch(e){}
+ const welcome=()=>'<div class="jaayu-welcome"><h3>Jaayu ✦</h3><p>Ask me anything.</p></div>';
+ const persist=()=>{try{localStorage.setItem('jaayu-chat-history',JSON.stringify(sessions.slice(-40)))}catch(e){}};
+ const saveCurrent=(id,msgs)=>{if(!msgs.length)return;const item={id,title:String(msgs[0].content).slice(0,48),messages:msgs},i=sessions.findIndex(x=>x.id===id);if(i<0)sessions.push(item);else sessions[i]=item;persist()};
+ const fresh=()=>{chatId=Date.now();history=[];messages.innerHTML=welcome()};
+ const open=()=>{fresh();panel.hidden=false;fab.setAttribute('aria-expanded','true');input.focus()};
+ const shut=()=>{panel.hidden=true;panel.classList.remove('fullscreen');fab.setAttribute('aria-expanded','false')};
+ const showHistory=()=>{messages.innerHTML='';if(!sessions.length){add('No saved chats yet.','status');return}
+  sessions.slice().reverse().forEach(x=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex:0 0 auto';
+   const go=document.createElement('button'),del=document.createElement('button');go.type=del.type='button';go.className=del.className='btn';go.style.cssText='flex:1;text-align:left';go.textContent=x.title;del.textContent='Delete';
+   go.onclick=()=>{chatId=x.id;history=x.messages.slice();messages.innerHTML='';history.forEach(m=>add(m.content,m.role))};
+   del.onclick=()=>{sessions=sessions.filter(y=>y.id!==x.id);persist();if(x.id===chatId){chatId=Date.now();history=[]}showHistory()};
+   row.append(go,del);messages.appendChild(row)})};
+ /* Built-in answers for everyday and basic questions: [pattern, English, Hinglish, Hindi] */
+ const BASIC=[
+  [/^(hi+|hello|hey|namaste|namaskar|नमस्ते|हेलो|हाय)( jaayu| ji)?$/,'Hello! How can I help you?','Namaste! Main aapki kya madad karun?','नमस्ते! मैं आपकी क्या मदद करूँ?'],
+  [/good morning|सुप्रभात/,'Good morning! Have a great day.','Good morning! Aapka din accha rahe.','सुप्रभात! आपका दिन शुभ हो।'],
+  [/good afternoon/,'Good afternoon! How can I help?','Good afternoon! Kya madad karun?','नमस्कार! क्या मदद करूँ?'],
+  [/good evening/,'Good evening! How can I help?','Good evening! Kya madad karun?','शुभ संध्या! क्या मदद करूँ?'],
+  [/good night|शुभ रात्रि/,'Good night! Sleep well.','Good night! Achhe se soiye.','शुभ रात्रि!'],
+  [/how are (you|u)|kaise ho|kaisi ho|kya haal|कैसे हो|कैसे हैं/,'I am doing well, thank you. How are you?','Main badhiya hoon. Aap kaise ho?','मैं अच्छा हूँ। आप कैसे हैं?'],
+  [/^(i am |i'm |main |mai )?(fine|good|theek|thik|accha|badhiya)( hu+n?| hoon)?$|मैं ठीक/,'Glad to hear that! What would you like to ask?','Sunkar accha laga! Kya poochna chahte ho?','सुनकर अच्छा लगा! क्या पूछना चाहेंगे?'],
+  [/your name|who are you|tum kaun|aap kaun|tumhara na+m|aapka na+m|तुम कौन|आप कौन|आपका नाम|तुम्हारा नाम/,'I am Jaayu, the assistant in the Jaydeep Singh app.','Main Jaayu hoon, Jaydeep Singh app ka assistant.','मैं जायू हूँ, जयदीप सिंह ऐप का सहायक।'],
+  [/thank|dhanyava+d|shukriya|धन्यवाद|शुक्रिया/,'You are welcome!','Aapka swagat hai!','आपका स्वागत है!'],
+  [/^(bye|goodbye|alvida|अलविदा)$|see you/,'Goodbye! Take care.','Bye! Apna dhyan rakhna.','अलविदा! अपना ध्यान रखें।'],
+  [/who is jaydeep|jaydeep (singh )?(kaun|कौन)|about jaydeep|जयदीप.*कौन/,'Jaydeep Singh is the author of Echoes of Destiny, a mentor and a creator.','Jaydeep Singh, Echoes of Destiny ke author, mentor aur creator hain.','जयदीप सिंह Echoes of Destiny के लेखक, मार्गदर्शक और क्रिएटर हैं।'],
+  [/echoes of destiny|नियति की गूँज/,'Echoes of Destiny is a book by Jaydeep Singh, available in English and Hindi. See Jaydeep Books in the menu.','Echoes of Destiny Jaydeep Singh ki book hai, English aur Hindi mein. Menu mein Jaydeep Books dekhiye.','Echoes of Destiny जयदीप सिंह की पुस्तक है, अंग्रेज़ी और हिंदी में उपलब्ध।'],
+  [/capital of india|(india|bharat) ki rajdhani|भारत की राजधानी/,'The capital of India is New Delhi.','India ki rajdhani New Delhi hai.','भारत की राजधानी नई दिल्ली है।'],
+  [/national animal|rashtriya pashu|राष्ट्रीय पशु/,'The national animal of India is the tiger.','India ka national animal tiger (bagh) hai.','भारत का राष्ट्रीय पशु बाघ है।'],
+  [/national bird|rashtriya pakshi|राष्ट्रीय पक्षी/,'The national bird of India is the peacock.','India ka national bird mor hai.','भारत का राष्ट्रीय पक्षी मोर है।'],
+  [/photosynthesis|प्रकाश संश्लेषण/,'Photosynthesis is how green plants use sunlight, water and carbon dioxide to make food (glucose) and release oxygen.','Photosynthesis mein hare paudhe sunlight, paani aur carbon dioxide se apna khana (glucose) banate hain aur oxygen chhodte hain.','प्रकाश संश्लेषण में हरे पौधे सूर्य के प्रकाश, जल और कार्बन डाइऑक्साइड से भोजन बनाते हैं और ऑक्सीजन छोड़ते हैं।']
+ ];
+ function basicReply(text,lang){
+  const t=text.toLowerCase().replace(/[?!.,।]+/g,' ').replace(/\s+/g,' ').trim(),n=lang==='hindi'?2:lang==='hinglish'?1:0;
+  const m=text.toLowerCase().replace(/×|(\d)\s*x\s*(?=\d)/g,'$1*').replace(/÷/g,'/').replace(/^(what is|calculate|solve)\s+/,'').replace(/\s*(kitna (hota )?hai|कितना (होता )?है|=)?\s*\??$/,'');
+  if(/^[\d\s.+\-*\/()]+$/.test(m)&&/\d\s*\)*\s*[+\-*\/]/.test(m)&&!m.includes('**')&&!m.includes('//')){try{const v=Function('return ('+m+')')();if(Number.isFinite(v))return m.trim()+' = '+Math.round(v*1e8)/1e8}catch(e){}}
+  if(/what('?s| is) the time|time now|time kya|kitne baje|समय क्या|कितने बजे/.test(t))return ['The time is ','Abhi time hai ','अभी समय है '][n]+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  if(/today'?s date|what('?s| is) the date|aaj .*(date|tarikh|tareekh)|आज .*(तारीख|दिनांक)/.test(t))return ['Today is ','Aaj hai ','आज है '][n]+new Date().toLocaleDateString(n===2?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const hit=BASIC.find(x=>x[0].test(t));return hit?hit[n+1]:'';
+ }
+ const languageOf=t=>/[\u0900-\u097F]/.test(t)?'hindi':/\b(kya|hai|hain|kaise|kaisi|kaun|kyun|kitne|kitna|mujhe|mera|tum|tumhara|aap|aapka|ho|batao|karo|nahi|aur|ka|ki|ke|aaj|namaste|dhanyavad|shukriya|theek)\b/i.test(t)?'hinglish':'english';
+ fab.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
+ full?.addEventListener('click',()=>{panel.classList.toggle('fullscreen');full.textContent=panel.classList.contains('fullscreen')?'↙':'⛶'});
+ histBtn?.addEventListener('click',showHistory);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){if(panel.classList.contains('fullscreen')){panel.classList.remove('fullscreen');full.textContent='⛶'}else shut()}});
+ function add(text,who){const el=document.createElement('div');el.className='jaayu-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+ form.addEventListener('submit',e=>{e.preventDefault();sendMessage()});
+ send.addEventListener('click',()=>sendMessage());
+ async function sendMessage(){const message=input.value.trim();if(!message||send.disabled)return;input.value='';
+  if(!history.length)messages.innerHTML='';
+  const id=chatId,msgs=history,fail='Sorry, currently I am in developing mode.';add(message,'user');msgs.push({role:'user',content:message});saveCurrent(id,msgs);send.disabled=true;
+  const endpoint=window.JAAYU_CONFIG&&window.JAAYU_CONFIG.endpoint,wait=add('…','status'),lang=languageOf(message),local=basicReply(message,lang);let reply=local||fail;
+  try{if(endpoint&&!local){const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:msgs.slice(-12),web_search:'when-needed',reply_language:lang})});if(!res.ok)throw new Error('Request failed ('+res.status+')');const d=await res.json();reply=String(d.reply||d.answer||d.message||fail)}}
+  catch(err){console.error('Jaayu:',err)}
+  wait.remove();if(chatId===id&&history===msgs)add(reply,'assistant');msgs.push({role:'assistant',content:reply});if(msgs.length===2||sessions.some(x=>x.id===id))saveCurrent(id,msgs);send.disabled=false;input.focus()
+ }
+})();
+</script>
+
+
+
+<script>
+(()=>{const p=document.getElementById('adminPanel');if(!p)return;
+const heads=[...p.querySelectorAll('.admin-module-head')];
+heads.forEach(h=>{h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','false')});
+const toggle=h=>{const m=h.parentElement,on=!m.classList.contains('open');heads.forEach(x=>{x.parentElement.classList.remove('open');x.setAttribute('aria-expanded','false')});if(on){m.classList.add('open');h.setAttribute('aria-expanded','true');m.scrollIntoView({block:'nearest'})}};
+p.addEventListener('click',e=>{const h=e.target.closest('.admin-module-head');if(h&&!e.target.closest('button'))toggle(h)});
+p.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.admin-module-head')){e.preventDefault();toggle(e.target)}});
+})();
+</script>
 </body>
 </html>
