@@ -667,13 +667,30 @@ body.game-open{overflow:hidden!important;touch-action:none}
 
  <!-- STOPWATCH -->
  <section class="screen" id="s-stopwatch">
-  <div class="page-h"><div class="eyebrow">Study</div><h1>Study Stopwatch</h1><p>Time your study sessions and keep a daily total.</p></div>
-  <div class="card">
-   <div class="sw-time" id="swTime">00:00:00<small>.0</small></div>
-   <div class="row" style="justify-content:center"><button class="btn primary" id="swToggle" style="min-width:120px">Start</button><button class="btn" id="swReset">Reset</button><button class="btn soft" id="swSave">Save to today</button></div>
-   <p class="muted small" style="text-align:center;margin-top:14px">Today's study time: <b id="swToday">0m</b></p>
-  </div>
- </section>
+<style>
+.swx-hero{background:linear-gradient(135deg,#171b36,#39276c);color:#fff;border-radius:24px;padding:22px;margin-bottom:12px}
+.swx-hero h1{color:#fff;margin:0 0 4px}.swx-hero p{color:#d8d0ff;margin:0}
+.swx-stats{display:flex;gap:8px;margin-top:16px}.swx-stats div{flex:1;border:1px solid #ffffff33;background:#ffffff14;border-radius:14px;padding:9px}.swx-stats b{display:block}.swx-stats span{font-size:11px;color:#d8d0ff}
+#s-stopwatch .card{margin-bottom:12px}
+.swx-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0}.swx-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 13px;font:inherit;font-size:13px}.swx-chips button.on{background:#2c2a55;color:#fff;border-color:#8b70df}
+.swx-ring{width:min(250px,75vw);aspect-ratio:1;margin:14px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#8b70df calc(var(--p,0)*1%),var(--surface2) 0)}
+.swx-ring>div{width:88%;aspect-ratio:1;border-radius:50%;background:var(--surface);display:grid;place-content:center;text-align:center}.swx-ring .sw-time{font-size:36px;margin:0}
+.swx-week{display:flex;gap:8px;align-items:flex-end;height:120px}.swx-week div{flex:1;text-align:center;font-size:11px}.swx-week i{display:block;background:#8b70df;border-radius:6px 6px 2px 2px;min-height:3px}
+.swx-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.swx-item span{flex:1;overflow-wrap:anywhere}
+</style>
+<div class="swx-hero"><h1>Study Orbit ✦</h1><p>Pick a subject, start the clock and watch your effort add up.</p>
+<div class="swx-stats"><div><b id="swToday">0m</b><span>Today</span></div><div><b id="swxStreak">0 days</b><span>Streak</span></div><div><b id="swxGoalPct">0%</b><span>Daily goal</span></div></div></div>
+<div class="card">
+<div class="swx-chips" id="swxSub"></div>
+<div class="swx-chips" id="swxMode"></div>
+<div class="swx-ring" id="swxRing"><div><div class="sw-time" id="swTime">00:00:00<small>.0</small></div><span class="muted small" id="swxState">Ready</span></div></div>
+<input class="field" id="swxNote" maxlength="120" placeholder="What are you studying? (optional)" aria-label="Session note">
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" id="swToggle" style="min-width:120px">Start</button><button class="btn" id="swReset">Reset</button><button class="btn soft" id="swSave">Save session</button></div>
+</div>
+<div class="card"><h3>Daily goal</h3><div class="swx-chips" id="swxGoal"></div></div>
+<div class="card"><h3>Last 7 days</h3><div class="swx-week" id="swxWeek"></div></div>
+<div class="card"><h3>Recent sessions</h3><div id="swxLog"></div></div>
+</section>
 
  <!-- PERSONAL DIARY / MY ORBIT -->
  <section class="screen" id="s-diary">
@@ -2086,15 +2103,33 @@ const p2=n=>String(n).padStart(2,"0"),dayKey=()=>{const d=new Date();return`jd-s
 let sw={el:0,st:null};try{const s=JSON.parse(store.get("jd-sw","null"));if(s&&typeof s.el==="number")sw={el:s.el,st:typeof s.st==="number"?s.st:null}}catch(e){}
 const swStore=()=>store.set("jd-sw",JSON.stringify(sw)),swMs=()=>sw.el+(sw.st?Date.now()-sw.st:0);
 const fmtDur=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${p2(m)}m`:`${m}m`};
-function swRender(){const ms=swMs(),t=Math.floor(ms/1000);
+const swxGet=()=>{let x={};try{x=JSON.parse(store.get("jd-sw-x","{}"))||{}}catch(e){}return{sub:x.sub||"General",mode:x.mode||0,goal:x.goal||120,log:x.log||[]}},swxPut=x=>store.set("jd-sw-x",JSON.stringify(x));
+const swxKey=n=>{const d=new Date();d.setDate(d.getDate()-n);return`jd-study-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`},swxSec=k=>parseInt(store.get(k,"0"))||0;
+function swClock(){const ms=swMs(),t=Math.floor(ms/1000),x=swxGet(),goal=(x.mode||60)*60000;
  $("#swTime").innerHTML=`${p2(Math.floor(t/3600))}:${p2(Math.floor(t%3600/60))}:${p2(t%60)}<small>.${Math.floor(ms%1000/100)}</small>`;
+ $("#swxRing").style.setProperty("--p",x.mode?Math.min(100,ms/goal*100):ms%goal/goal*100);
+ $("#swxState").textContent=sw.st?"Studying "+x.sub:sw.el?"Paused":"Ready"}
+function swRender(){swClock();const x=swxGet();
  $("#swToggle").textContent=sw.st?"Pause":(sw.el?"Resume":"Start");$("#swDot").hidden=!sw.st;
- $("#swToday").textContent=fmtDur(parseInt(store.get(dayKey(),"0"))||0)}
+ const chips=(id,key,list)=>{const el=$(id);el.textContent="";list.forEach(([v,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.className=x[key]===v?"on":"";b.onclick=()=>{const y=swxGet();y[key]=v;swxPut(y);swRender()};el.append(b)})};
+ chips("#swxSub","sub",["General","Maths","Science","English","Hindi","GK"].map(v=>[v,v]));
+ chips("#swxMode","mode",[[0,"Stopwatch"],[25,"Focus 25 min"],[50,"Focus 50 min"]]);
+ chips("#swxGoal","goal",[[60,"1 hr"],[120,"2 hr"],[240,"4 hr"],[360,"6 hr"]]);
+ const today=swxSec(dayKey());$("#swToday").textContent=fmtDur(today);
+ $("#swxGoalPct").textContent=Math.min(100,Math.floor(today/(x.goal*60)*100))+"%";
+ let n=today?0:1,streak=0;while(swxSec(swxKey(n))){streak++;n++}$("#swxStreak").textContent=streak+(streak===1?" day":" days");
+ const week=[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);return[d.toLocaleDateString("en-IN",{weekday:"short"}),swxSec(swxKey(i))]}),max=Math.max(1,...week.map(w=>w[1]));
+ $("#swxWeek").innerHTML=week.map(([d,s])=>`<div>${s?fmtDur(s):""}<i style="height:${s/max*70}px"></i>${d}</div>`).join("");
+ const log=$("#swxLog");log.textContent=x.log.length?"":"No sessions yet. Start the clock and save your first one.";
+ x.log.slice(-10).reverse().forEach(e=>{const r=document.createElement("div"),t=document.createElement("span"),b=document.createElement("button");r.className="swx-item";t.textContent=`${e.sub} · ${fmtDur(e.s)}${e.note?" · "+e.note:""} (${e.d.slice(9)})`;b.type="button";b.className="btn";b.textContent="Delete";
+  b.onclick=()=>{const y=swxGet(),i=y.log.findIndex(z=>z.id===e.id);if(i<0)return;y.log.splice(i,1);swxPut(y);store.set(e.d,String(Math.max(0,swxSec(e.d)-e.s)));swRender()};r.append(t,b);log.append(r)})}
 $("#swToggle").addEventListener("click",()=>{if(sw.st){sw.el+=Date.now()-sw.st;sw.st=null}else sw.st=Date.now();swStore();swRender()});
 $("#swReset").addEventListener("click",()=>{sw={el:0,st:null};swStore();swRender()});
 $("#swSave").addEventListener("click",()=>{const s=Math.floor(swMs()/1000);if(s<1){toast("Nothing to save yet");return}
- store.set(dayKey(),String((parseInt(store.get(dayKey(),"0"))||0)+s));sw={el:0,st:null};swStore();swRender();toast("Saved to today's study time")});
-setInterval(()=>{if(!sw.st)return;if($("#s-stopwatch").classList.contains("active"))swRender();else $("#swDot").hidden=false},100);
+ const x=swxGet();x.log=x.log.concat({id:Date.now(),d:dayKey(),s,sub:x.sub,note:$("#swxNote").value.trim()}).slice(-60);swxPut(x);
+ store.set(dayKey(),String(swxSec(dayKey())+s));sw={el:0,st:null};$("#swxNote").value="";swStore();swRender();toast("Session saved")});
+setInterval(()=>{if(!sw.st)return;const m=swxGet().mode;if(m&&swMs()>=m*60000){sw={el:m*60000,st:null};swStore();swRender();toast("Focus session complete. Save it!");navigator.vibrate&&navigator.vibrate(400);return}
+ if($("#s-stopwatch").classList.contains("active"))swClock();else $("#swDot").hidden=false},100);
 swRender();
 
 /* =====================================================================
@@ -2637,14 +2672,24 @@ if(typeof updateNotificationBadge==="function")updateNotificationBadge();
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
  form.addEventListener('submit',e=>{e.preventDefault();sendMessage()});
  send.addEventListener('click',()=>sendMessage());
- async function sendMessage(){const message=input.value.trim();if(!message||send.disabled)return;input.value='';
-  if(!history.length)messages.innerHTML='';
-  const id=chatId,msgs=history,fail='Sorry, currently I am in developing mode.';add(message,'user');msgs.push({role:'user',content:message});saveCurrent(id,msgs);send.disabled=true;
-  const endpoint=window.JAAYU_CONFIG&&window.JAAYU_CONFIG.endpoint,wait=add('…','status'),lang=languageOf(message),local=basicReply(message,lang);let reply=local||fail;
-  try{if(endpoint&&!local){const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:msgs.slice(-12),web_search:'when-needed',reply_language:lang})});if(!res.ok)throw new Error('Request failed ('+res.status+')');const d=await res.json();reply=String(d.reply||d.answer||d.message||fail)}}
-  catch(err){console.error('Jaayu:',err)}
-  wait.remove();if(chatId===id&&history===msgs)add(reply,'assistant');msgs.push({role:'assistant',content:reply});if(msgs.length===2||sessions.some(x=>x.id===id))saveCurrent(id,msgs);send.disabled=false;input.focus()
- }
+  const JAAYU_URL='https://pvzlajiauarmrzsfscbm.supabase.co/functions/v1/jaayu-chat';
+  async function sendMessage(){const message=input.value.trim();if(!message||send.disabled)return;input.value='';
+   if(!history.length)messages.innerHTML='';
+   const id=chatId,msgs=history;add(message,'user');msgs.push({role:'user',content:message});saveCurrent(id,msgs);send.disabled=true;
+   const wait=add('Jaayu is typing…','status'),late=new Promise((_,no)=>setTimeout(()=>no(new Error('timed out')),60000));
+   /* last 20 messages, without old placeholder replies, starting at a user turn */
+   const context=msgs.filter(m=>m.content!=='Sorry, currently I am in developing mode.').slice(-20).map(m=>({role:m.role,content:m.content}));
+   while(context.length&&context[0].role!=='user')context.shift();
+   let reply='',error='';
+   try{const res=await Promise.race([late,fetch(JAAYU_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:context})})]);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();if(typeof d.reply!=='string'||!d.reply.trim())throw new Error('empty reply');reply=d.reply}
+   catch(err){console.error('Jaayu:',err);error=err.name==='TypeError'?'network or CORS error':err.message}
+   wait.remove();const active=chatId===id&&history===msgs;
+   if(reply){if(active)add(reply,'assistant');msgs.push({role:'assistant',content:reply});if(msgs.length===2||sessions.some(x=>x.id===id))saveCurrent(id,msgs)}
+   else if(active)add('Jaayu could not reply ('+error+'). Please try again.','status');
+   send.disabled=false;input.focus()
+  }
 })();
 </script>
 
