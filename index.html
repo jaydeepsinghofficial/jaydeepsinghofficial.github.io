@@ -635,7 +635,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
 
  <!-- PROJECTS / UPDATES / SERVICES -->
  <section class="screen" id="s-projects"><div class="page-h"><div class="eyebrow">Projects</div><h1>Things I'm building</h1><p>Ideas being built</p></div><div class="card stack" style="margin-bottom:14px"><div class="row" style="align-items:center;gap:14px"><div style="font-size:38px">🚗</div><div style="min-width:0;flex:1"><h3>Road to Patna</h3><p class="muted small">Explore the 3D driving game.</p></div><button class="btn primary" data-go="game">Play</button></div></div><div id="pList" class="stack"></div></section>
- <section class="screen" id="s-updates"><div class="page-h"><div class="eyebrow">Notifications</div><h1>Notifications</h1><p>Messages and announcements published by the admin.</p></div><div id="liveNotifications" class="stack"></div></section>
+ <section class="screen" id="s-updates"><div class="page-h"><div class="eyebrow">Notifications</div><h1>Notifications</h1></div><div id="liveNotifications" class="stack"></div></section>
  <section class="screen" id="s-services"><div class="page-h"><div class="eyebrow">How I can help</div><h1>Creative &amp; digital services</h1><p>Tap a card to enquire.</p></div><div id="svList" class="stack"></div></section>
 
  <!-- TOOLS -->
@@ -1386,7 +1386,7 @@ function notesBlock(list){
  const lg=store.get("jd-nl","both");
  return list.length?`<div class="seg">${[["both","Hindi + English"],["hi","हिन्दी"],["en","English"]].map(([v,l])=>`<button class="${lg===v?"on":""}" data-act="nl" data-v="${v}">${l}</button>`).join("")}</div>`+list.map(n=>`<details class="card" style="margin-top:10px"><summary><b>${esc(n.t)}</b></summary><div>${lg!=="hi"?`<div class="out"><b>English</b>\n${esc(n.en)}</div>`:""}${lg!=="en"?`<div class="out"><b>हिन्दी</b>\n${esc(n.hi)}</div>`:""}</div></details>`).join(""):`<div class="empty">Notes will be added soon.</div>`;
 }
-function testBtns(sub,cls){return '<p class="small muted">Tests published by the admin will appear here.</p>';}
+function testBtns(sub,cls){return '<p class="small muted">No tests yet.</p>';}
 
 const notesFor=(cls,sub)=>NOTES.filter(n=>n.c&&n.c.includes(cls)&&n.s===sub);
 let studyDocsCache=[];
@@ -1395,14 +1395,14 @@ function publishedTestRows(audience,subject="",chapter=""){
 }
 function renderPublishedTests(audience,subject="",chapter=""){
  const rows=publishedTestRows(audience,subject,chapter);
- if(!rows.length)return '<div class="empty small">No tests published yet. New tests uploaded by admin will appear here.</div>';
+ if(!rows.length)return '<div class="empty small">No tests yet.</div>';
  return rows.map(d=>{let meta={};try{meta=JSON.parse(d.body||"{}")}catch(e){}const count=Array.isArray(meta.questions)?meta.questions.length:0;return `<article class="lib-item"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(d.title)}</b><span class="tag">${count} Q</span></div><p>${esc(d.subject||"General")}${d.chapter?" · "+esc(d.chapter):""} · ${Number(meta.duration)||60} min · ${Number(meta.marks)||1} mark(s) each</p><button class="btn primary full" data-published-test="${esc(d.id)}">Start test</button></article>`}).join("");
 }
 function startPublishedTest(docId){
  const d=studyDocsCache.find(x=>String(x.id)===String(docId));if(!d)return toast("Test could not be found. Refresh and try again.");
- let data;try{data=JSON.parse(d.body||"{}")}catch(e){return toast("This test has invalid question data. Contact admin.")}
+ let data;try{data=JSON.parse(d.body||"{}")}catch(e){return toast("This test has invalid question data. Please try again later.")}
  const qs=(data.questions||[]).map(x=>{const opts=x.options||x.o||[];let answer=x.answer??x.correctAnswer??x.a; if(typeof answer==="string"){const t=answer.trim().toUpperCase();if(/^[A-D]$/.test(t))answer=t.charCodeAt(0)-65;else{const ix=opts.findIndex(o=>String(o).trim()===answer.trim());answer=ix}} return {q:String(x.question||x.q||""),o:opts.map(String),a:Number(answer),e:String(x.explanation||x.e||"")};});
- if(!qs.length||qs.some(q=>!q.q||q.o.length!==4||!Number.isInteger(q.a)||q.a<0||q.a>3))return toast("This test has incomplete questions or answers. Please contact admin.");
+ if(!qs.length||qs.some(q=>!q.q||q.o.length!==4||!Number.isInteger(q.a)||q.a<0||q.a>3))return toast("This test has incomplete questions or answers. Please try again later.");
  const duration=Math.max(1,Math.min(300,Number(data.duration)||60));
  QZ={spec:{publishedId:d.id},title:d.title,qs,dur:duration,m:Number(data.marks)||1,neg:Math.max(0,Math.min(1,Number(data.negative)||0)),phase:"setup",i:0,ans:qs.map(()=>null),mark:qs.map(()=>false),origin:d.audience.startsWith("CBSE Class")?"learning":"compete",busy:false,timer:null,published:true};go("quiz");
 }
@@ -1426,24 +1426,41 @@ function renderResourceCards(audience,subject=""){
  }).join("");
 }
 const L={v:"classes",cls:0,sub:"",stream:"",chapterIndex:0,panel:""};
+/* Section boxes: nothing is listed until its box is opened */
+const SECS=[["syllabus","📖","Syllabus"],["pdf","📚","Study Material"],["notes","📝","Notes"],["video","🎬","Videos"],["tests","✅","Tests"]];
+const secOf=d=>{const t=d.content_type||"";return t==="Notification"?"":/Online Test|Daily Practice/.test(t)?"tests":/^Video/.test(t)?"video":t==="Notes"?"notes":t==="Syllabus"?"syllabus":"pdf"};
+const norm=x=>String(x||"").trim().toLowerCase();
+const box=(attr,v,icon,label,note)=>`<button class="app-tile" data-${attr}="${esc(v)}"><span class="tile-icon">${icon}</span><span>${esc(label)}</span><small>${esc(note)}</small></button>`;
+function docCard(d){const head=`<b>${esc(d.title)}</b><p>${esc(d.subject||"General")}${d.chapter?" · "+esc(d.chapter):""}</p>`;let act="";
+ if(d.file_path){const u=esc(publicFileUrl(d));act=`<div class="row"><a class="btn primary" href="${u}" target="_blank" rel="noopener noreferrer">${secOf(d)==="video"?"Watch":"Open"}</a><a class="btn soft" href="${u}" download>Download</a></div>`}
+ else if(d.content_type==="Video YouTube")act=`<a class="btn primary" href="${esc(d.body)}" target="_blank" rel="noopener noreferrer">Watch</a>`;
+ else act=`<details><summary class="btn soft">Read</summary><p style="white-space:pre-wrap">${esc(d.body||"")}</p></details>`;
+ return `<article class="card stack" style="margin:0 0 10px">${head}${act}</article>`}
+function secView(st,aud,o){
+ const docs=studyDocsCache.filter(d=>d.audience===aud&&secOf(d)&&o.match(d)),of=k=>docs.filter(d=>secOf(d)===k),extra=o.extra||{};
+ if(!st.sec)return o.head+`<div class="app-tiles">${SECS.map(x=>box("sec",x[0],x[1],x[2],of(x[0]).length+" items")).join("")}</div>`;
+ const meta=SECS.find(x=>x[0]===st.sec),rows=of(st.sec);let html="";
+ if(st.sec==="tests"&&o.subjects){
+  const names=[...o.subjects];rows.forEach(d=>{const n=String(d.subject||"General").trim();if(!names.some(x=>norm(x)===norm(n)))names.push(n)});
+  if(st.tsub==null)html=names.length?`<div class="app-tiles">${names.map(n=>box("tsub",n,"✅",n==="Mixed"?"Full Mock":n,rows.filter(d=>norm(d.subject||"General")===norm(n)).length+" tests")).join("")}</div>`:'<div class="empty">No tests yet.</div>';
+  else html=renderPublishedTests(aud,rows.some(d=>norm(d.subject)===norm(st.tsub))?st.tsub:(st.tsub==="General"?"":st.tsub));
+ }else if(st.sec==="tests")html=rows.length?[...new Set(rows.map(d=>d.subject||""))].map(n=>renderPublishedTests(aud,n)).join(""):"";
+ else html=rows.map(docCard).join("");
+ html+=extra[st.sec]||"";
+ return `<button class="btn" data-secback>${ic("back")}Back</button><h2 style="margin:14px 0 10px">${meta[2]}${st.tsub!=null?" · "+esc(st.tsub):""}</h2>${html||'<div class="empty">Nothing here yet.</div>'}`;
+}
 function renderLearnClassic(){
  const b=$("#learnBody");
- if(L.v==="classes")b.innerHTML=`<div class="card stack" style="margin-bottom:14px"><b>CBSE / NCERT learning · 2026–27</b><p class="small muted">Choose your class to browse chapter indexes, notes and available practice. Not every subject has complete notes or question banks yet; exact coverage depends on your prescribed course and textbook.</p><a class="btn soft" href="${OFFICIAL_CURRICULUM}" target="_blank" rel="noopener noreferrer">Official CBSE 2026–27 curriculum ↗</a></div><div class="grid3">${CLASSES.map(c=>`<button class="sub" data-act="cls" data-v="${c}"><div class="bd">${c}</div><b>Class ${c}</b><small>${c<11?"School subjects":"Choose stream"}</small></button>`).join("")}</div>${histHtml()}`;
- else if(L.v==="streams")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Classes</button><h2 style="margin:14px 0 10px">Class ${L.cls}: choose stream</h2><div class="grid2">${Object.keys(STREAMS).map(s=>`<button class="sub" data-act="stream" data-v="${s}"><div class="bd">${s==="Science"?"⚗":s==="Commerce"?"₹":"✦"}</div><b>${s}</b><small>${STREAMS[s].join(" · ")}</small></button>`).join("")}</div><p class="small muted" style="margin-top:12px">Your school may combine subjects differently. Select the subjects you actually study.</p><div class="sec"><h3>Class ${L.cls} · Syllabus &amp; resources</h3>${renderResourceCards("CBSE Class "+L.cls)}</div>`;
+ if(L.v==="classes")b.innerHTML=`<div class="grid3">${CLASSES.map(c=>`<button class="sub" data-act="cls" data-v="${c}"><div class="bd">${c}</div><b>Class ${c}</b><small>${c<11?"School subjects":"Choose stream"}</small></button>`).join("")}</div>${histHtml()}`;
+ else if(L.v==="streams")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Classes</button><h2 style="margin:14px 0 10px">Class ${L.cls}: choose stream</h2><div class="grid2">${Object.keys(STREAMS).map(s=>`<button class="sub" data-act="stream" data-v="${s}"><div class="bd">${s==="Science"?"⚗":s==="Commerce"?"₹":"✦"}</div><b>${s}</b><small>${STREAMS[s].join(" · ")}</small></button>`).join("")}</div>`;
  else if(L.v==="subjects")b.innerHTML=`<button class="btn" data-act="up">${ic("back")} ${L.cls>=11?"Streams":"Classes"}</button><h2 style="margin:14px 0 10px">Class ${L.cls}${L.stream?" · "+L.stream:""}</h2><div class="grid2">${subjectsFor(L.cls).map(s=>`<button class="sub" data-act="sub" data-v="${esc(s)}"><div class="bd">${esc(s.split(" ").map(w=>w[0]).join("").slice(0,2))}</div><b>${esc(s)}</b><small>${chaptersFor(L.cls,s).length} chapters · ${notesFor(L.cls,s).length} notes</small></button>`).join("")}</div>`;
  else if(L.v==="subject"){const R=RESOURCES[L.cls+"|"+L.sub]||[],chs=chaptersFor(L.cls,L.sub),aud="CBSE Class "+L.cls;
-  const tiles=`<div class="app-tiles"><button class="app-tile" data-act="panel" data-v="materials"><span class="tile-icon">📚</span><span>Study Materials</span><small>PDFs · Notes · Papers</small></button><button class="app-tile" data-act="panel" data-v="syllabus"><span class="tile-icon">📖</span><span>Chapter Syllabus</span><small>${chs.length} chapters indexed</small></button><button class="app-tile" data-act="panel" data-v="tests"><span class="tile-icon">📝</span><span>Available Tests</span><small>${publishedTestRows(aud,L.sub).length} tests</small></button><button class="app-tile" data-act="panel" data-v="videos"><span class="tile-icon">🎬</span><span>Videos &amp; PDFs</span><small>Learning resources</small></button></div>`;
-  if(!L.panel)b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Subjects</button><h2 style="margin:14px 0 6px">Class ${L.cls} · ${esc(L.sub)}</h2><p class="small muted">Choose a section. Each box opens directly.</p>${tiles}`;
-  else {let title={materials:"Study Materials",syllabus:"Chapter-wise Syllabus",tests:"Available Tests",videos:"Video Lectures & PDFs"}[L.panel]||"Section";let content="";
-   if(L.panel==="materials")content=topMaterials(aud,L.sub)+renderResourceCards(aud,L.sub);
-   if(L.panel==="syllabus")content=chs.length?`<div class="app-tiles">${chs.map((ch,i)=>`<button class="app-tile" data-act="chapter" data-v="${i}"><span class="tile-icon">📘</span><span>Chapter ${i+1}</span><small>${esc(ch)}</small></button>`).join("")}</div>`:`<div class="empty">Chapter list is not populated yet. Check the official CBSE curriculum.</div>`;
-   if(L.panel==="tests")content=renderPublishedTests(aud,L.sub);
-   if(L.panel==="videos")content=R.length?`<div class="app-tiles">${R.map(x=>`<a class="app-tile" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><span class="tile-icon">▶️</span><span>${esc(x.t)}</span><small>Open resource</small></a>`).join("")}</div>`:renderResourceCards(aud,L.sub);
-   b.innerHTML=`<button class="btn" data-act="panelback">${ic("back")} ${esc(L.sub)}</button><div class="panel-head"><h2>${title}</h2></div>${content}`;
-  }
+  const extra={syllabus:chs.length?`<div class="app-tiles">${chs.map((ch,i)=>`<button class="app-tile" data-act="chapter" data-v="${i}"><span class="tile-icon">📘</span><span>Chapter ${i+1}</span><small>${esc(ch)}</small></button>`).join("")}</div>`:"",video:R.map(x=>`<a class="card" style="display:block;margin-bottom:10px" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><b>▶️ ${esc(x.t)}</b></a>`).join("")};
+  b.innerHTML=secView(L,aud,{match:d=>norm(d.subject)===norm(L.sub),extra,head:`<button class="btn" data-act="up">${ic("back")}Subjects</button><h2 style="margin:14px 0 10px">Class ${L.cls} · ${esc(L.sub)}</h2>`});
  }
  else if(L.v==="chapter"){const ch=chaptersFor(L.cls,L.sub)[L.chapterIndex]||"Chapter";const bankKey=`cbse|${L.cls}|${L.sub}|${L.chapterIndex}`;const bank=(window.JD_QUESTION_BANK&&JD_QUESTION_BANK.sets&&JD_QUESTION_BANK.sets[bankKey])||[];b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back to ${esc(L.sub)}</button><div class="page-h" style="margin-top:16px"><div class="eyebrow">Class ${L.cls} · ${esc(L.sub)} · Chapter ${L.chapterIndex+1}</div><h1>${esc(ch)}</h1><p>Use this chapter page to study, practise and track your mistakes. Confirm the exact syllabus and chapter title against your prescribed textbook for 2026–27.</p></div><div class="card stack"><b>Study checklist</b><p>1. Read the prescribed chapter and write key definitions/formulas.</p><p>2. Work through examples without looking at the solution.</p><p>3. Attempt textbook exercises and explain each answer.</p><p>4. Revise incorrect questions before taking the test again.</p></div><div class="card stack" style="margin-top:12px"><b>Chapter tests</b>${renderPublishedTests("CBSE Class "+L.cls,L.sub,ch)}<a class="btn" href="${OFFICIAL_CURRICULUM}" target="_blank" rel="noopener noreferrer">Check official syllabus ↗</a></div>`}
  else b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back</button><h2 style="margin:14px 0 10px">Class ${L.cls} · ${esc(L.sub)} — Notes</h2>${notesBlock(notesFor(L.cls,L.sub))}`;
+ if(L.v==="subjects"){const all=(L.cls>=11?Object.values(STREAMS).flat():subjectsFor(L.cls)).map(norm),view=secView(L,"CBSE Class "+L.cls,{match:d=>!all.includes(norm(d.subject)),subjects:[],head:`<h3 style="margin:18px 0 10px">Class ${L.cls} · General</h3>`});if(L.sec)b.innerHTML=view;else b.insertAdjacentHTML("beforeend",view)}
 }
 $("#learnBody").addEventListener("click",e=>{
  const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
@@ -1505,7 +1522,7 @@ function renderHub(b){
  <div class="sec"><div class="sec-h"><div><h2>Start here</h2></div></div><div class="grid2"><button class="q" data-hub="tab" data-v="classes"><span class="ql">Classes 1–12<br>CBSE</span></button><button class="q" data-go="compete"><span class="ql">Competitive<br>Exams</span></button><button class="q" data-hub="tab" data-v="practice"><span class="ql">Quizzes &amp;<br>Daily Practice</span></button></div></div>
  <div class="card" style="margin-top:14px"><span class="tag">Coming Soon</span> <b>Premium</b><p class="small muted">Classes, exams and Personal Growth are free. AI &amp; Technology courses are paid.</p></div>`}
  else if(H.t==="materials"){const base=hubDocs();
-  b.innerHTML=`<div class="card stack"><h2>📚 Study Materials</h2><p class="small muted">All uploads in one place: PDFs, notes, question papers.</p>
+  b.innerHTML=`<div class="card stack"><h2>📚 Study Materials</h2>
   <select class="field" data-hubf="aud" aria-label="Class or exam"><option value="">All classes &amp; exams</option>${HUB_AUD.map(a=>`<option ${H.aud===a?"selected":""}>${esc(a)}</option>`).join("")}</select>
   <input class="field" type="search" data-hubf="q" placeholder="Search subject, chapter, title…" value="${esc(H.q)}" aria-label="Search materials">
   <div class="chips">${Object.keys(MTYPES).map(k=>`<button class="chip ${H.type===k?"active":""}" data-hub="mtype" data-v="${k}">${MTYPES[k][0]} (${base.filter(MTYPES[k][1]).length})</button>`).join("")}</div></div><div id="matList" class="stack" style="margin-top:12px">${hubMatList()}</div>`}
@@ -1566,8 +1583,9 @@ const cnotes=sub=>NOTES.filter(n=>n.x===sub);
 const C={v:"exams",exam:"",sub:""};
 function renderComp(){
  const b=$("#compBody");
- if(C.v==="exams")b.innerHTML=`<div class="card stack" style="margin-bottom:12px"><b>Competitive exam practice</b><p class="small muted">Choose an exam. Starter question banks are labelled as original practice; they are not official PYQs. Coverage is being built in phases.</p></div><div class="grid2 exam-grid">${EXAMS.map(x=>`<button class="card exam-card" style="width:100%;text-align:left" data-act="exam" data-v="${esc(x[0])}"><b>${esc(x[0])}</b><div class="muted small">${esc(x[1])}</div></button>`).join("")}</div>${histHtml()}<p class="small muted" style="margin-top:12px">Check the official notification for the current syllabus, eligibility, pattern and marking scheme.</p>`;
- else if(C.v==="exam"){const entrance={"JEE Main":["Physics","Chemistry","Mathematics"],"JEE Advanced":["Physics","Chemistry","Mathematics"],"NEET UG":["Physics","Chemistry","Biology"]};if(entrance[C.exam]){b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Exams</button><h2 style="margin:14px 0 10px">${esc(C.exam)}</h2><p class="small muted" style="margin-bottom:12px">Subject-wise starter practice. The complete official syllabus and full PYQ archive are not yet included.</p>${topMaterials(C.exam==="NEET UG"?"NEET":C.exam)}<div class="sec"><h3>${esc(C.exam)} · Syllabus &amp; resources</h3>${renderResourceCards(C.exam==="NEET UG"?"NEET":C.exam)}</div><div class="stack">${entrance[C.exam].map(sub=>`<div class="card stack"><b>${esc(sub)} · Admin tests</b>${renderPublishedTests(C.exam,sub)}</div>`).join("")}</div><a class="btn" style="margin-top:12px" href="${C.exam==="JEE Advanced"?"https://jeeadv.ac.in/":C.exam==="NEET UG"?"https://exams.nta.ac.in/NEET/":"https://jeemain.nta.nic.in/"}" target="_blank" rel="noopener noreferrer">Official exam website ↗</a>`}else b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Exams</button><h2 style="margin:14px 0 10px">${esc(C.exam)}</h2>${topMaterials(C.exam)}<div class="sec"><h3>${esc(C.exam)} · Syllabus &amp; resources</h3>${renderResourceCards(C.exam)}</div><div class="stack">${CSUBS.map(s=>`<div class="card stack"><b>${esc(s==="Mixed"?"Full mock (all subjects)":s)} · Admin tests</b>${renderPublishedTests(C.exam,s)}</div>`).join("")}</div>`}
+ if(C.v==="exams")b.innerHTML=`<div class="grid2 exam-grid">${EXAMS.map(x=>`<button class="card exam-card" style="width:100%;text-align:left" data-act="exam" data-v="${esc(x[0])}"><b>${esc(x[0])}</b><div class="muted small">${esc(x[1])}</div></button>`).join("")}</div>${histHtml()}<p class="small muted" style="margin-top:12px">Check the official notification for the current syllabus, eligibility, pattern and marking scheme.</p>`;
+ else if(C.v==="exam"){const entrance={"JEE Main":["Physics","Chemistry","Mathematics"],"JEE Advanced":["Physics","Chemistry","Mathematics"],"NEET UG":["Physics","Chemistry","Biology"]},aud=C.exam==="NEET UG"?"NEET":C.exam;
+  b.innerHTML=secView(C,aud,{match:()=>true,subjects:entrance[C.exam]||CSUBS,head:`<button class="btn" data-act="up">${ic("back")}Exams</button><h2 style="margin:14px 0 10px">${esc(C.exam)}</h2>`})}
  else if(C.v==="notes")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back</button><h2 style="margin:14px 0 10px">${esc(C.sub)} — Notes</h2>${notesBlock(cnotes(C.sub))}`;
  else b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back</button><h2 style="margin:14px 0 10px">${esc(C.sub)} — Notes</h2>${notesBlock(cnotes(C.sub))}`;
 }
@@ -2192,7 +2210,7 @@ function renderNotifications(){
 function renderUploadedVideos(){
  const box=$("#adminVideoList");if(!box)return;
  const rows=studyDocsCache.filter(d=>(d.content_type||"").startsWith("Video "));
- box.innerHTML=rows.length?`<div class="sec-h"><div><h2>Videos published by admin</h2><p>Latest learning videos</p></div></div>`+rows.map(d=>`<article class="card vcard"><div class="vinfo"><b>${esc(d.title)}</b><p class="muted small">${esc(d.audience)} · ${esc(d.subject||"General")}</p>${d.content_type==="Video YouTube"?`<a class="btn primary" href="${esc(d.body)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>`:`<video controls playsinline preload="metadata" style="width:100%;max-height:260px;border-radius:12px;margin-top:8px" src="${esc(publicFileUrl(d))}"></video>`}</div></article>`).join(""):'';
+ box.innerHTML=rows.length?`<div class="sec-h"><div><h2>Videos</h2><p>Latest learning videos</p></div></div>`+rows.map(d=>`<article class="card vcard"><div class="vinfo"><b>${esc(d.title)}</b><p class="muted small">${esc(d.audience)} · ${esc(d.subject||"General")}</p>${d.content_type==="Video YouTube"?`<a class="btn primary" href="${esc(d.body)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>`:`<video controls playsinline preload="metadata" style="width:100%;max-height:260px;border-radius:12px;margin-top:8px" src="${esc(publicFileUrl(d))}"></video>`}</div></article>`).join(""):'';
 }
 const LAST_SYSTEM_NOTIFICATION_KEY="jd-last-system-notification-v1";
 async function maybeShowSystemNotification(){
@@ -2266,9 +2284,13 @@ $("#onlineTestPublishForm").addEventListener("submit",async e=>{
  try{
   const payload={version:1,duration,marks,negative,questions};
   const {error}=await authClient.from("study_documents").insert({title:$("#onlineTestTitle").value.trim(),audience:$("#onlineTestAudience").value,subject:$("#onlineTestSubject").value.trim(),chapter:$("#onlineTestChapter").value.trim(),content_type:$("#onlineTestKind").value,body:JSON.stringify(payload),created_by:authUser.id});
-  if(error)throw error;e.target.reset();$("#onlineTestDuration").value=60;$("#onlineTestMarks").value=1;$("#onlineTestNegative").value=0;adminStatus("onlineTestStatus",`Test published successfully (${questions.length} questions).`);await loadStudyDocs();await loadStudentStudyDocs();
+  if(error)throw error;await announce("test",$("#onlineTestTitle").value.trim(),$("#onlineTestAudience").value,$("#onlineTestSubject").value.trim());e.target.reset();$("#onlineTestDuration").value=60;$("#onlineTestMarks").value=1;$("#onlineTestNegative").value=0;adminStatus("onlineTestStatus",`Test published successfully (${questions.length} questions).`);await loadStudyDocs();await loadStudentStudyDocs();
  }catch(err){adminStatus("onlineTestStatus",err.message||"Could not publish test. Check database permissions.",true)}finally{btn.disabled=false}
 });
+async function announce(kind,title,audience,subject){
+ const {error}=await authClient.from("study_documents").insert({title:`New ${kind}: ${title}`,audience:"All users",subject:"General",content_type:"Notification",body:[audience,subject].filter(Boolean).join(" · "),created_by:authUser.id});
+ if(error){console.error(error);toast("Published, but the notification could not be sent.")}
+}
 $("#pdfUploadForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!isStudyAdmin()||!authClient){adminStatus("pdfUploadStatus","Please sign in with the admin account.",true);return}
  const file=$("#pdfFile").files[0];if(!file)return;
@@ -2280,6 +2302,7 @@ $("#pdfUploadForm").addEventListener("submit",async e=>{
   const up=await authClient.storage.from(STUDY_BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});if(up.error)throw up.error;
   const row={title:$("#pdfTitle").value.trim(),audience:$("#pdfAudience").value,subject:$("#pdfSubject").value.trim(),chapter:$("#pdfChapter").value.trim(),content_type:$("#pdfType").value,file_path:path,created_by:authUser.id};
   const ins=await authClient.from("study_documents").insert(row);if(ins.error){await authClient.storage.from(STUDY_BUCKET).remove([path]);throw ins.error}
+  await announce("study material",row.title,row.audience,row.subject);
   e.target.reset();adminStatus("pdfUploadStatus","PDF uploaded and published successfully.");await loadStudyDocs();await loadStudentStudyDocs();
  }catch(err){adminStatus("pdfUploadStatus",err.message||"Upload failed. Check Supabase setup.",true)}
  finally{btn.disabled=false}
@@ -2289,6 +2312,7 @@ $("#notesPublishForm").addEventListener("submit",async e=>{
  try{
   const row={title:$("#noteTitle").value.trim(),audience:$("#noteAudience").value,subject:$("#noteSubject").value.trim(),content_type:"Notes",body:$("#noteBody").value.trim(),created_by:authUser.id};
   const {error}=await authClient.from("study_documents").insert(row);if(error)throw error;
+  await announce("notes",row.title,row.audience,row.subject);
   e.target.reset();adminStatus("notesStatus","Notes published successfully.");await loadStudyDocs();await loadStudentStudyDocs();
  }catch(err){adminStatus("notesStatus",err.message||"Could not publish notes.",true)}
 });
@@ -2309,7 +2333,7 @@ $("#videoPublishForm").addEventListener("submit",async e=>{
    row.content_type="Video MP4";row.file_path=path;
   }
   const {error}=await authClient.from("study_documents").insert(row);if(error)throw error;
-  e.target.reset();$("#videoSubject").value="General";adminStatus("videoStatus","Video published successfully.");await loadStudyDocs();await loadStudentStudyDocs();
+  await announce("video",title,audience,subject);e.target.reset();$("#videoSubject").value="General";adminStatus("videoStatus","Video published successfully.");await loadStudyDocs();await loadStudentStudyDocs();
  }catch(err){adminStatus("videoStatus",err.message||"Video publish failed. Check storage setup.",true)}
  finally{btn.disabled=false}
 });
@@ -2633,6 +2657,30 @@ heads.forEach(h=>{h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('a
 const toggle=h=>{const m=h.parentElement,on=!m.classList.contains('open');heads.forEach(x=>{x.parentElement.classList.remove('open');x.setAttribute('aria-expanded','false')});if(on){m.classList.add('open');h.setAttribute('aria-expanded','true');m.scrollIntoView({block:'nearest'})}};
 p.addEventListener('click',e=>{const h=e.target.closest('.admin-module-head');if(h&&!e.target.closest('button'))toggle(h)});
 p.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.admin-module-head')){e.preventDefault();toggle(e.target)}});
+})();
+</script>
+<script>
+[["learnBody",()=>L,()=>renderLearn()],["compBody",()=>C,()=>renderComp()]].forEach(([id,state,draw])=>{
+ const el=document.getElementById(id);if(!el)return;
+ el.addEventListener('click',e=>{const st=state();if(e.target.closest('[data-act="exam"],[data-act="sub"],[data-act="cls"],[data-act="stream"],[data-act="up"]')){st.sec="";st.tsub=null}},true);
+ el.addEventListener('click',e=>{const st=state(),a=e.target.closest('[data-sec],[data-tsub],[data-secback]');if(!a)return;
+  if(a.hasAttribute('data-sec')){st.sec=a.dataset.sec;st.tsub=null}else if(a.hasAttribute('data-tsub'))st.tsub=a.dataset.tsub;else if(st.tsub!=null)st.tsub=null;else st.sec="";
+  draw()});
+});
+</script>
+<style>
+.app-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.app-tile{aspect-ratio:auto;min-height:0;padding:10px 6px;gap:4px;border-radius:14px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.app-tile .tile-icon{width:32px;height:32px;border-radius:10px;font-size:18px}
+.app-tile small{font-size:10px}
+@media(max-width:900px){#jaayuPanel:not([hidden]){position:fixed!important;top:calc(var(--jy-top,0px) + 8px)!important;bottom:auto!important;left:8px!important;right:8px!important;width:auto!important;height:calc(var(--jy-h,100dvh) - 16px)!important;min-height:0!important;max-height:none!important;z-index:10002!important}
+#jaayuPanel>:not(#jaayuMessages){flex-shrink:0}#jaayuMessages{min-height:0}}
+</style>
+<script>
+(()=>{const p=document.getElementById('jaayuPanel'),m=document.getElementById('jaayuMessages'),v=window.visualViewport;if(!p||!m)return;
+const fit=()=>{p.style.setProperty('--jy-h',(v?v.height:innerHeight)+'px');p.style.setProperty('--jy-top',(v?v.offsetTop:0)+'px');requestAnimationFrame(()=>m.scrollTop=m.scrollHeight)};
+(v||window).addEventListener('resize',fit);v&&v.addEventListener('scroll',fit);
+new MutationObserver(fit).observe(p,{attributes:true,attributeFilter:['hidden']});fit();
 })();
 </script>
 </body>
