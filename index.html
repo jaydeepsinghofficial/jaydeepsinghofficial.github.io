@@ -69,13 +69,13 @@ textarea.field{min-height:120px;resize:vertical;line-height:1.6}
 /* splash (diya) */
 #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#174d38,#0a1f16 55%,#06120c);color:#fff;transition:opacity .6s,visibility .6s}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.sp{text-align:center;width:min(90%,400px)}
+.sp{text-align:center;width:min(90%,400px);transform:translateY(-4vh)}
 .lamp{height:140px;width:170px;position:relative;margin:0 auto 14px;display:grid;place-items:end center}
 .lg{position:absolute;width:170px;height:170px;top:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,102,.26),transparent 68%);animation:pulse 2.2s ease-in-out infinite}
 .lb{position:relative;width:100px;height:42px;margin-bottom:12px;border-radius:10% 10% 55% 55%;background:linear-gradient(180deg,#f2d39b,#b77935 60%,#77471e);box-shadow:inset 0 4px 6px #fff6,0 14px 25px #0005}
 .lb:before{content:'';position:absolute;top:-8px;left:4px;width:92px;height:17px;border-radius:50%;background:linear-gradient(#f9e1ad,#c78c45)}
 .lf{position:absolute;left:50%;top:18px;width:27px;height:57px;transform:translateX(-50%);border-radius:80% 15% 70% 50%;background:radial-gradient(ellipse at 65% 70%,#fffce4 0 18%,#ffd56b 42%,#f28a29 72%,transparent 74%);filter:drop-shadow(0 0 17px #ffbd4e);animation:flame 1.3s ease-in-out infinite alternate}
-.spp{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #d9b869;margin:0 auto 12px;background:#0a4a30}
+.spp{display:block;width:min(36vw,22vh,140px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #d9b869;margin:6px auto 20px;background:#0a4a30}
 .sp-name{font-family:var(--serif);font-size:clamp(24px,7vw,32px);font-weight:700;letter-spacing:.18em}
 .sp-role{margin-top:8px;font-size:11px;letter-spacing:.3em;color:#e6cf8f}
 @keyframes pulse{50%{transform:scale(1.08);opacity:.75}}
@@ -2273,12 +2273,16 @@ async function maybeShowSystemNotification(){
   localStorage.setItem(LAST_SYSTEM_NOTIFICATION_KEY,String(latest.id));
  }catch(e){console.warn("System notification could not be shown:",e)}
 }
+let lastDocsSig=null;
 async function loadStudentStudyDocs(){
  if(!authClient)return false;
  try{
   const {data,error}=await authClient.from("study_documents").select("id,title,audience,subject,chapter,content_type,body,file_path,created_at").order("created_at",{ascending:false}).limit(300);
   if(error)throw error;
   studyDocsCache=data||[];
+  const sig=JSON.stringify([studyDocsCache,(await authClient.auth.getSession()).data?.session?.user?.id||""]);
+  if(sig===lastDocsSig){updateNotificationBadge();return true}
+  lastDocsSig=sig;
   updateNotificationBadge();
   maybeShowSystemNotification();
   if($("#s-learning").classList.contains("active"))renderLearn();
