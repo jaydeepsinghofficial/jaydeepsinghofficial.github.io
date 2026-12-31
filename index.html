@@ -492,15 +492,17 @@ body.game-open{overflow:hidden!important;touch-action:none}
    </div>
   </div>
   <div class="grid2" style="margin-top:12px">
-   <button class="card row" style="align-items:center;text-align:left" data-go="stopwatch"><span class="tile-icon">⏱️</span><b>Study Stopwatch</b><span class="dot" id="swDot" hidden></span></button>
+   <button class="card row" style="align-items:center;text-align:left" data-go="learning" data-start-tab="myl"><span class="tile-icon">📊</span><b>My Progress</b></button>
    <button class="card row" style="align-items:center;text-align:left" data-go="diary"><span class="tile-icon">📖</span><b>Personal Diary</b></button>
+   <button class="card row" style="align-items:center;text-align:left" data-go="stopwatch"><span class="tile-icon">⏱️</span><b>Study Stopwatch</b><span class="dot" id="swDot" hidden></span></button>
+   <button class="card row" style="align-items:center;text-align:left" data-go="settings"><span class="tile-icon">⚙️</span><b>Settings</b></button>
   </div>
   <div class="sec" id="exploreSection">
    <div class="sec-h"><div><h2>Explore</h2><p>Quick access</p></div></div>
    <div class="grid3 explore-grid">
     <button class="q" data-go="learning" style="--a:#0b5d3b;--b:#1fa86b"><span class="qi"><i data-ic="cap"></i></span><span class="ql">Learning<br>Class 1–12</span></button>
     <button class="q" data-go="compete" style="--a:#b7791f;--b:#e9b44c"><span class="qi"><i data-ic="trophy"></i></span><span class="ql">Competitive Exams</span></button>
-    <button class="q" data-go="ai" style="--a:#6d28d9;--b:#a78bfa"><span class="qi"><i data-ic="sparkle"></i></span><span class="ql">AI Creator Studio</span></button>
+    <button class="q" data-go="ai" style="--a:#6d28d9;--b:#a78bfa"><span class="qi"><i data-ic="sparkle"></i></span><span class="ql">AI Studio</span></button>
     <button class="q" data-go="tools" style="--a:#0369a1;--b:#38bdf8"><span class="qi"><i data-ic="tools"></i></span><span class="ql">Smart Calculators</span></button>
     <button class="q" data-go="tools" data-tool="pgen" style="--a:#be185d;--b:#f472b6"><span class="qi"><i data-ic="wand"></i></span><span class="ql">Prompt Generator</span></button>
     <button class="q" data-go="aiapps" style="--a:#0f766e;--b:#2dd4bf"><span class="qi"><i data-ic="ext"></i></span><span class="ql">AI &amp; Apps</span></button>
@@ -583,9 +585,10 @@ body.game-open{overflow:hidden!important;touch-action:none}
 
  <!-- AI CREATOR STUDIO -->
  <section class="screen" id="s-ai">
-  <div class="page-h"><div class="eyebrow">Your AI toolkit</div><h1>AI Creator Studio</h1></div>
-  <div class="app-tiles"><button class="app-tile" data-go="tools" data-tool="lib"><span class="tile-icon">📚</span><span>Prompt Library</span><small>Ready prompts</small></button><button class="app-tile" data-go="tools" data-tool="saved"><span class="tile-icon">🔖</span><span>Saved Prompts</span><small>Aapke save kiye hue</small></button><button class="app-tile" data-go="tools" data-tool="helper"><span class="tile-icon">🎓</span><span>Study Helper</span><small>Padhai me madad</small></button><button class="app-tile" id="readyBtn" type="button"><span class="tile-icon">🧰</span><span>Ready Tools</span><small>Tools dekhein</small></button></div>
-  <div id="readyBox" hidden style="margin-top:12px"><input class="field" id="aiSearch" type="search" placeholder="Search tools…" aria-label="Search AI tools"><div class="chips" id="aiFilters" style="margin-top:10px"><button class="chip active" data-f="all">All prompts</button><button class="chip" data-f="photo">Photo</button><button class="chip" data-f="video">Video</button><button class="chip" data-f="writing">Writing</button></div><div class="tg" id="aiGrid" style="margin-top:12px"></div></div>
+  <div class="page-h"><div class="eyebrow">Your AI toolkit</div><h1>AI Studio</h1></div>
+  <div id="xp"><div class="card" id="xpBox" hidden></div></div>
+  <div class="app-tiles"><button class="app-tile" data-go="tools" data-tool="lib"><span class="tile-icon">📚</span><span>Prompt Library</span></button><button class="app-tile" data-go="tools" data-tool="saved"><span class="tile-icon">🔖</span><span>Saved Prompts</span></button><button class="app-tile" data-go="tools" data-tool="helper"><span class="tile-icon">🎓</span><span>Study Helper</span></button><button class="app-tile" id="readyBtn" type="button"><span class="tile-icon">🧰</span><span>Ready Tools</span></button><button class="app-tile" type="button" data-x="test"><span class="tile-icon">✨</span><span>AI Test</span></button><button class="app-tile" type="button" data-x="ca"><span class="tile-icon">📰</span><span>Current Affairs</span></button><button class="app-tile" type="button" data-x="quiz"><span class="tile-icon">❓</span><span>Daily Quiz</span></button></div>
+  <div id="readyBox" hidden ><div class="backrow"><button type="button" class="ib back-icon" id="readyBack" aria-label="Go back"><i data-ic="back"></i></button></div><div class="xhero"><span>🧰</span><h2>Ready Tools</h2></div><input class="field" id="aiSearch" type="search" placeholder="Search tools…" aria-label="Search AI tools"><div class="chips" id="aiFilters" style="margin-top:10px"><button class="chip active" data-f="all">All prompts</button><button class="chip" data-f="photo">Photo</button><button class="chip" data-f="video">Video</button><button class="chip" data-f="writing">Writing</button></div><div class="tg" id="aiGrid" style="margin-top:12px"></div></div>
  </section>
 
  <!-- AI APPS DIRECTORY -->
@@ -829,7 +832,7 @@ const UPDATES=[
  {g:"2026",t:"Echoes of Destiny",x:"The debut book is available in English on Amazon and Google Play."},
  {g:"Available",t:"Hindi edition — नियति की गूँज",x:"Now available on Amazon and Flipkart."},
  {g:"New",t:"Learning & exams",x:"CBSE class indexes and starter practice content are available; syllabus and question coverage is being expanded in phases."},
- {g:"New",t:"AI Creator Studio",x:"Prompt generator, 200+ ready prompts and links to chat, image and video AI tools."},
+ {g:"New",t:"AI Studio",x:"Prompt generator, 200+ ready prompts and links to chat, image and video AI tools."},
  {g:"Live",t:"Official app",x:"Books, learning, videos, AI utilities and creative work in one place."},
  {g:"Future",t:"New content",x:"New lectures, videos, projects and creative work will be added here."}];
 const PROJECTS=[
@@ -876,11 +879,12 @@ const SUBJECTS_BY_CLASS={
  12:["English Core","Hindi Core","Physics","Chemistry","Mathematics","Biology","Accountancy","Business Studies","Economics","History","Geography","Political Science","Psychology","Sociology","Computer Science","Informatics Practices","Physical Education"]
 };
 const STREAMS={Science:["Physics","Chemistry","Mathematics","Biology","Computer Science","Informatics Practices","Physical Education"],Commerce:["Accountancy","Business Studies","Economics","Mathematics","English Core","Hindi Core","Informatics Practices","Physical Education"],Humanities:["History","Geography","Political Science","Psychology","Sociology","Economics","English Core","Hindi Core","Physical Education"]};
+for(const [k,m] of [["PCM","Mathematics"],["PCB","Biology"]])STREAMS[k]=["Physics","Chemistry",m,"English Core","Physical Education","Computer Science","Informatics Practices","Hindi Core"];
 const CHAPTERS=(window.JD_SYLLABUS&&JD_SYLLABUS.chapterIndex)||{};
 function chaptersFor(cls,sub){return CHAPTERS[cls+"|"+sub]||[];}
 function subjectsFor(cls){if(+cls>=11){if(L.stream)return STREAMS[L.stream].filter(s=>(SUBJECTS_BY_CLASS[cls]||[]).includes(s));return SUBJECTS_BY_CLASS[cls]||[];}return SUBJECTS_BY_CLASS[cls]||SCHOOL;}
 const OFFICIAL_CURRICULUM="https://cbseacademic.nic.in/curriculum_2027.html";
-const EXAMS=[["JEE Main","Engineering entrance · Physics, Chemistry, Mathematics"],["JEE Advanced","Advanced engineering entrance · subject-wise practice"],["NEET UG","Medical entrance · Physics, Chemistry, Biology"],["SSC","CGL · CHSL · MTS · GD and similar"],["Banking","IBPS · SBI · RBI and similar"],["Railway","RRB NTPC · Group D · ALP and similar"],["State Exams","State commissions · Police · Patwari and similar"],["Defence","Agniveer · NDA · CDS and similar"],["Teaching","CTET · State TET · KVS/NVS and similar"]];
+const EXAMS=[["JEE Main","Engineering entrance · Physics, Chemistry, Mathematics"],["JEE Advanced","Advanced engineering entrance · subject-wise practice"],["NEET UG","Medical entrance · Physics, Chemistry, Biology"],["SSC","CGL · CHSL · MTS · GD and similar"],["Banking","IBPS · SBI · RBI and similar"],["Railway","RRB NTPC · Group D · ALP and similar"],["State Exams","State commissions · Police · Patwari and similar"],["Defence","Agniveer · NDA · CDS and similar"],["Teaching","CTET · State TET · KVS/NVS and similar"],["CA","Chartered Accountant · Foundation, Inter, Final"]];
 const CSUBS=["English","Hindi","Reasoning","Mathematics","GK/GS","Mixed"];
 const CDUR={English:25,Hindi:25,Reasoning:35,Mathematics:40,"GK/GS":25,Mixed:60}; // minutes for 50 questions
 
@@ -1467,10 +1471,12 @@ function secView(st,aud,o){
  const docs=studyDocsCache.filter(d=>(d.audience===aud||aud==="NEET UG"&&d.audience==="NEET")&&secOf(d)&&o.match(d)),of=k=>docs.filter(d=>secOf(d)===k),extra=o.extra||{};
  if(!st.sec)return o.head+`<div class="app-tiles">${SECS.map(x=>box("sec",x[0],x[1],x[2],of(x[0]).length+" items")).join("")}</div>`;
  const meta=SECS.find(x=>x[0]===st.sec),rows=of(st.sec);let html="";
- if(st.sec==="tests"&&o.subjects){
+ if(o.subjects&&(st.sec==="tests"||o.subjects.length)){
   const names=[...o.subjects];rows.forEach(d=>{const n=String(d.subject||"General").trim();if(!names.some(x=>norm(x)===norm(n)))names.push(n)});
-  if(st.tsub==null)html=names.length?`<div class="app-tiles">${names.map(n=>box("tsub",n,"✅",n==="Mixed"?"Full Mock":n,rows.filter(d=>norm(d.subject||"General")===norm(n)).length+" tests")).join("")}</div>`:'<div class="empty">No tests yet.</div>';
-  else html=renderPublishedTests(aud,rows.some(d=>norm(d.subject)===norm(st.tsub))?st.tsub:(st.tsub==="General"?"":st.tsub));
+  const inSub=n=>rows.filter(d=>norm(d.subject||"General")===norm(n));
+  if(st.tsub==null)html=names.length?`<div class="app-tiles">${names.map(n=>box("tsub",n,meta[1],n==="Mixed"&&st.sec==="tests"?"Full Mock":n,inSub(n).length+" items")).join("")}</div>`:'<div class="empty">Nothing here yet.</div>';
+  else if(st.sec==="tests")html=renderPublishedTests(aud,rows.some(d=>norm(d.subject)===norm(st.tsub))?st.tsub:(st.tsub==="General"?"":st.tsub));
+  else html=inSub(st.tsub).map(docCard).join("");
  }else if(st.sec==="tests")html=rows.length?[...new Set(rows.map(d=>d.subject||""))].map(n=>renderPublishedTests(aud,n)).join(""):"";
  else html=rows.map(docCard).join("");
  html+=extra[st.sec]||"";
@@ -1479,7 +1485,7 @@ function secView(st,aud,o){
 function renderLearnClassic(){
  const b=$("#learnBody");
  if(L.v==="classes")b.innerHTML=`<div class="grid3">${CLASSES.map(c=>`<button class="sub" data-act="cls" data-v="${c}"><div class="bd">${c}</div><b>Class ${c}</b><small>${c<11?"School subjects":"Choose stream"}</small></button>`).join("")}</div>${histHtml()}`;
- else if(L.v==="streams")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Classes</button><h2 style="margin:14px 0 10px">Class ${L.cls}: choose stream</h2><div class="grid2">${Object.keys(STREAMS).map(s=>`<button class="sub" data-act="stream" data-v="${s}"><div class="bd">${s==="Science"?"⚗":s==="Commerce"?"₹":"✦"}</div><b>${s}</b><small>${STREAMS[s].join(" · ")}</small></button>`).join("")}</div>`;
+ else if(L.v==="streams")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Classes</button><h2 style="margin:14px 0 10px">Class ${L.cls}: choose stream</h2><div class="grid2">${(L.sci?["PCM","PCB"]:["Science","Commerce","Humanities"]).map(s=>`<button class="sub" data-act="stream" data-v="${s}"><div class="bd">${s==="Science"?"⚗":s==="PCM"?"📐":s==="PCB"?"🧬":s==="Commerce"?"₹":"✦"}</div><b>${s}</b><small>${STREAMS[s].join(" · ")}</small></button>`).join("")}</div>`;
  else if(L.v==="subjects")b.innerHTML=`<button class="btn" data-act="up">${ic("back")} ${L.cls>=11?"Streams":"Classes"}</button><h2 style="margin:14px 0 10px">Class ${L.cls}${L.stream?" · "+L.stream:""}</h2><div class="grid2">${subjectsFor(L.cls).map(s=>`<button class="sub" data-act="sub" data-v="${esc(s)}"><div class="bd">${esc(s.split(" ").map(w=>w[0]).join("").slice(0,2))}</div><b>${esc(s)}</b><small>${chaptersFor(L.cls,s).length} chapters · ${notesFor(L.cls,s).length} notes</small></button>`).join("")}</div>`;
  else if(L.v==="subject"){const R=RESOURCES[L.cls+"|"+L.sub]||[],chs=chaptersFor(L.cls,L.sub),aud="CBSE Class "+L.cls;
   const extra={syllabus:chs.length?`<div class="app-tiles">${chs.map((ch,i)=>`<button class="app-tile" data-act="chapter" data-v="${i}"><span class="tile-icon">📘</span><span>Chapter ${i+1}</span><small>${esc(ch)}</small></button>`).join("")}</div>`:"",video:R.map(x=>`<a class="card" style="display:block;margin-bottom:10px" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><b>▶️ ${esc(x.t)}</b></a>`).join("")};
@@ -1487,17 +1493,17 @@ function renderLearnClassic(){
  }
  else if(L.v==="chapter"){const ch=chaptersFor(L.cls,L.sub)[L.chapterIndex]||"Chapter";const bankKey=`cbse|${L.cls}|${L.sub}|${L.chapterIndex}`;const bank=(window.JD_QUESTION_BANK&&JD_QUESTION_BANK.sets&&JD_QUESTION_BANK.sets[bankKey])||[];b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back to ${esc(L.sub)}</button><div class="page-h" style="margin-top:16px"><div class="eyebrow">Class ${L.cls} · ${esc(L.sub)} · Chapter ${L.chapterIndex+1}</div><h1>${esc(ch)}</h1><p>Use this chapter page to study, practise and track your mistakes. Confirm the exact syllabus and chapter title against your prescribed textbook for 2026–27.</p></div><div class="card stack"><b>Study checklist</b><p>1. Read the prescribed chapter and write key definitions/formulas.</p><p>2. Work through examples without looking at the solution.</p><p>3. Attempt textbook exercises and explain each answer.</p><p>4. Revise incorrect questions before taking the test again.</p></div><div class="card stack" style="margin-top:12px"><b>Chapter tests</b>${renderPublishedTests("CBSE Class "+L.cls,L.sub,ch)}<a class="btn" href="${OFFICIAL_CURRICULUM}" target="_blank" rel="noopener noreferrer">Check official syllabus ↗</a></div>`}
  else b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back</button><h2 style="margin:14px 0 10px">Class ${L.cls} · ${esc(L.sub)} — Notes</h2>${notesBlock(notesFor(L.cls,L.sub))}`;
- if(L.v==="subjects"){const all=(L.cls>=11?Object.values(STREAMS).flat():subjectsFor(L.cls)).map(norm),view=secView(L,"CBSE Class "+L.cls,{match:d=>!all.includes(norm(d.subject)),subjects:[],head:`<h3 style="margin:18px 0 10px">Class ${L.cls} · General</h3>`});if(L.sec)b.innerHTML=view;else b.insertAdjacentHTML("beforeend",view)}
 }
 $("#learnBody").addEventListener("click",e=>{
  const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
- if(a==="cls"){L.cls=+el.dataset.v;L.sub="";L.stream="";L.v=L.cls>=11?"streams":"subjects"}
- else if(a==="stream"){L.stream=el.dataset.v;L.v="subjects"}
+ if(a==="cls"){L.sci=false;L.cls=+el.dataset.v;L.sub="";L.stream="";L.v=L.cls>=11?"streams":"subjects"}
+ else if(a==="stream"){if(el.dataset.v==="Science")L.sci=true;else{L.stream=el.dataset.v;L.v="subjects"}}
  else if(a==="sub"){L.sub=el.dataset.v;L.panel="";L.v="subject"}
  else if(a==="panel"){L.panel=el.dataset.v}
  else if(a==="panelback"){L.panel=""}
  else if(a==="chapter"){L.chapterIndex=+el.dataset.v;L.v="chapter"}
  else if(a==="notes"){L.v="notes"}
+ else if(a==="up"&&L.v==="streams"&&L.sci){L.sci=false}
  else if(a==="up"){if(L.v==="subject"&&L.panel){L.panel="";renderLearn();return}L.v=L.v==="notes"?"subject":L.v==="chapter"?"subject":L.v==="subject"?"subjects":L.v==="subjects"&&L.cls>=11?"streams":"classes"}
  else if(a==="nl"){setNL(el.dataset.v)}
  else if(a==="test"){startTest({sub:L.sub,cls:L.cls,n:+el.dataset.n,title:`Class ${L.cls} · ${L.sub}`,origin:"learning"});return}
@@ -1611,17 +1617,19 @@ const C={v:"exams",exam:"",sub:""};
 function renderComp(){
  const b=$("#compBody");
  if(C.v==="exams")b.innerHTML=`<div class="grid2 exam-grid">${EXAMS.map(x=>`<button class="card exam-card" style="width:100%;text-align:left" data-act="exam" data-v="${esc(x[0])}"><b>${esc(x[0])}</b><div class="muted small">${esc(x[1])}</div></button>`).join("")}</div>${histHtml()}<p class="small muted" style="margin-top:12px">Check the official notification for the current syllabus, eligibility, pattern and marking scheme.</p>`;
- else if(C.v==="exam"){const entrance={"JEE Main":["Physics","Chemistry","Mathematics"],"JEE Advanced":["Physics","Chemistry","Mathematics"],"NEET UG":["Physics","Chemistry","Biology"]},aud=C.exam;
-  b.innerHTML=secView(C,aud,{match:()=>true,subjects:entrance[C.exam]||CSUBS,head:`<button class="btn" data-act="up">${ic("back")}Exams</button><h2 style="margin:14px 0 10px">${esc(C.exam)}</h2>`})}
+ else if(C.v==="group")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Exams</button><h2 style="margin:14px 0 10px">${esc(C.group)}</h2><div class="grid2 exam-grid">${[...Object.keys(JDG[C.group]),C.group].map(n=>`<button class="card exam-card" style="width:100%;text-align:left" data-act="subexam" data-v="${esc(n)}"><b>${esc(n===C.group?n+" (All exams)":n)}</b></button>`).join("")}</div>`;
+ else if(C.v==="exam"){const entrance={"JEE Main":["Physics","Chemistry","Mathematics"],"JEE Advanced":["Physics","Chemistry","Mathematics"],"NEET UG":["Physics","Chemistry","Biology"],CA:["Accounting","Business Laws","Taxation","Costing","Auditing","Economics","Mixed"]},aud=C.exam;
+  b.innerHTML=secView(C,aud,{match:()=>true,subjects:jdSubs(C.exam),head:`<button class="btn" data-act="up">${ic("back")}Exams</button><h2 style="margin:14px 0 10px">${esc(C.exam)}</h2>`})}
  else if(C.v==="notes")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back</button><h2 style="margin:14px 0 10px">${esc(C.sub)} — Notes</h2>${notesBlock(cnotes(C.sub))}`;
  else b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Back</button><h2 style="margin:14px 0 10px">${esc(C.sub)} — Notes</h2>${notesBlock(cnotes(C.sub))}`;
 }
 $("#compBody").addEventListener("click",e=>{
  const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
- if(a==="exam"){C.exam=el.dataset.v;C.v="exam"}
+ if(a==="exam"){C.exam=el.dataset.v;C.sec=C.tsub=null;if(JDG[C.exam]){C.group=C.exam;C.v="group"}else{C.group=null;C.v="exam"}}
+ else if(a==="subexam"){C.exam=el.dataset.v;C.sec=C.tsub=null;C.v="exam"}
  else if(a==="banktest"){const n=+el.dataset.n;if(n>0){startTest({sub:el.dataset.sub,cls:0,n,bankKey:el.dataset.key,title:`${C.exam} · ${el.dataset.sub}`,origin:"compete"});return}}
  else if(a==="cnotes"){C.sub=el.dataset.v;C.v="notes"}
- else if(a==="up"){C.v=C.v==="notes"?"exam":"exams"}
+ else if(a==="up"){C.v=C.v==="notes"?"exam":C.v==="exam"&&C.group?"group":"exams"}
  else if(a==="nl"){setNL(el.dataset.v)}
  else if(a==="ctest"){const s=el.dataset.v;startTest({sub:s,cls:0,n:50,title:`${C.exam} · ${s==="Mixed"?"Full mock":s}`,origin:"compete"});return}
  renderComp();
@@ -2736,7 +2744,7 @@ mic.onclick=()=>{if(!SR||!/^https:|^http:\/\/localhost/.test(location.href)){tel
  rec=new SR();rec.lang='hi-IN';rec.interimResults=true;const before=input.value?input.value+' ':'';
  rec.onresult=e=>{input.value=before+Array.from(e.results).map(r=>r[0].transcript).join('')};
  rec.onerror=e=>{say('Message Jaayu...');tell(e.error==='not-allowed'||e.error==='service-not-allowed'?help:e.error==='no-speech'?'Awaaz sunai nahi di. Dobara mic dabaiye.':'Voice kaam nahi kiya. Type karke bhejiye.')};
- rec.onend=()=>{rec=null;mic.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>'};
+ rec.onend=()=>{rec=null;window.jyRoman&&jyRoman();mic.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>'};
  try{rec.start();mic.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>';say('Listening…')}catch(e){rec=null;tell(help)}};
 send.addEventListener('click',()=>{rec?.abort();say('Message Jaayu...')})})();
 </script>
@@ -2829,7 +2837,7 @@ const h=new Date().getHours(),g=document.getElementById('ogreet');if(g)g.textCon
 .screen>h2,#learnBody>h2,#compBody>h2,.sec>h3{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:18px;padding:12px 16px;box-shadow:var(--sh)}
 </style>
 <script>
-(()=>{const g=id=>document.getElementById(id);const rb=g('readyBtn');if(rb)rb.onclick=()=>{const x=g('readyBox');x.hidden=!x.hidden;if(!x.hidden)x.scrollIntoView({behavior:'smooth'})};
+(()=>{const g=id=>document.getElementById(id);const rb=g('readyBtn');if(rb)rb.onclick=()=>{const x=g('readyBox');x.hidden=false;x.scrollTop=0};g('readyBack').onclick=()=>g('readyBox').hidden=true;window.addEventListener('hashchange',()=>g('readyBox').hidden=true);
 const go=g('pgGo'),out=g('pgOut');if(!go||!out)return;
 const box=document.createElement('div');box.className='stack';go.parentElement.after(box);
 const mk=(parent,label,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;parent.append(b);return b};
@@ -2846,6 +2854,64 @@ mk(box,'Jaayu se detail me likhwayein','btn primary full',()=>{const idea=g('pg1
 const row=document.createElement('div');row.className='row';box.append(row,state);
 [['Zyada detail','add much more detail'],['Chhota karein','make it shorter'],['Hindi me','translate it to Hindi'],['3 versions','give 3 clearly different versions']].forEach(([l,c])=>mk(row,l,'chip',()=>{if(!out.value.trim()){state.textContent='Pehle prompt banaiye.';return}ask('Rewrite this AI prompt: '+c+'. Return only the prompt.\n\n'+out.value)}));
 })();
+</script>
+<style>.xpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.xpg button{padding:12px 6px;text-align:center}.xpg b,.xpg small{display:block;font-size:13px}#xpBox{position:fixed;inset:0;z-index:900;overflow:auto;margin:0;border-radius:0;background:var(--surface);padding:calc(16px + env(safe-area-inset-top)) 16px 90px}#xpBox[hidden]{display:none}#readyBox{position:fixed;inset:0;z-index:900;overflow:auto;background:var(--surface);padding:calc(16px + env(safe-area-inset-top)) 16px 90px}#readyBox[hidden]{display:none}#xpBox .field,#xpBox .btn{margin-top:8px}#xpBox .xo{display:block;width:100%;text-align:left}.xhero{display:flex;align-items:center;gap:12px;margin:10px 0 16px;padding:20px 16px;border-radius:20px;border:1px solid var(--line);border-left:6px solid var(--brand);background:linear-gradient(135deg,var(--soft),var(--surface));box-shadow:0 6px 18px #0002}.xhero span{font-size:34px}.xhero h2{margin:0}.xcard{margin:10px 0;padding:14px;border-radius:16px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--surface);box-shadow:0 4px 12px #0001}.xcard .btn{width:100%}#xpBox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style>
+<script>
+(()=>{const U='https://pvzlajiauarmrzsfscbm.supabase.co/functions/v1/jaayu-chat',box=document.getElementById('xpBox'),E=v=>esc(v);
+const ask=async p=>{let t;const late=new Promise((_,no)=>t=setTimeout(()=>no(new Error('timed out')),60000));try{const r=await Promise.race([late,fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:p}]})})]);if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();if(!d.reply)throw new Error('empty reply');return d.reply}finally{clearTimeout(t)}};
+const day=()=>new Date().toLocaleDateString('en-CA'),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let run=0;
+const $x=i=>box.querySelector('#'+i),close=()=>{run++;box.hidden=true};
+const page=(title,html)=>{box.hidden=false;box.innerHTML=`<div class="backrow"><button type="button" class="ib back-icon" id="xback" aria-label="Go back">${ic("back")}</button></div><div class="xhero"><span>${{'AI Test':'✨','Current Affairs':'📰'}[title]||'❓'}</span><h2>${title}</h2></div><div id="xbody">${html}</div>`;$x('xback').onclick=close;box.scrollTop=0};
+const fail=(e,again)=>{$x('xbody').innerHTML=`<p>Could not load (${E(e&&e.name==='AbortError'?'timed out':e&&e.message||'server error')}).</p><button type="button" class="btn" id="xre">Retry</button>`;$x('xre').onclick=again};
+const parse=t=>JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length===4&&x.o[+x.a]!==undefined).map(x=>({q:x.q,o:x.o,a:+x.a,e:x.e||''}));
+async function make(title,topic,n,key){const id=++run,again=()=>make(title,topic,n,key);page(E(title),'<p id="xp1">Preparing questions…</p>');let q=key&&get(key)||[];
+ try{let tries=0;while(q.length<n&&tries++<Math.ceil(n/5)+2){try{const t=await ask(`Create ${Math.min(5,n-q.length)} multiple choice questions in English (use the subject's own language for language subjects). ${topic}. Do not repeat: ${q.map(x=>x.q.slice(0,50)).join(' | ')}. Reply with ONLY a JSON array: [{"q":"","o":["","","",""],"a":0,"e":""}] where a is the index of the correct option.`);q=q.concat(parse(t)).slice(0,n)}catch(e){if(tries>1&&!q.length)throw e}
+   if(id!==run)return;$x('xp1').textContent=`Preparing questions… ${q.length}/${n}`}
+  if(!q.length)throw new Error('no questions received')}catch(e){if(id===run)fail(e,again);return}
+ if(key)put(key,q);const bank=window.JD_QUESTION_BANK=window.JD_QUESTION_BANK||{};bank.sets=bank.sets||{};const k='ai|'+Date.now();bank.sets[k]=q;close();
+ startTest({bankKey:k,n:q.length,sub:'Mixed',cls:0,title,origin:'compete'})}
+function testForm(){page('AI Test','<div class="xcard"><input class="field" id="xl" placeholder="Class or exam"><input class="field" id="xs" placeholder="Subject"><input class="field" id="xt" placeholder="Chapter or topic (optional)"><select class="field" id="xc"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select><button type="button" class="btn primary" id="xm">Start Test</button></div>');
+ $x('xm').onclick=()=>{const l=$x('xl').value.trim(),u=$x('xs').value.trim(),t=$x('xt').value.trim();if(!l||!u){$x(l?'xs':'xl').focus();return}make(`${l} · ${u}`,`Class or exam: ${l}. Subject: ${u}. Topic: ${t||'full syllabus'}. Match that level and pattern`,+$x('xc').value)}}
+function affairs(){let adm=[];try{adm=studyDocsCache.filter(d=>/current affairs/i.test(d.title+' '+d.subject)&&d.body&&d.content_type!=='Notification').slice(0,5)}catch(e){}
+ page('Current Affairs',adm.map(d=>`<p><b>${E(d.title)}</b><br>${E(d.body)}</p>`).join('')+'<div class="row"><button type="button" class="btn" data-m="d">Today</button><button type="button" class="btn" data-m="m">This month</button></div><p class="small muted">AI-generated. May not include the latest news.</p><div id="xr"></div>');
+ const load=async m=>{const id=++run,key='jd-ca2-'+m+(m==='d'?day():day().slice(0,7)),out=$x('xr');let t=get(key);
+  if(!t){out.textContent='Loading…';try{t=await ask(`Today is ${day()}. In English, list ${m==='d'?8:15} current affairs points for competitive exams from the most recent period you have knowledge of. State the month and year of each. Do not invent news. Plain text.`);put(key,t)}catch(e){if(id===run){out.innerHTML='Could not load. Tap the button again.'}return}}
+  if(id===run)out.replaceChildren(...t.split('\n').filter(l=>l.trim()).map(l=>Object.assign(document.createElement('div'),{className:'xcard',textContent:l.replace(/[*#]/g,'').trim()})))};
+ box.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>load(x.dataset.m));load('d')}
+document.body.append(box);window.addEventListener('hashchange',close);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='quiz')make('Daily Quiz · '+day(),'Mixed GK, reasoning, maths and English for competitive exams, fresh set for '+day(),10,'jd-dq-'+day());else if(x==='test')testForm();else affairs()});
+const addCA=()=>document.querySelectorAll('select').forEach(s=>{const o=[...s.options];if(o.some(x=>x.text==='SSC')&&!o.some(x=>x.text==='CA'))s.add(new Option('CA'))});
+try{HUB_AUD.push('CA')}catch(e){}addCA();setTimeout(addCA,1500);
+/* voice: Hinglish / English typing and spoken replies */
+const input=document.getElementById('jaayuInput'),send=document.getElementById('jaayuSend'),msgs=document.getElementById('jaayuMessages');let voice=false;
+window.jyRoman=async()=>{const t=input.value;if(!t.trim())return;voice=true;if(!/[\u0900-\u097F]/.test(t))return;send.disabled=true;input.readOnly=true;
+ try{input.value=(await ask('Rewrite this speech transcript in Latin letters only. English words and sentences must be normal English spelling; Hindi must be Hinglish. Do not answer or translate it. Output only the rewritten text:\n'+t)).trim()}catch(e){}send.disabled=false;input.readOnly=false};
+if(msgs&&window.speechSynthesis){const say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,''));u.lang=/[\u0900-\u097F]/.test(t)?'hi-IN':'en-IN';speechSynthesis.speak(u)};
+ new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(!n.classList||!n.classList.contains('assistant'))return;const t=n.innerText,b=document.createElement('button');b.type='button';b.className='btn';b.textContent='🔊 Suno';b.onclick=()=>speechSynthesis.speaking?speechSynthesis.cancel():say(t);n.append(b);if(voice){voice=false;say(t)}}))).observe(msgs,{childList:true});
+ document.getElementById('jaayuClose')?.addEventListener('click',()=>speechSynthesis.cancel())}})();
+</script>
+<script>
+/* subjects for every exam and class, used by exam sections and admin upload forms */
+const JDG=(()=>{const A='Mathematics,Reasoning,English,GK/GS',B='Quantitative Aptitude,Reasoning,English',R='Mathematics,Reasoning,GK/GS',g=(n,v)=>Object.fromEntries(n.split(',').map(x=>[x,v]));
+return{CA:{'CA Foundation':'Accounting,Business Laws,Quantitative Aptitude,Business Economics','CA Intermediate':'Advanced Accounting,Corporate and Other Laws,Taxation,Cost and Management Accounting,Auditing and Ethics,FM and SM','CA Final':'Financial Reporting,Advanced Financial Management,Advanced Auditing,Direct Tax Laws,Indirect Tax Laws,Integrated Business Solutions'},
+SSC:{'SSC CGL':A+',Computer','SSC CHSL':A+',Computer','SSC MTS':A,'SSC GD':A+',Hindi','SSC CPO':A,'SSC Stenographer':'Reasoning,English,GK/GS'},
+Banking:{...g('IBPS PO,SBI PO',B+',General Awareness,Computer'),...g('IBPS Clerk,SBI Clerk',B+',General Awareness,Computer'),...g('IBPS RRB',B+',General Awareness,Computer,Hindi'),'RBI Grade B':B+',General Awareness,Economic and Social Issues,Finance and Management','RBI Assistant':B+',General Awareness,Computer'},
+Railway:{'RRB NTPC Graduate':R,'RRB NTPC Under Graduate':R,'RRB Group D':R+',General Science','RRB ALP':R+',General Science','RRB Technician':R+',General Science','RPF':R},
+'State Exams':{...g('BPSC,UPPSC','GK/GS,CSAT,Hindi,State GK,Essay'),...g('Bihar Police,UP Police','Hindi,GK/GS,Mathematics,Reasoning'),...g('Bihar SSC','GK/GS,Mathematics,Reasoning,Hindi'),...g('Patwari / Lekhpal','Hindi,Mathematics,GK/GS,Rural Development'),'Other State Exams':A+',Hindi,State GK'},
+Defence:{'Agniveer':A+',General Science','NDA':'Mathematics,English,GK/GS,General Science','CDS':'Mathematics,English,GK/GS','AFCAT':'English,GK/GS,Mathematics,Reasoning'},
+Teaching:{...g('CTET,State TET','Child Development,Hindi,English,Mathematics,EVS,Science,Social Science'),...g('KVS,NVS','Child Development,Hindi,English,Reasoning,GK/GS,Computer'),'Bihar D.El.Ed':'Hindi / Urdu,Mathematics,Science,Social Science,English,Reasoning','Bihar STET':'Teaching Aptitude,Hindi,English,Mathematics,Science,Social Science,Computer'}}})();
+function jdSubs(a){for(const g in JDG)if(JDG[g][a])return JDG[g][a].split(',');const M={'JEE Main':'Physics,Chemistry,Mathematics','JEE Advanced':'Physics,Chemistry,Mathematics','NEET UG':'Physics,Chemistry,Biology',CA:'Accounting,Business Laws,Taxation,Costing,Auditing,Economics',SSC:'Mathematics,Reasoning,English,GK/GS,Computer,Mixed',Banking:'Quantitative Aptitude,Reasoning,English,General Awareness,Computer,Mixed',Railway:'Mathematics,Reasoning,GK/GS,General Science,Mixed','State Exams':'Hindi,English,Mathematics,Reasoning,GK/GS,State GK,Computer,Mixed',Defence:'Mathematics,English,Reasoning,GK/GS,General Science,Mixed',Teaching:'Child Development,Hindi,English,Mathematics,EVS,Science,Social Science,Mixed'};
+ if(a==='NEET')a='NEET UG';if(M[a])return M[a].split(',');const c=/^CBSE Class (\d+)/.exec(a);try{if(c)return[...(SUBJECTS_BY_CLASS[c[1]]||SCHOOL)]}catch(e){}return['General']}
+try{Object.values(JDG).forEach(g=>HUB_AUD.push(...Object.keys(g)))}catch(e){}
+(()=>{const pairs=['onlineTest','pdf','note','video'];
+const names=['CA','JEE Main','JEE Advanced','SSC','Banking','Railway','State Exams','Defence','Teaching'];
+pairs.forEach(k=>{const au=document.getElementById(k+'Audience'),old=document.getElementById(k+'Subject');if(!au||!old)return;
+ const have=[...au.options].map(o=>o.text);names.forEach(n=>{if(!have.includes(n))au.add(new Option(n))});if(!have.includes('NEET')&&!have.includes('NEET UG'))au.add(new Option('NEET UG'));
+ const sel=document.createElement('select');sel.className='field';sel.id=old.id;sel.required=old.required;old.replaceWith(sel);
+ const fill=()=>{const list=jdSubs(au.value);if(!list.includes('General')&&!/^CBSE/.test(au.value))list.push('General');sel.replaceChildren(...list.map(x=>new Option(x)))};
+ Object.values(JDG).forEach(g=>Object.keys(g).forEach(n=>{if(!have.includes(n))au.add(new Option(n))}));
+ au.addEventListener('change',fill);au.form&&au.form.addEventListener('reset',()=>setTimeout(fill));fill()})})();
 </script>
 </body>
 </html>
