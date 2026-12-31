@@ -740,6 +740,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
   <div class="page-h"><div class="eyebrow">Settings</div><h1>Settings</h1></div>
   <div class="card stack">
    <div><b>Theme</b><div class="seg" id="themeSeg" style="margin-top:8px"><button data-th="light">Light</button><button data-th="dark">Dark</button><button data-th="comfort">Eye Comfort</button><button data-th="system">System</button></div></div>
+   <div><b>Colour theme</b><div class="seg" id="colorSeg" style="margin-top:8px;flex-wrap:wrap"></div></div>
    <div><b>Font style</b><select class="field" id="lookFont" style="margin-top:8px"><option value="">Default</option><option value="Poppins,sans-serif">Modern</option><option value="Merriweather,Georgia,serif">Book</option><option value="Kalam,cursive">Handwriting</option><option value="monospace">Typewriter</option></select></div>
    <div><b>Font size</b><select class="field" id="lookSize" style="margin-top:8px"><option value="0.9">Small</option><option value="1">Normal</option><option value="1.12">Large</option><option value="1.25">Extra large</option></select></div>
    <div class="stack"><div><b>Phone notifications</b><div class="muted small" style="margin:4px 0 8px">Allow this app to show announcement alerts on this device.</div></div><button class="btn primary" id="enablePhoneNotifications" type="button">Enable phone notifications</button><small class="muted" id="phoneNotificationStatus" aria-live="polite">Permission not requested.</small></div>
@@ -2763,10 +2764,17 @@ pick.onchange=()=>{const file=pick.files[0];if(!file)return;const im=new Image()
 im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
 window.jyImage={mimeType:'image/jpeg',data:c.toDataURL('image/jpeg',.8).split(',')[1]};chip.textContent='Photo added ';chip.hidden=false;btn(chip,'Remove',window.jyClear)};
 im.onerror=()=>{chip.textContent='This photo could not be opened.';chip.hidden=false};im.src=url};
-new MutationObserver(()=>box.querySelectorAll('.jaayu-msg.assistant:not([data-a])').forEach(m=>{m.dataset.a=1;const text=m.textContent,row=document.createElement('div');row.className='jy-act';
-const c=btn(row,'Copy',()=>navigator.clipboard?.writeText(text).then(()=>c.textContent='Copied'));
-if(navigator.share)btn(row,'Share',()=>navigator.share({text}).catch(()=>{}));
-btn(row,'Simpler',()=>{if(send.disabled)return;i.value='Explain your last answer more simply.';send.click()});m.append(row)})).observe(box,{childList:true});
+const P={copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 4H7a3 3 0 0 0-3 3v9"/>',like:'<path d="M7 11v9H4v-9zm0 0 4-7c2 0 3 1 2.500 3L13 10h5a2 2 0 0 1 2 2.300l-1.200 6a2 2 0 0 1-2 1.700H7"/>',dislike:'<path d="M17 13V4h3v9zm0 0-4 7c-2 0-3-1-2.500-3l.5-3H6a2 2 0 0 1-2-2.300l1.200-6a2 2 0 0 1 2-1.700H17"/>',voice:'<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',share:'<circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m8 11 8-4M8 13l8 4"/>'};
+window.jySpeak=t=>{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,'')),lang=/[\u0900-\u097F]/.test(t)?'hi':'en';u.lang=lang+'-IN';
+ const vs=S.getVoices().filter(v=>v.lang.replace('_','-').startsWith(lang));const inV=vs.filter(v=>/IN/i.test(v.lang)),fv=(inV.length?inV:vs),f=fv.find(v=>/female|swara|neerja|heera|kalpana|ananya|aditi|veena|lekha|-x-(hia|hic|ena|enc)\b/i.test(v.name+' '+v.voiceURI))||inV[0];
+ if(f)u.voice=f;u.pitch=1.15;u.rate=0.95;S.speak(u)};
+const icon=(row,k,label,fn)=>{const b=btn(row,'',()=>fn(b));b.innerHTML=`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;b.setAttribute('aria-label',label);b.title=label;return b};
+new MutationObserver(()=>box.querySelectorAll('.jaayu-msg.assistant:not([data-a])').forEach(m=>{m.dataset.a=1;const text=m.innerText,row=document.createElement('div');row.className='jy-icons';
+icon(row,'copy','Copy',b=>navigator.clipboard?.writeText(text).then(()=>{b.classList.add('on');setTimeout(()=>b.classList.remove('on'),1200)}));
+const up=icon(row,'like','Like',b=>{b.classList.toggle('on');down.classList.remove('on')}),down=icon(row,'dislike','Dislike',b=>{b.classList.toggle('on');up.classList.remove('on')});
+icon(row,'voice','Voice',()=>window.speechSynthesis?.speaking?speechSynthesis.cancel():jySpeak(text));
+icon(row,'share','Share',()=>navigator.share?navigator.share({text}).catch(()=>{}):navigator.clipboard?.writeText(text));
+m.append(row)})).observe(box,{childList:true});
 })();
 </script>
 <script>
@@ -2855,7 +2863,7 @@ const row=document.createElement('div');row.className='row';box.append(row,state
 [['Zyada detail','add much more detail'],['Chhota karein','make it shorter'],['Hindi me','translate it to Hindi'],['3 versions','give 3 clearly different versions']].forEach(([l,c])=>mk(row,l,'chip',()=>{if(!out.value.trim()){state.textContent='Pehle prompt banaiye.';return}ask('Rewrite this AI prompt: '+c+'. Return only the prompt.\n\n'+out.value)}));
 })();
 </script>
-<style>.xpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.xpg button{padding:12px 6px;text-align:center}.xpg b,.xpg small{display:block;font-size:13px}#xpBox{position:fixed;inset:0;z-index:900;overflow:auto;margin:0;border-radius:0;background:var(--surface);padding:calc(16px + env(safe-area-inset-top)) 16px 90px}#xpBox[hidden]{display:none}#readyBox{position:fixed;inset:0;z-index:900;overflow:auto;background:var(--surface);padding:calc(16px + env(safe-area-inset-top)) 16px 90px}#readyBox[hidden]{display:none}#xpBox .field,#xpBox .btn{margin-top:8px}#xpBox .xo{display:block;width:100%;text-align:left}.xhero{display:flex;align-items:center;gap:12px;margin:10px 0 16px;padding:20px 16px;border-radius:20px;border:1px solid var(--line);border-left:6px solid var(--brand);background:linear-gradient(135deg,var(--soft),var(--surface));box-shadow:0 6px 18px #0002}.xhero span{font-size:34px}.xhero h2{margin:0}.xcard{margin:10px 0;padding:14px;border-radius:16px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--surface);box-shadow:0 4px 12px #0001}.xcard .btn{width:100%}#xpBox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style>
+<style>.xpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.xpg button{padding:12px 6px;text-align:center}.xpg b,.xpg small{display:block;font-size:13px}#xpBox{position:fixed;inset:0;z-index:900;overflow:auto;margin:0;border-radius:0;background:var(--surface);padding:calc(16px + env(safe-area-inset-top)) 16px 90px}#xpBox[hidden]{display:none}#readyBox{position:fixed;inset:0;z-index:900;overflow:auto;background:var(--surface);padding:calc(16px + env(safe-area-inset-top)) 16px 90px}#readyBox[hidden]{display:none}#xpBox .field,#xpBox .btn{margin-top:8px}#xpBox .xo{display:block;width:100%;text-align:left}.xhero{display:flex;align-items:center;gap:12px;margin:10px 0 16px;padding:20px 16px;border-radius:20px;border:1px solid var(--line);border-left:6px solid var(--brand);background:linear-gradient(135deg,var(--soft),var(--surface));box-shadow:0 6px 18px #0002}.xhero span{font-size:34px}.xhero h2{margin:0}.xcard{margin:10px 0;padding:14px;border-radius:16px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--surface);box-shadow:0 4px 12px #0001}.xcard .btn{width:100%}#xpBox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jaayu-msg.assistant{align-self:stretch;max-width:100%;width:100%;background:transparent;border:0;padding:6px 2px;font-size:14px}.jy-icons{display:flex;gap:4px;margin-top:8px}.jy-icons button{border:0;background:transparent;color:var(--muted);padding:7px;border-radius:9px}.jy-icons button.on{color:var(--brand);background:var(--soft)}</style>
 <script>
 (()=>{const U='https://pvzlajiauarmrzsfscbm.supabase.co/functions/v1/jaayu-chat',box=document.getElementById('xpBox'),E=v=>esc(v);
 const ask=async p=>{let t;const late=new Promise((_,no)=>t=setTimeout(()=>no(new Error('timed out')),60000));try{const r=await Promise.race([late,fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:p}]})})]);if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();if(!d.reply)throw new Error('empty reply');return d.reply}finally{clearTimeout(t)}};
@@ -2866,29 +2874,47 @@ const page=(title,html)=>{box.hidden=false;box.innerHTML=`<div class="backrow"><
 const fail=(e,again)=>{$x('xbody').innerHTML=`<p>Could not load (${E(e&&e.name==='AbortError'?'timed out':e&&e.message||'server error')}).</p><button type="button" class="btn" id="xre">Retry</button>`;$x('xre').onclick=again};
 const parse=t=>JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length===4&&x.o[+x.a]!==undefined).map(x=>({q:x.q,o:x.o,a:+x.a,e:x.e||''}));
 async function make(title,topic,n,key){const id=++run,again=()=>make(title,topic,n,key);page(E(title),'<p id="xp1">Preparing questions…</p>');let q=key&&get(key)||[];
- try{let tries=0;while(q.length<n&&tries++<Math.ceil(n/5)+2){try{const t=await ask(`Create ${Math.min(5,n-q.length)} multiple choice questions in English (use the subject's own language for language subjects). ${topic}. Do not repeat: ${q.map(x=>x.q.slice(0,50)).join(' | ')}. Reply with ONLY a JSON array: [{"q":"","o":["","","",""],"a":0,"e":""}] where a is the index of the correct option.`);q=q.concat(parse(t)).slice(0,n)}catch(e){if(tries>1&&!q.length)throw e}
+ try{let tries=0;while(q.length<n&&tries++<Math.ceil(n/5)+2){try{const t=await ask(`Create ${Math.min(5,n-q.length)} multiple choice questions (English unless another language is asked; use the subject's own language for language subjects). ${topic}. Do not repeat: ${q.map(x=>x.q.slice(0,50)).join(' | ')}. Reply with ONLY a JSON array: [{"q":"","o":["","","",""],"a":0,"e":""}] where a is the index of the correct option.`);q=q.concat(parse(t)).slice(0,n)}catch(e){if(tries>1&&!q.length)throw e}
    if(id!==run)return;$x('xp1').textContent=`Preparing questions… ${q.length}/${n}`}
   if(!q.length)throw new Error('no questions received')}catch(e){if(id===run)fail(e,again);return}
  if(key)put(key,q);const bank=window.JD_QUESTION_BANK=window.JD_QUESTION_BANK||{};bank.sets=bank.sets||{};const k='ai|'+Date.now();bank.sets[k]=q;close();
  startTest({bankKey:k,n:q.length,sub:'Mixed',cls:0,title,origin:'compete'})}
-function testForm(){page('AI Test','<div class="xcard"><input class="field" id="xl" placeholder="Class or exam"><input class="field" id="xs" placeholder="Subject"><input class="field" id="xt" placeholder="Chapter or topic (optional)"><select class="field" id="xc"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select><button type="button" class="btn primary" id="xm">Start Test</button></div>');
- $x('xm').onclick=()=>{const l=$x('xl').value.trim(),u=$x('xs').value.trim(),t=$x('xt').value.trim();if(!l||!u){$x(l?'xs':'xl').focus();return}make(`${l} · ${u}`,`Class or exam: ${l}. Subject: ${u}. Topic: ${t||'full syllabus'}. Match that level and pattern`,+$x('xc').value)}}
-function affairs(){let adm=[];try{adm=studyDocsCache.filter(d=>/current affairs/i.test(d.title+' '+d.subject)&&d.body&&d.content_type!=='Notification').slice(0,5)}catch(e){}
- page('Current Affairs',adm.map(d=>`<p><b>${E(d.title)}</b><br>${E(d.body)}</p>`).join('')+'<div class="row"><button type="button" class="btn" data-m="d">Today</button><button type="button" class="btn" data-m="m">This month</button></div><p class="small muted">AI-generated. May not include the latest news.</p><div id="xr"></div>');
- const load=async m=>{const id=++run,key='jd-ca2-'+m+(m==='d'?day():day().slice(0,7)),out=$x('xr');let t=get(key);
-  if(!t){out.textContent='Loading…';try{t=await ask(`Today is ${day()}. In English, list ${m==='d'?8:15} current affairs points for competitive exams from the most recent period you have knowledge of. State the month and year of each. Do not invent news. Plain text.`);put(key,t)}catch(e){if(id===run){out.innerHTML='Could not load. Tap the button again.'}return}}
-  if(id===run)out.replaceChildren(...t.split('\n').filter(l=>l.trim()).map(l=>Object.assign(document.createElement('div'),{className:'xcard',textContent:l.replace(/[*#]/g,'').trim()})))};
- box.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>load(x.dataset.m));load('d')}
+function testForm(){page('AI Test','<div class="xcard"><input class="field" id="xl" placeholder="Class or exam"><input class="field" id="xs" placeholder="Subject"><input class="field" id="xt" placeholder="Chapter or topic (optional)"><select class="field" id="xg"><option>English</option><option>Hindi</option></select><select class="field" id="xc"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select><button type="button" class="btn primary" id="xm">Start Test</button></div>');
+ $x('xm').onclick=()=>{const l=$x('xl').value.trim(),u=$x('xs').value.trim(),t=$x('xt').value.trim();if(!l||!u){$x(l?'xs':'xl').focus();return}make(`${l} · ${u}`,`Write every question, option and explanation in ${$x('xg').value==='Hindi'?'Hindi (Devanagari script)':'English'}. Class or exam: ${l}. Subject: ${u}. Topic: ${t||'full syllabus'}. Match that level and pattern`,+$x('xc').value)}}
+function quizForm(){const list=[...Array.from({length:12},(_,i)=>'CBSE Class '+(i+1)),'JEE Main','NEET UG',...Object.values(JDG).flatMap(g=>Object.keys(g))];
+ page('Daily Quiz','<div class="xcard"><select class="field" id="ql"><option value="">Select class or exam</option>'+list.map(n=>`<option>${E(n)}</option>`).join('')+'</select><select class="field" id="qg"><option>English</option><option>Hindi</option></select><button type="button" class="btn primary" id="qm">Start Quiz</button></div>');
+ $x('qm').onclick=()=>{const l=$x('ql').value,g=$x('qg').value;if(!l){$x('ql').focus();return}make(`Daily Quiz · ${l}`,`Write every question, option and explanation in ${g==='Hindi'?'Hindi (Devanagari script)':'English'}. Class or exam: ${l}. Subjects: ${jdSubs(l).join(', ')}. Match that level. Fresh set for ${day()}`,10,`jd-dq-${day()}-${l}-${g}`)}}
+function affairs(){let adm=[];try{adm=studyDocsCache.filter(d=>/current affairs/i.test(d.title+' '+d.subject)&&d.body&&d.content_type!=='Notification').slice(0,12)}catch(e){}
+ const card=(h,t)=>`<div class="xcard"><b>${h}</b><br>${t}</div>`;
+ page('Current Affairs',adm.map(d=>card(E(d.title),E(d.body))).join('')+'<div class="xcard"><select class="field" id="cg"><option>English</option><option>Hindi</option></select><label>From<input type="date" class="field" id="cf" value="'+new Date(Date.now()-30*864e5).toLocaleDateString('en-CA')+'" max="'+day()+'"></label><label>To<input type="date" class="field" id="ct" value="'+day()+'" max="'+day()+'"></label><button type="button" class="btn primary" data-c="news">Show current affairs</button><button type="button" class="btn" data-c="gk">Important GK</button></div><div id="xr"></div>');
+ const show=(t,note)=>{$x('xr').innerHTML=(note?`<p class="small muted">${note}</p>`:'')+t.split('\n').filter(l=>l.trim()).map(l=>`<div class="xcard">${E(l.replace(/[*#]/g,'').trim())}</div>`).join('')};
+ const events=async(a,z)=>{const days=[];for(let d=new Date(a+'T12:00');d<=new Date(z+'T12:00');d.setDate(d.getDate()+1))days.push(new Date(d));
+  if(!days.length||days.length>62)throw new Error('choose a range of 1 to 62 days');
+  const one=async d=>{const name=d.getFullYear()+' '+d.toLocaleString('en-US',{month:'long'})+' '+d.getDate(),label=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+   try{const j=await(await fetch('https://en.wikipedia.org/w/api.php?action=parse&prop=text&format=json&formatversion=2&origin=*&page='+encodeURIComponent('Portal:Current events/'+name))).json();if(!j.parse)return[];
+    const doc=new DOMParser().parseFromString(j.parse.text,'text/html'),root=doc.querySelector('.current-events-content')||doc.body;
+    return[...root.querySelectorAll('li')].filter(li=>!li.querySelector('ul')).map(li=>label+': '+li.textContent.replace(/\[\d+\]/g,'').replace(/\s+/g,' ').trim().slice(0,220))}catch(e){return[]}};
+  const by=[];for(let k=0;k<days.length;k+=6)by.push(...await Promise.all(days.slice(k,k+6).map(one)));
+  const isIn=x=>/India|Delhi|Bihar|Mumbai|ISRO/.test(x);by.forEach(l=>l.sort((x,y)=>isIn(y)-isIn(x)));
+  let out='';for(let n=0;n<8;n++)for(const l of by){const x=l[n];if(x&&out.length+x.length<4500)out+=x+'\n'}
+  if(!out)throw new Error('no news found for these dates');return out};
+ const load=async kind=>{const id=++run,g=$x('cg').value,a=$x('cf').value,z=$x('ct').value,key=`jd-ca4-${g}-${a}-${z}`,out=$x('xr');let t=kind==='news'?get(key):null;if(t){show(t.t,t.n);return}
+  out.textContent='Loading…';let raw='',n='AI-generated. Please verify before the exam.';
+  try{if(kind==='news'){raw=await events(a,z);n='Source: Wikipedia Current Events, summarised by AI. Please verify before the exam.'}
+   t=await ask(kind==='news'?`From ONLY the dated events below, pick the 15 most important for Indian competitive exams. One line each with its date, in ${g}. Add nothing that is not listed.\n\n${raw}`:`Give 20 fresh, varied important static GK points (set ${Math.floor(Math.random()*1000)}) for Indian competitive exams (polity, history, geography, economy, science), one line each, in ${g}. Only well-established facts. Plain text.`);if(kind==='news'){if(!/\d/.test(t))t=raw;put(key,{t,n})}if(id===run)show(t,n)}
+  catch(e){if(id!==run)return;if(raw)show(raw,'Source: Wikipedia Current Events.');else out.innerHTML=`<p>Could not load (${E(e.message)}). Tap the button again.</p>`}};
+ box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>load(b.dataset.c))}
+
 document.body.append(box);window.addEventListener('hashchange',close);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='quiz')make('Daily Quiz · '+day(),'Mixed GK, reasoning, maths and English for competitive exams, fresh set for '+day(),10,'jd-dq-'+day());else if(x==='test')testForm();else affairs()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='quiz')quizForm();else if(x==='test')testForm();else affairs()});
 const addCA=()=>document.querySelectorAll('select').forEach(s=>{const o=[...s.options];if(o.some(x=>x.text==='SSC')&&!o.some(x=>x.text==='CA'))s.add(new Option('CA'))});
 try{HUB_AUD.push('CA')}catch(e){}addCA();setTimeout(addCA,1500);
 /* voice: Hinglish / English typing and spoken replies */
 const input=document.getElementById('jaayuInput'),send=document.getElementById('jaayuSend'),msgs=document.getElementById('jaayuMessages');let voice=false;
 window.jyRoman=async()=>{const t=input.value;if(!t.trim())return;voice=true;if(!/[\u0900-\u097F]/.test(t))return;send.disabled=true;input.readOnly=true;
  try{input.value=(await ask('Rewrite this speech transcript in Latin letters only. English words and sentences must be normal English spelling; Hindi must be Hinglish. Do not answer or translate it. Output only the rewritten text:\n'+t)).trim()}catch(e){}send.disabled=false;input.readOnly=false};
-if(msgs&&window.speechSynthesis){const say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,''));u.lang=/[\u0900-\u097F]/.test(t)?'hi-IN':'en-IN';speechSynthesis.speak(u)};
- new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(!n.classList||!n.classList.contains('assistant'))return;const t=n.innerText,b=document.createElement('button');b.type='button';b.className='btn';b.textContent='🔊 Suno';b.onclick=()=>speechSynthesis.speaking?speechSynthesis.cancel():say(t);n.append(b);if(voice){voice=false;say(t)}}))).observe(msgs,{childList:true});
+if(msgs&&window.speechSynthesis){speechSynthesis.getVoices();
+ new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(voice&&n.classList&&n.classList.contains('assistant')){voice=false;window.jySpeak&&jySpeak(n.innerText)}}))).observe(msgs,{childList:true});
  document.getElementById('jaayuClose')?.addEventListener('click',()=>speechSynthesis.cancel())}})();
 </script>
 <script>
@@ -2912,6 +2938,12 @@ pairs.forEach(k=>{const au=document.getElementById(k+'Audience'),old=document.ge
  const fill=()=>{const list=jdSubs(au.value);if(!list.includes('General')&&!/^CBSE/.test(au.value))list.push('General');sel.replaceChildren(...list.map(x=>new Option(x)))};
  Object.values(JDG).forEach(g=>Object.keys(g).forEach(n=>{if(!have.includes(n))au.add(new Option(n))}));
  au.addEventListener('change',fill);au.form&&au.form.addEventListener('reset',()=>setTimeout(fill));fill()})})();
+</script>
+<script>
+(()=>{const box=document.getElementById('colorSeg');if(!box)return;const C={Default:'',Blue:'#2f6fdb',Purple:'#7a4fd0',Pink:'#c2417a',Orange:'#c2691d',Red:'#b83b3b',Teal:'#127c74'},st=document.documentElement.style;
+const apply=n=>{const c=C[n];if(c){st.setProperty('--brand',c);st.setProperty('--soft',c+'26')}else{st.removeProperty('--brand');st.removeProperty('--soft')}[...box.children].forEach(b=>b.classList.toggle('on',b.textContent===n));try{localStorage.setItem('jd-colour',n)}catch(e){}};
+Object.keys(C).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;if(C[n])b.style.borderBottom='4px solid '+C[n];b.onclick=()=>apply(n);box.append(b)});
+let saved='Default';try{saved=localStorage.getItem('jd-colour')||saved}catch(e){}apply(C[saved]===undefined?'Default':saved)})();
 </script>
 </body>
 </html>
