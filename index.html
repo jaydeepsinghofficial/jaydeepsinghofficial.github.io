@@ -310,7 +310,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
 .brand-text-only span{font-family:var(--serif);font-size:14px;font-weight:800;letter-spacing:.09em;white-space:nowrap}
 .brand-text-only small{font-size:8px;letter-spacing:.15em;color:var(--gold);font-weight:800;white-space:nowrap}
 #headerThemeBtn{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-#loginBtn{min-height:44px;max-width:none;padding:0 10px;border-radius:14px;white-space:nowrap}
+#loginBtn span{display:none}#authModeBtn.pink{background:#d6336c;border-color:#d6336c;color:#fff}#loginBtn{min-width:44px;justify-content:center;min-height:44px;max-width:none;padding:0 10px;border-radius:14px;white-space:nowrap}
 .install-copy img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:var(--surface2)}
 .service-grid,.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .service-tile{min-width:0;min-height:122px;display:flex;flex-direction:column;gap:7px;padding:13px;text-decoration:none}
@@ -372,6 +372,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
 @media(max-width:520px){#jaayuFab{right:14px;bottom:calc(82px + env(safe-area-inset-bottom));width:56px;height:56px}#jaayuPanel{right:10px;bottom:calc(148px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(70dvh,590px);min-height:360px;border-radius:22px}}
 
 </style>
+<meta property="og:type" content="website"><meta property="og:url" content="https://jaydeepsinghofficial.github.io/"><meta property="og:title" content="Jaydeep Singh App"><meta property="og:description" content="Classes, competitive exams, AI tests and more. Open and install."><meta property="og:image" content="https://jaydeepsinghofficial.github.io/assets/icon-512.png">
 </head>
 <body>
 
@@ -2161,11 +2162,11 @@ let authClient=null,authMode="signin",authUser=null;
 function authMsg(m,t=""){const e=$("#authMessage");e.textContent=m;e.className="am "+t}
 function renderAuth(){
  const u=!!authUser;
- $("#authTitle").textContent=u?"Your account":authMode==="signin"?"Welcome back":"Create your account";
- $("#authCopy").textContent=u?(authUser.email||"You are signed in."):authMode==="signin"?"Sign in to your Jaydeep Singh account.":"Create an account with a valid email and password.";
+ $("#authTitle").textContent=u?"Your account":"Welcome";
+ $("#authCopy").textContent=u?(authUser.email||"You are signed in."):"";
  $("#authForm").hidden=u;$("#authGoogle").hidden=u;$("#authDiv").hidden=u;
- $("#authSubmit").textContent=authMode==="signin"?"Sign in":"Create account";
- $("#authModeBtn").textContent=u?"Sign out":authMode==="signin"?"Create a new account":"I already have an account";
+ $("#authSubmit").textContent="Register";$("#authModeBtn").classList.toggle("pink",!u);
+ $("#authModeBtn").textContent=u?"Sign out":"Sign in";
  $("#authPassword").autocomplete=authMode==="signin"?"current-password":"new-password";
 }
 function setAuthUser(u){
@@ -2206,9 +2207,9 @@ $("#authModeBtn").addEventListener("click",async()=>{
   if(error){authMsg(error.message,"error");return}
   setAuthUser(null);authMode="signin";authMsg("You have signed out.","success");return;
  }
- authMode=authMode==="signin"?"signup":"signin";renderAuth();authMsg(authMode==="signup"?"Create your account with a valid email and password.":"Sign in using your registered email.");
+ authMode="signin";$("#authForm").requestSubmit();
 });
-$("#authForm").addEventListener("submit",async e=>{
+$("#authForm").addEventListener("submit",async e=>{authMode=e.submitter?"signup":"signin";
  e.preventDefault();
  if(!authClient){authMsg("Login is unavailable because the login service did not load.","error");return}
  const em=$("#authEmail").value.trim(),pw=$("#authPassword").value;
@@ -2221,7 +2222,7 @@ $("#authForm").addEventListener("submit",async e=>{
   if(authMode==="signup"&&!(r.data&&r.data.session))authMsg("Account created. Check your email for a confirmation link, then sign in.","success");
   else{authMsg("Signed in successfully.","success");setAuthUser((r.data&&(r.data.user||(r.data.session&&r.data.session.user)))||null);setTimeout(closeAuth,700)}
  }catch(err){authMsg((err&&err.message)||"Could not sign in. Please try again.","error")}
- finally{b.disabled=false;b.textContent=authMode==="signin"?"Sign in":"Create account"}
+ finally{b.disabled=false;b.textContent="Register"}
 });
 $("#authGoogle").addEventListener("click",async()=>{
  if(!authClient){authMsg("Login service is not ready.","error");return}
@@ -2259,7 +2260,7 @@ function markNotificationsRead(){
 function renderNotifications(){
  const box=$("#liveNotifications");if(!box)return;
  const rows=studyDocsCache.filter(d=>d.content_type==="Notification"&&d.audience==="All users"),read=getReadNotificationIds();
- box.innerHTML=rows.length?rows.map(d=>{const unread=!read.has(String(d.id));return `<article class="card"><div class="row" style="justify-content:space-between"><span class="tag green">Announcement</span>${unread?'<span class="tag">NEW</span>':''}</div><h3 style="margin-top:8px">${esc(d.title)}</h3><p class="muted small" style="margin-top:6px;white-space:pre-wrap">${esc(d.body||"")}</p><small class="muted">${new Date(d.created_at).toLocaleDateString("en-IN")}</small></article>`}).join(""):'<div class="empty">No new announcements.</div>';
+ box.innerHTML=rows.length?rows.map(d=>`<button type="button" class="card" style="width:100%;text-align:left" data-note="${esc(d.id)}"><b>🔔 ${esc(d.title)}</b><small class="muted" style="float:right;margin-left:8px">${d.created_at?new Date(d.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}</small>${read.has(String(d.id))?'':' <span class="tag">NEW</span>'}</button>`).join(""):'<div class="empty">No notifications yet.</div>';
  updateNotificationBadge();
 }
 function renderUploadedVideos(){
@@ -2297,7 +2298,7 @@ async function loadStudentStudyDocs(){
   if($("#s-learning").classList.contains("active"))renderLearn();
   if($("#s-compete").classList.contains("active"))renderComp();
   renderNotifications();renderUploadedVideos();
-  const homeUpdates=$("#updates");if(homeUpdates){const latest=studyDocsCache.filter(d=>d.content_type==="Notification"&&d.audience==="All users").slice(0,3);if(latest.length)homeUpdates.innerHTML=latest.map(d=>`<div class="upd">${ic("bell")}<div><b>${esc(d.title)}</b><span>${esc(d.body||"")}</span></div></div>`).join("")}
+  const homeUpdates=$("#updates");if(homeUpdates){const latest=studyDocsCache.filter(d=>d.content_type==="Notification"&&d.audience==="All users").slice(0,3);if(latest.length)homeUpdates.innerHTML=latest.map(d=>`<div class="upd" data-note="${esc(d.id)}">${ic("bell")}<div><b>${esc(d.title)}</b></div></div>`).join("")}
   return true;
  }catch(error){console.warn("Study content could not load:",error.message||error);return false}
 }
@@ -2308,6 +2309,7 @@ async function loadStudyDocs(){
  if(error){box.innerHTML='<p class="small" style="color:var(--bad)">Could not load list: '+esc(error.message)+'</p>';return}
  if(!data||!data.length){box.innerHTML='<div class="empty">No content published yet.</div>';return}
  box.innerHTML=data.map(d=>{let detail=d.body||"";if(d.content_type==="Online Test"||d.content_type==="Daily Practice"){try{const j=JSON.parse(detail);detail=`${(j.questions||[]).length} questions · ${j.duration||60} minutes`}catch(e){detail="Question data could not be read"}}return `<div class="lib-item"><b>${esc(d.title)}</b><p>${esc(d.audience)} · ${esc(d.subject||"General")} · ${esc(d.content_type||"Notes")}${d.chapter?" · "+esc(d.chapter):""}</p><div class="row"><a class="btn soft" href="${d.file_path?esc(publicFileUrl(d)):"#"}" target="_blank" rel="noopener noreferrer">${d.file_path?"Open file":"View text"}</a><button class="btn" type="button" data-delete-doc="${esc(d.id)}">Delete</button></div>${detail&&d.content_type!=="Video YouTube"&&d.content_type!=="Online Test"&&d.content_type!=="Daily Practice"?'<p>'+esc(detail).replace(/\n/g,"<br>")+'</p>':(d.content_type==="Online Test"||d.content_type==="Daily Practice")?`<p class="small muted">${esc(detail)}</p>`:""}</div>`}).join("");
+ window.jdGroup&&jdGroup(data);
 }
 $("#refreshStudyDocs").addEventListener("click",loadStudyDocs);
 $("#adminDocList").addEventListener("click",async e=>{
@@ -2664,7 +2666,7 @@ if(typeof updateNotificationBadge==="function")updateNotificationBadge();
  const persist=()=>{try{localStorage.setItem('jaayu-chat-history',JSON.stringify(sessions.slice(-40)))}catch(e){}};
  const saveCurrent=(id,msgs)=>{if(!msgs.length)return;const item={id,title:String(msgs[0].content).slice(0,48),messages:msgs},i=sessions.findIndex(x=>x.id===id);if(i<0)sessions.push(item);else sessions[i]=item;persist()};
  const fresh=()=>{chatId=Date.now();history=[];messages.innerHTML=welcome()};
- const open=()=>{fresh();panel.hidden=false;fab.setAttribute('aria-expanded','true');input.focus()};
+ const open=()=>{fresh();panel.hidden=false;fab.setAttribute('aria-expanded','true')};
  const shut=()=>{panel.hidden=true;panel.classList.remove('fullscreen');fab.setAttribute('aria-expanded','false')};
  const showHistory=()=>{messages.innerHTML='';if(!sessions.length){add('No saved chats yet.','status');return}
   sessions.slice().reverse().forEach(x=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex:0 0 auto';
@@ -2730,7 +2732,7 @@ function add(text,who){const el=document.createElement('div');el.className='jaay
    wait.remove();const active=chatId===id&&history===msgs;
    if(reply){if(active)add(reply,'assistant');msgs.push({role:'assistant',content:reply});if(msgs.length===2||sessions.some(x=>x.id===id))saveCurrent(id,msgs)}
    else if(active){const st=add('Jaayu could not reply ('+error+'). ','status'),r=document.createElement('button');r.type='button';r.className='btn';r.textContent='Retry';r.onclick=()=>{if(send.disabled)return;st.remove();if(history===msgs&&msgs[msgs.length-1]===turn){msgs.pop();messages.querySelectorAll('.jaayu-msg.user').forEach((u,i,a)=>{if(i===a.length-1)u.remove()})}if(jyImages.has(turn))window.jyImage=jyImages.get(turn);input.value=message;sendMessage()};st.append(r)}
-   send.disabled=false;input.focus()
+   send.disabled=false;input.blur()
   }
 })();
 </script>
@@ -2873,20 +2875,23 @@ const $x=i=>box.querySelector('#'+i),close=()=>{run++;box.hidden=true};
 const page=(title,html)=>{box.hidden=false;box.innerHTML=`<div class="backrow"><button type="button" class="ib back-icon" id="xback" aria-label="Go back">${ic("back")}</button></div><div class="xhero"><span>${{'AI Test':'✨','Current Affairs':'📰'}[title]||'❓'}</span><h2>${title}</h2></div><div id="xbody">${html}</div>`;$x('xback').onclick=close;box.scrollTop=0};
 const fail=(e,again)=>{$x('xbody').innerHTML=`<p>Could not load (${E(e&&e.name==='AbortError'?'timed out':e&&e.message||'server error')}).</p><button type="button" class="btn" id="xre">Retry</button>`;$x('xre').onclick=again};
 const parse=t=>JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length===4&&x.o[+x.a]!==undefined).map(x=>({q:x.q,o:x.o,a:+x.a,e:x.e||''}));
+async function check(list){list=list.filter(x=>new Set(x.o.map(v=>String(v).trim().toLowerCase())).size===4);if(!list.length)return list;
+ const t=await ask('You are a strict exam checker. Solve each question yourself, step by step in your head. For each give the index (0-3) of the only correct option, or -1 if the question is wrong, unclear, or has no or more than one correct option. Reply with ONLY a JSON array of numbers in order.\n'+JSON.stringify(list.map(x=>({q:x.q,o:x.o}))));
+ const a=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));return list.filter((x,i)=>Number(a[i])===x.a)}
 async function make(title,topic,n,key){const id=++run,again=()=>make(title,topic,n,key);page(E(title),'<p id="xp1">Preparing questions…</p>');let q=key&&get(key)||[];
- try{let tries=0;while(q.length<n&&tries++<Math.ceil(n/5)+2){try{const t=await ask(`Create ${Math.min(5,n-q.length)} multiple choice questions (English unless another language is asked; use the subject's own language for language subjects). ${topic}. Do not repeat: ${q.map(x=>x.q.slice(0,50)).join(' | ')}. Reply with ONLY a JSON array: [{"q":"","o":["","","",""],"a":0,"e":""}] where a is the index of the correct option.`);q=q.concat(parse(t)).slice(0,n)}catch(e){if(tries>1&&!q.length)throw e}
+ try{let tries=0;while(q.length<n&&tries++<Math.ceil(n/5)+5){try{const t=await ask(`Create ${Math.min(5,n-q.length)} multiple choice questions (English unless another language is asked; use the subject's own language for language subjects). ${topic}. Do not repeat: ${q.map(x=>x.q.slice(0,50)).join(' | ')}. Use only well-established facts, double-check every calculation, give exactly one correct option and three clearly wrong but sensible options. Reply with ONLY a JSON array: [{"q":"","o":["","","",""],"a":0,"e":""}] where a is the index of the correct option.`);q=q.concat(await check(parse(t))).slice(0,n)}catch(e){if(tries>1&&!q.length)throw e}
    if(id!==run)return;$x('xp1').textContent=`Preparing questions… ${q.length}/${n}`}
   if(!q.length)throw new Error('no questions received')}catch(e){if(id===run)fail(e,again);return}
  if(key)put(key,q);const bank=window.JD_QUESTION_BANK=window.JD_QUESTION_BANK||{};bank.sets=bank.sets||{};const k='ai|'+Date.now();bank.sets[k]=q;close();
  startTest({bankKey:k,n:q.length,sub:'Mixed',cls:0,title,origin:'compete'})}
-function testForm(){page('AI Test','<div class="xcard"><input class="field" id="xl" placeholder="Class or exam"><input class="field" id="xs" placeholder="Subject"><input class="field" id="xt" placeholder="Chapter or topic (optional)"><select class="field" id="xg"><option>English</option><option>Hindi</option></select><select class="field" id="xc"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select><button type="button" class="btn primary" id="xm">Start Test</button></div>');
- $x('xm').onclick=()=>{const l=$x('xl').value.trim(),u=$x('xs').value.trim(),t=$x('xt').value.trim();if(!l||!u){$x(l?'xs':'xl').focus();return}make(`${l} · ${u}`,`Write every question, option and explanation in ${$x('xg').value==='Hindi'?'Hindi (Devanagari script)':'English'}. Class or exam: ${l}. Subject: ${u}. Topic: ${t||'full syllabus'}. Match that level and pattern`,+$x('xc').value)}}
+function testForm(){page('AI Test','<div class="xcard"><input class="field" id="xl" placeholder="Class or exam"><input class="field" id="xs" placeholder="Subject"><input class="field" id="xt" placeholder="Chapter or topic (optional)"><select class="field" id="xg"><option value="">Select language</option><option>English</option><option>Hindi</option></select><select class="field" id="xc"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select><button type="button" class="btn primary" id="xm">Start Test</button></div>');
+ $x('xm').onclick=()=>{const l=$x('xl').value.trim(),u=$x('xs').value.trim(),t=$x('xt').value.trim();if(l&&u&&!$x('xg').value){toast('Select language');return}if(!l||!u){$x(l?'xs':'xl').focus();return}make(`${l} · ${u}`,`Write every question, option and explanation in ${$x('xg').value==='Hindi'?'Hindi (Devanagari script)':'English'}. Class or exam: ${l}. Subject: ${u}. Topic: ${t||'full syllabus'}. Match that level and pattern`,+$x('xc').value)}}
 function quizForm(){const list=[...Array.from({length:12},(_,i)=>'CBSE Class '+(i+1)),'JEE Main','NEET UG',...Object.values(JDG).flatMap(g=>Object.keys(g))];
- page('Daily Quiz','<div class="xcard"><select class="field" id="ql"><option value="">Select class or exam</option>'+list.map(n=>`<option>${E(n)}</option>`).join('')+'</select><select class="field" id="qg"><option>English</option><option>Hindi</option></select><button type="button" class="btn primary" id="qm">Start Quiz</button></div>');
- $x('qm').onclick=()=>{const l=$x('ql').value,g=$x('qg').value;if(!l){$x('ql').focus();return}make(`Daily Quiz · ${l}`,`Write every question, option and explanation in ${g==='Hindi'?'Hindi (Devanagari script)':'English'}. Class or exam: ${l}. Subjects: ${jdSubs(l).join(', ')}. Match that level. Fresh set for ${day()}`,10,`jd-dq-${day()}-${l}-${g}`)}}
+ page('Daily Quiz','<div class="xcard"><select class="field" id="ql"><option value="">Select class or exam</option>'+list.map(n=>`<option>${E(n)}</option>`).join('')+'</select><select class="field" id="qg"><option value="">Select language</option><option>English</option><option>Hindi</option></select><button type="button" class="btn primary" id="qm">Start Quiz</button></div>');
+ $x('qm').onclick=()=>{const l=$x('ql').value,g=$x('qg').value;if(!l){$x('ql').focus();return}if(!g){toast('Select language');return}make(`Daily Quiz · ${l}`,`Write every question, option and explanation in ${g==='Hindi'?'Hindi (Devanagari script)':'English'}. Class or exam: ${l}. Subjects: ${jdSubs(l).join(', ')}. Match that level. Fresh set for ${day()}`,10,`jd-dq2-${day()}-${l}-${g}`)}}
 function affairs(){let adm=[];try{adm=studyDocsCache.filter(d=>/current affairs/i.test(d.title+' '+d.subject)&&d.body&&d.content_type!=='Notification').slice(0,12)}catch(e){}
  const card=(h,t)=>`<div class="xcard"><b>${h}</b><br>${t}</div>`;
- page('Current Affairs',adm.map(d=>card(E(d.title),E(d.body))).join('')+'<div class="xcard"><select class="field" id="cg"><option>English</option><option>Hindi</option></select><label>From<input type="date" class="field" id="cf" value="'+new Date(Date.now()-30*864e5).toLocaleDateString('en-CA')+'" max="'+day()+'"></label><label>To<input type="date" class="field" id="ct" value="'+day()+'" max="'+day()+'"></label><button type="button" class="btn primary" data-c="news">Show current affairs</button><button type="button" class="btn" data-c="gk">Important GK</button></div><div id="xr"></div>');
+ page('Current Affairs',adm.map(d=>card(E(d.title),E(d.body))).join('')+'<div class="xcard"><select class="field" id="cg"><option value="">Select language</option><option>English</option><option>Hindi</option></select><label>From<input type="date" class="field" id="cf" value="'+new Date(Date.now()-30*864e5).toLocaleDateString('en-CA')+'" max="'+day()+'"></label><label>To<input type="date" class="field" id="ct" value="'+day()+'" max="'+day()+'"></label><button type="button" class="btn primary" data-c="news">Show current affairs</button><button type="button" class="btn" data-c="gk">Important GK</button></div><div id="xr"></div>');
  const show=(t,note)=>{$x('xr').innerHTML=(note?`<p class="small muted">${note}</p>`:'')+t.split('\n').filter(l=>l.trim()).map(l=>`<div class="xcard">${E(l.replace(/[*#]/g,'').trim())}</div>`).join('')};
  const events=async(a,z)=>{const days=[];for(let d=new Date(a+'T12:00');d<=new Date(z+'T12:00');d.setDate(d.getDate()+1))days.push(new Date(d));
   if(!days.length||days.length>62)throw new Error('choose a range of 1 to 62 days');
@@ -2898,7 +2903,7 @@ function affairs(){let adm=[];try{adm=studyDocsCache.filter(d=>/current affairs/
   const isIn=x=>/India|Delhi|Bihar|Mumbai|ISRO/.test(x);by.forEach(l=>l.sort((x,y)=>isIn(y)-isIn(x)));
   let out='';for(let n=0;n<8;n++)for(const l of by){const x=l[n];if(x&&out.length+x.length<4500)out+=x+'\n'}
   if(!out)throw new Error('no news found for these dates');return out};
- const load=async kind=>{const id=++run,g=$x('cg').value,a=$x('cf').value,z=$x('ct').value,key=`jd-ca4-${g}-${a}-${z}`,out=$x('xr');let t=kind==='news'?get(key):null;if(t){show(t.t,t.n);return}
+ const load=async kind=>{if(!$x('cg').value){toast('Select language');return}const id=++run,g=$x('cg').value,a=$x('cf').value,z=$x('ct').value,key=`jd-ca4-${g}-${a}-${z}`,out=$x('xr');let t=kind==='news'?get(key):null;if(t){show(t.t,t.n);return}
   out.textContent='Loading…';let raw='',n='AI-generated. Please verify before the exam.';
   try{if(kind==='news'){raw=await events(a,z);n='Source: Wikipedia Current Events, summarised by AI. Please verify before the exam.'}
    t=await ask(kind==='news'?`From ONLY the dated events below, pick the 15 most important for Indian competitive exams. One line each with its date, in ${g}. Add nothing that is not listed.\n\n${raw}`:`Give 20 fresh, varied important static GK points (set ${Math.floor(Math.random()*1000)}) for Indian competitive exams (polity, history, geography, economy, science), one line each, in ${g}. Only well-established facts. Plain text.`);if(kind==='news'){if(!/\d/.test(t))t=raw;put(key,{t,n})}if(id===run)show(t,n)}
@@ -2945,5 +2950,66 @@ const apply=n=>{const c=C[n];if(c){st.setProperty('--brand',c);st.setProperty('-
 Object.keys(C).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;if(C[n])b.style.borderBottom='4px solid '+C[n];b.onclick=()=>apply(n);box.append(b)});
 let saved='Default';try{saved=localStorage.getItem('jd-colour')||saved}catch(e){}apply(C[saved]===undefined?'Default':saved)})();
 </script>
+<style>.jpg,.jopen{position:fixed!important;inset:0;z-index:950;overflow:auto;margin:0!important;background:var(--surface);padding:16px 16px 90px!important;border-radius:0!important}.jpg[hidden]{display:none}.jpg .field,.jpg .btn{margin-top:8px;width:100%}.jst{font-size:34px;background:none;border:0;color:#d9a21b;padding:4px}.jsh{text-align:center;color:#fff;padding:28px 16px;border-radius:26px;background:linear-gradient(145deg,#0b5d3b,#123c63 55%,#5b2a86);box-shadow:0 12px 28px #0004;border:2px solid #d9b869}.jsh h2{margin:12px 0 4px;color:#fff}.jsh-ic{width:88px;height:88px;margin:auto;border-radius:24px;background:#ffffff22;font-size:46px;line-height:88px}.jsh-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.jsh-tags span{padding:6px 12px;border-radius:99px;background:#ffffff22;font-size:12px}.jpg .jwa{background:#25d366;border-color:#25d366;color:#06351a;margin-top:18px;min-height:54px}.jpg .jmore{min-height:54px;border:2px solid var(--brand)}.jav{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--brand);display:block;margin:auto;background:var(--soft)}.admin-module.jhide{display:none}</style>
+<script>
+(()=>{const q=x=>document.querySelector(x),h=v=>esc(v==null?'':v),pg=document.createElement('div');pg.className='jpg';pg.hidden=true;document.body.append(pg);
+const back=`<div class="backrow"><button type="button" class="ib back-icon" data-jx aria-label="Go back">${ic('back')}</button></div>`;
+const open=(icon,title,html)=>{pg.innerHTML=back+`<div class="xhero"><span>${icon}</span><h2>${title}</h2></div>`+html;pg.hidden=false;pg.scrollTop=0};
+pg.addEventListener('click',e=>{if(e.target.closest('[data-jx]'))pg.hidden=true});addEventListener('hashchange',()=>pg.hidden=true);
+const need=r=>{if(r.error)throw r.error;return r.data},say=e=>toast('Could not save: '+(e.message||e));
+const shut=()=>closeDrawer();
+const local=()=>{try{return JSON.parse(localStorage.getItem('jd-me'))||{}}catch(e){return{}}};
+/* menu */
+const link=(id,i,t)=>{const b=document.createElement('button');b.type='button';b.className='d-link';b.id=id;b.innerHTML=`<span>${i}</span><span>${t}</span>`;return b};
+const me=link('dMe','👤','My Profile'),rate=link('dRate','⭐','Rate & Feedback'),share=link('dShare','📤','Share App');
+const face=()=>{const m=local();me.innerHTML=(m.photo?`<img class="jav" style="width:44px;height:44px;margin:0" src="${h(m.photo)}" alt="">`:'<span>👤</span>')+`<span>${h(m.name||'Register / My Profile')}</span>`};face();
+q('#drawer .d-label').after(me);const set=q('#drawer [data-go="settings"]');set?set.after(rate,share):q('#drawer').append(rate,share);
+me.onclick=async()=>{shut();if(!authUser){toast('Please login first');openAuth();return}let m={};try{m=need(await authClient.from('jd_profiles').select('*').eq('user_id',authUser.id).maybeSingle())||{}}catch(e){}
+ let photo=m.photo||'';const f=(k,l,t='text')=>`<input class="field" id="p_${k}" type="${t}" placeholder="${l}" value="${h(m[k]||(k==='email'?authUser.email:''))}">`;
+ open('👤','My Profile',`<div class="xcard"><img class="jav" id="pv" src="${h(photo)}" alt="Photo"><input class="field" type="file" accept="image/*" id="pf">${f('name','Name')}${f('father',"Father's name")}${f('place','Place')}${f('email','Email','email')}${f('mobile','Mobile number','tel')}<p class="small muted">Only you and the admin can see these details.</p><button class="btn primary" id="ps">Save</button></div>`);
+ q('#pf').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=200;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);photo=q('#pv').src=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)};
+ q('#ps').onclick=async()=>{const row={user_id:authUser.id,photo};['name','father','place','email','mobile'].forEach(k=>row[k]=q('#p_'+k).value.trim());if(!row.name)return toast('Enter your name');try{need(await authClient.from('jd_profiles').upsert(row));localStorage.setItem('jd-me',JSON.stringify({name:row.name,photo}));face();toast('Profile saved')}catch(e){say(e)}}};
+rate.onclick=()=>{shut();let n=0;open('⭐','Rate & Feedback',`<div class="xcard" style="text-align:center">${[1,2,3,4,5].map(i=>`<button type="button" class="jst" data-s="${i}" aria-label="${i} star">☆</button>`).join('')}<input class="field" id="fn" maxlength="60" placeholder="Your name" value="${h(local().name)}"><textarea class="field" id="fm" maxlength="500" rows="4" placeholder="Your feedback"></textarea><p class="small muted">Your name, rating and feedback may be shown publicly.</p><button class="btn primary" id="fs">Submit</button></div>`);
+ pg.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{n=+b.dataset.s;pg.querySelectorAll('[data-s]').forEach(x=>x.textContent=x.dataset.s<=n?'★':'☆')});
+ q('#fs').onclick=async()=>{if(!n)return toast('Tap a star first');try{need(await authClient.from('jd_feedback').insert({rating:n,name:q('#fn').value.trim()||'User',message:q('#fm').value.trim()}));pg.hidden=true;toast('Thank you!');stats()}catch(e){say(e)}}};
+share.onclick=()=>{shut();
+ const url='https://jaydeepsinghofficial.github.io/';let pic=null;fetch('./assets/icon-512.png').then(r=>r.ok?r.blob():null).then(x=>{if(x)pic=new File([x],'jaydeep-singh-app.png',{type:'image/png'})}).catch(()=>{});
+ const text='📚 Jaydeep Singh App: classes, competitive exams, AI tests and more.';
+ open('📤','Share App',`<div class="jsh"><div class="jsh-ic">🎓</div><h2>Jaydeep Singh App</h2><p>Learn · Practise · Grow</p><div class="jsh-tags"><span>📖 Class 1–12</span><span>🏆 Exams</span><span>✨ AI Test</span></div></div><button type="button" class="btn jwa" id="swa">💬 WhatsApp</button><button type="button" class="btn jmore" id="smo">🔗 Share to more apps</button>`);
+ q('#swa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text+'\nDownload: '+url),'_blank','noopener');
+ q('#smo').onclick=()=>{let d={title:'Jaydeep Singh App',text,url};if(pic&&navigator.canShare&&navigator.canShare({files:[pic]}))d={title:'Jaydeep Singh App',text:text+'\nDownload: '+url,files:[pic]};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(text+' '+url).then(()=>toast('Copied'))}};
+/* installs and feedback under the install card */
+const sec=q('.install-copy')?.closest('.sec'),st=document.createElement('div');sec&&sec.append(st);
+async function stats(){try{const n=need(await authClient.rpc('jd_install_count')),f=need(await authClient.rpc('jd_public_feedback'))||[];st.innerHTML=`<div class="xcard" style="text-align:center"><h2>📥 ${Number(n).toLocaleString('en-IN')}</h2><p>Total installs</p></div>`+f.map(x=>`<div class="xcard"><b>${h(x.name)}</b> <span style="color:#d9a21b">${'★'.repeat(x.rating)}</span><br>${h(x.message)}</div>`).join('')}catch(e){st.innerHTML='<div class="xcard" style="text-align:center"><h2>📥 —</h2><p>Total installs</p><small>Count is not available right now.</small></div>'}}
+async function count(){try{if(localStorage.getItem('jd-counted'))return;const id=crypto.randomUUID();const r=await authClient.from('jd_installs').insert({device:id});if(!r.error){localStorage.setItem('jd-counted',id);stats()}}catch(e){}}
+addEventListener('appinstalled',count);setTimeout(()=>{if(matchMedia('(display-mode: standalone)').matches)count();stats()},1500);
+/* admin: each tool opens from a box */
+const mods=[...document.querySelectorAll('#s-admin .admin-module')],tiles=document.createElement('div');tiles.className='app-tiles';
+if(mods.length){mods[0].before(tiles);mods.forEach(m=>{m.classList.add('jhide');const b=document.createElement('button');b.type='button';b.className='app-tile';b.innerHTML=`<span class="tile-icon">${h(m.querySelector('.admin-module-icon')?.textContent||'📁')}</span><span>${h(m.querySelector('h3')?.textContent)}</span>`;
+ const x=document.createElement('div');x.className='backrow';x.innerHTML=`<button type="button" class="ib back-icon" aria-label="Go back">${ic('back')}</button>`;x.onclick=()=>{m.classList.remove('jopen');m.classList.add('jhide')};m.prepend(x);
+ b.onclick=()=>{m.classList.remove('jhide');m.classList.add('jopen');m.scrollTop=0;if(m.querySelector('#adminDocList'))loadStudyDocs()};tiles.append(b)});
+ addEventListener('hashchange',()=>mods.forEach(m=>{m.classList.remove('jopen');m.classList.add('jhide')}));
+ const u=document.createElement('button');u.type='button';u.className='app-tile';u.innerHTML='<span class="tile-icon">👥</span><span>Users & Feedback</span>';tiles.append(u);
+ u.onclick=async()=>{if(!isStudyAdmin())return;open('👥','Users & Feedback','<div id="uf">Loading…</div>');try{const p=need(await authClient.from('jd_profiles').select('*').order('updated_at',{ascending:false})),f=need(await authClient.from('jd_feedback').select('*').order('created_at',{ascending:false}));
+  q('#uf').innerHTML=`<h3>Users (${p.length})</h3>`+p.map(x=>`<div class="xcard">${x.photo?`<img class="jav" src="${h(x.photo)}" alt="">`:''}<b>${h(x.name)}</b><br>Father: ${h(x.father)}<br>Place: ${h(x.place)}<br>${h(x.email)}<br>${h(x.mobile)}</div>`).join('')+`<h3>Feedback (${f.length})</h3>`+f.map(x=>`<div class="xcard"><b>${h(x.name)}</b> ${'★'.repeat(x.rating)}<br>${h(x.message)}<br><small>${new Date(x.created_at).toLocaleDateString('en-IN')}</small></div>`).join('')}catch(e){q('#uf').textContent='Could not load: '+e.message}}}
+/* published content: by class or exam, with date and edit */
+window.jdGroup=data=>{const list=q('#adminDocList'),items=[...list.children],groups={};items.forEach((el,i)=>{const d=data[i];if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Edit';b.onclick=()=>edit(d);const s=document.createElement('small');s.textContent=new Date(d.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});el.append(s,b);(groups[d.audience]=groups[d.audience]||[]).push(el)});
+ list.replaceChildren(...Object.keys(groups).sort().map(k=>{const g=document.createElement('details');g.className='xcard';g.innerHTML=`<summary><b>${h(k)}</b> (${groups[k].length})</summary>`;g.append(...groups[k]);return g}))};
+function edit(d){const aud=[...(q('#notesPublishForm select[id$="Audience"]')?.options||[])].map(o=>o.value);if(!aud.includes(d.audience))aud.unshift(d.audience);
+ open('✏️','Edit Content',`<div class="xcard"><label>Title<input class="field" id="et" value="${h(d.title)}"></label><label>Class or exam<select class="field" id="ea">${aud.map(a=>`<option${a===d.audience?' selected':''}>${h(a)}</option>`).join('')}</select></label><label>Subject<input class="field" id="es" value="${h(d.subject)}"></label><label>Content<textarea class="field" id="eb" rows="8">${h(d.body)}</textarea></label><button class="btn primary" id="ev">Save changes</button></div>`);
+ q('#ev').onclick=async()=>{const row={title:q('#et').value.trim(),audience:q('#ea').value,subject:q('#es').value.trim(),body:q('#eb').value};try{if(/Online Test|Daily Practice/.test(d.content_type))JSON.parse(row.body);const r=need(await authClient.from('study_documents').update(row).eq('id',d.id).select('id'));if(!r.length)throw new Error('no permission, run the SQL file');pg.hidden=true;toast('Updated');loadStudyDocs();loadStudentStudyDocs()}catch(e){say(e)}}}
+/* notifications: heading first, details on tap */
+document.addEventListener('click',e=>{const n=e.target.closest('[data-note]');if(!n)return;const d=studyDocsCache.find(x=>String(x.id)===n.dataset.note);if(d)open('🔔',h(d.title),`<div class="xcard" style="white-space:pre-wrap">${h(d.body)}</div><small>${new Date(d.created_at).toLocaleDateString('en-IN')}</small>`)})})();
+</script>
+<style>
+#jaayuPanel .jaayu-head{background:radial-gradient(circle at 88% 0,#ff8ad855,transparent 45%),radial-gradient(circle at 10% 100%,#38d9ff44,transparent 50%),linear-gradient(135deg,#1b1650,#4a2a9a);border-bottom:3px solid #e6c36a;padding-top:18px;padding-bottom:18px}
+#jaayuPanel .jaayu-avatar{border:2px solid #ffe29a;box-shadow:0 0 16px #ffd76699}
+#jaayuMessages{background-color:var(--surface);background-image:radial-gradient(circle at 12% 18%,#7a4fd01f,transparent 40%),radial-gradient(circle at 90% 75%,#2f9bdb1f,transparent 40%),radial-gradient(#7a4fd026 1px,transparent 1.5px);background-size:auto,auto,20px 20px}
+#jaayuMessages .jaayu-msg{font-weight:600;font-size:15px;line-height:1.65}
+#jaayuMessages .jaayu-msg.assistant{background:var(--surface);border:1px solid #7a4fd033;border-left:5px solid #7a4fd0;border-radius:18px;padding:14px;box-shadow:0 5px 16px #4a2a9a1f}
+#jaayuMessages .jaayu-msg.user{background:linear-gradient(135deg,#7a4fd0,#b24fc0);color:#fff;box-shadow:0 5px 14px #7a4fd055}
+#jaayuPanel .jaayu-compose{border-top:2px solid #7a4fd044}
+</style>
+<style>#jaayuFull{display:none!important}</style>
 </body>
 </html>
