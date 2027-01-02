@@ -338,7 +338,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
 .admin-module-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:14px;background:var(--surface2);font-size:21px}
 .admin-module-head h3{margin:0;font-size:16px;line-height:1.25}.admin-module-head p{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
 .admin-module .field{max-width:100%}.admin-module .admin-module-content{display:flex;flex-direction:column;gap:10px;min-width:0}.admin-module-wide{grid-column:1/-1}
-.admin-module:not(.open)>:not(.admin-module-head){display:none!important}.admin-module-head{cursor:pointer}.admin-module.open{grid-column:1/-1}
+
 .admin-module-test{--module-accent:#8b6be8}.admin-module-pdf{--module-accent:#d45b5b}.admin-module-notes{--module-accent:#d69b36}.admin-module-video{--module-accent:#4e9c83}.admin-module-notify{--module-accent:#648edb}.admin-module-published{--module-accent:#89939e}
 /* MY ORBIT — a private, star-map inspired journal */
 .orbit-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:22px;background:radial-gradient(circle at 82% 15%,rgba(135,157,255,.30),transparent 22%),radial-gradient(circle at 12% 100%,rgba(211,153,255,.20),transparent 28%),linear-gradient(135deg,#11182d 0%,#222c4d 52%,#3b315d 100%);color:#fff;box-shadow:0 18px 42px rgba(16,20,42,.24)}
@@ -574,7 +574,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
 
  <!-- LEARNING / COMPETITIVE / QUIZ -->
  <section class="screen" id="s-learning">
-  <div class="page-h"><div class="eyebrow">Learning Hub · Free</div><h1>Learn · Practice · Grow</h1><p>Classes 1–12, competitive exams and skill courses in Hindi + English.</p></div>
+  <div class="page-h"><div class="eyebrow">Learning Hub · Free</div><h1>Class 1–12</h1><p>Subjects, chapters, notes and tests in Hindi + English.</p></div>
   <div class="chips" id="hubBar" style="margin-bottom:12px;overflow-x:auto;flex-wrap:nowrap"></div>
   <div id="learnBody"></div>
  </section>
@@ -589,6 +589,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
   <div class="page-h"><div class="eyebrow">Your AI toolkit</div><h1>AI Studio</h1></div>
   <div id="xp"><div class="card" id="xpBox" hidden></div></div>
   <div class="app-tiles"><button class="app-tile" data-go="tools" data-tool="lib"><span class="tile-icon">📚</span><span>Prompt Library</span></button><button class="app-tile" data-go="tools" data-tool="saved"><span class="tile-icon">🔖</span><span>Saved Prompts</span></button><button class="app-tile" data-go="tools" data-tool="helper"><span class="tile-icon">🎓</span><span>Study Helper</span></button><button class="app-tile" id="readyBtn" type="button"><span class="tile-icon">🧰</span><span>Ready Tools</span></button><button class="app-tile" type="button" data-x="test"><span class="tile-icon">✨</span><span>AI Test</span></button><button class="app-tile" type="button" data-x="ca"><span class="tile-icon">📰</span><span>Current Affairs</span></button><button class="app-tile" type="button" data-x="quiz"><span class="tile-icon">❓</span><span>Daily Quiz</span></button></div>
+  <div class="sec" id="skillSec"><div class="sec-h"><div><h2>Skill Courses</h2><p>Hindi + English · video lessons &amp; written notes</p></div></div><div id="skillBox"></div></div>
   <div id="readyBox" hidden ><div class="backrow"><button type="button" class="ib back-icon" id="readyBack" aria-label="Go back"><i data-ic="back"></i></button></div><div class="xhero"><span>🧰</span><h2>Ready Tools</h2></div><input class="field" id="aiSearch" type="search" placeholder="Search tools…" aria-label="Search AI tools"><div class="chips" id="aiFilters" style="margin-top:10px"><button class="chip active" data-f="all">All prompts</button><button class="chip" data-f="photo">Photo</button><button class="chip" data-f="video">Video</button><button class="chip" data-f="writing">Writing</button></div><div class="tg" id="aiGrid" style="margin-top:12px"></div></div>
  </section>
 
@@ -932,7 +933,7 @@ function go(n){if(location.hash.slice(1)===n){show(n);return}saveCurrentScroll()
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-tool]");if(t&&typeof openTool==="function"){if(t.dataset.tool==="ai"){go("ai");return}openTool(t.dataset.tool)}
- const g=e.target.closest("[data-go]");if(g){e.preventDefault();if(g.dataset.go==="tools"&&!t)openTool("calc");if(g.dataset.go==="learning"&&!g.dataset.startTab&&H.t==="myl"){H.t="home";renderLearn()}if(g.dataset.startTab){H.t=g.dataset.startTab;H.course=null;H.cat="";}go(g.dataset.go);if(g.dataset.startTab&&g.dataset.go==="learning")renderLearn()}
+ const g=e.target.closest("[data-go]");if(g){e.preventDefault();if(g.dataset.go==="tools"&&!t)openTool("calc");if(g.dataset.go==="learning"&&!g.dataset.startTab){H.t="classes";renderLearn()}if(g.dataset.startTab){H.t=g.dataset.startTab;H.course=null;H.cat="";}go(g.dataset.go);if(g.dataset.startTab&&g.dataset.go==="learning")renderLearn()}
 });
 $("#backBtn").addEventListener("click",()=>{saveCurrentScroll();if(navCount>0){navCount--;history.back()}else go("home")});
 $("a.brand").addEventListener("click",e=>{e.preventDefault();go("home")});
@@ -1486,7 +1487,7 @@ function secView(st,aud,o){
 }
 function renderLearnClassic(){
  const b=$("#learnBody");
- if(L.v==="classes")b.innerHTML=`<div class="grid3">${CLASSES.map(c=>`<button class="sub" data-act="cls" data-v="${c}"><div class="bd">${c}</div><b>Class ${c}</b><small>${c<11?"School subjects":"Choose stream"}</small></button>`).join("")}</div>${histHtml()}`;
+ if(L.v==="classes")b.innerHTML=`<div class="grid3">${CLASSES.map(c=>`<button class="sub" data-act="cls" data-v="${c}"><div class="bd">${c}</div><b>Class ${c}</b><small>${c<11?"School subjects":"Choose stream"}</small></button>`).join("")}<button class="sub" type="button" data-x="test"><div class="bd">✨</div><b>AI Test</b><small>Class · subject · topic</small></button></div>${histHtml()}`;
  else if(L.v==="streams")b.innerHTML=`<button class="btn" data-act="up">${ic("back")}Classes</button><h2 style="margin:14px 0 10px">Class ${L.cls}: choose stream</h2><div class="grid2">${(L.sci?["PCM","PCB"]:["Science","Commerce","Humanities"]).map(s=>`<button class="sub" data-act="stream" data-v="${s}"><div class="bd">${s==="Science"?"⚗":s==="PCM"?"📐":s==="PCB"?"🧬":s==="Commerce"?"₹":"✦"}</div><b>${s}</b><small>${STREAMS[s].join(" · ")}</small></button>`).join("")}</div>`;
  else if(L.v==="subjects")b.innerHTML=`<button class="btn" data-act="up">${ic("back")} ${L.cls>=11?"Streams":"Classes"}</button><h2 style="margin:14px 0 10px">Class ${L.cls}${L.stream?" · "+L.stream:""}</h2><div class="grid2">${subjectsFor(L.cls).map(s=>`<button class="sub" data-act="sub" data-v="${esc(s)}"><div class="bd">${esc(s.split(" ").map(w=>w[0]).join("").slice(0,2))}</div><b>${esc(s)}</b><small>${chaptersFor(L.cls,s).length} chapters · ${notesFor(L.cls,s).length} notes</small></button>`).join("")}</div>`;
  else if(L.v==="subject"){const R=RESOURCES[L.cls+"|"+L.sub]||[],chs=chaptersFor(L.cls,L.sub),aud="CBSE Class "+L.cls;
@@ -1530,7 +1531,7 @@ function topMaterials(aud,sub){
 const HUB_CATS=[["AI & Technology","🤖","AI tools, coding, digital skills · Paid"],["Personal Growth","🌱","Habits, focus, communication · Free"]];
 const HUB_PAID=["AI & Technology"],isAdm=()=>{try{return isStudyAdmin()}catch(e){return false}};
 const HUB_AUD=["CBSE Class 1","CBSE Class 2","CBSE Class 3","CBSE Class 4","CBSE Class 5","CBSE Class 6","CBSE Class 7","CBSE Class 8","CBSE Class 9","CBSE Class 10","CBSE Class 11","CBSE Class 12","JEE Main","JEE Advanced","NEET","SSC","Railway","Banking","Defence","State Exams","Teaching",...HUB_CATS.map(c=>c[0])];
-const H={t:"home",cat:"",course:null,type:"all",aud:"",q:""};
+const H={t:"classes",cat:"",course:null,type:"all",aud:"",q:""};
 const hubProg=()=>{try{const p=JSON.parse(store.get("jd-prog","{}"))||{};p.done=p.done||{};return p}catch(e){return{done:{}}}};
 const hubSave=p=>store.set("jd-prog",JSON.stringify(p));
 const hubDocs=()=>studyDocsCache.filter(d=>d.content_type!=="Notification"&&(d.file_path||/^Video/.test(d.content_type||"")));
@@ -1585,10 +1586,8 @@ ${histHtml()}`}
 }
 function renderLearn(){
  const bar=$("#hubBar"),b=$("#learnBody");if(!bar||!b)return;
- bar.hidden=H.t==="myl";
- const tabs=[["home","Home"],["courses","Courses"],["classes","Classes 1–12"],["practice","Practice"]];
- bar.innerHTML=tabs.map(([k,l])=>`<button class="chip ${H.t===k?"active":""}" data-hub="tab" data-v="${k}">${l}</button>`).join("");
- if(H.t==="classes")renderLearnClassic();else renderHub(b);
+ bar.hidden=true;
+ if(H.t==="practice"||H.t==="myl")renderHub(b);else renderLearnClassic();
  if(H.t==="myl")b.insertAdjacentHTML("afterbegin",'<h2 style="margin:0 0 12px">My Progress</h2>');
 }
 $("#s-learning").addEventListener("click",e=>{
@@ -2711,7 +2710,10 @@ if(typeof updateNotificationBadge==="function")updateNotificationBadge();
    return String(t).split('```').map((p,i)=>{p=p.replace(/&/g,'&amp;').replace(/</g,'&lt;');if(i%2)return'<code style="display:block;overflow-x:auto">'+p+'</code>';
     return p.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g,'√($1)').replace(/\\(times|cdot)/g,'×').replace(/\\div/g,'÷').replace(/\\pm/g,'±').replace(/\\pi/g,'π').replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\^\{?([23])\}?/g,(m,n)=>sup[n]).replace(/\\[()\[\]]|\$\$/g,'').replace(/\$([^$\n]*[=+^\\×÷√²³][^$\n]*)\$/g,'$1')
     .replace(/^#{1,6} +(.*)$/gm,'<b>$1</b>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-] +/gm,'• ')}).join('')}
-function add(text,who){const el=document.createElement('div');el.className='jaayu-msg '+who;if(who==='assistant')el.innerHTML=jyFmt(text);else el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+/* keep the latest question at the top so its answer is in view */
+window.jyFocus=()=>{const u=[...messages.querySelectorAll('.jaayu-msg.user')].pop();if(!u){messages.scrollTop=messages.scrollHeight;return}
+ const box=messages.getBoundingClientRect(),r=u.getBoundingClientRect();let d=r.top-box.top-10;if(r.height>box.height*.35)d+=r.height-box.height*.25;messages.scrollTop+=d};
+function add(text,who){const el=document.createElement('div');el.className='jaayu-msg '+who;if(who==='assistant')el.innerHTML=jyFmt(text);else el.textContent=text;messages.appendChild(el);requestAnimationFrame(jyFocus);return el}
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
  form.addEventListener('submit',e=>{e.preventDefault();sendMessage()});
  send.addEventListener('click',()=>sendMessage());
@@ -2779,15 +2781,7 @@ icon(row,'share','Share',()=>navigator.share?navigator.share({text}).catch(()=>{
 m.append(row)})).observe(box,{childList:true});
 })();
 </script>
-<script>
-(()=>{const p=document.getElementById('adminPanel');if(!p)return;
-const heads=[...p.querySelectorAll('.admin-module-head')];
-heads.forEach(h=>{h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','false')});
-const toggle=h=>{const m=h.parentElement,on=!m.classList.contains('open');heads.forEach(x=>{x.parentElement.classList.remove('open');x.setAttribute('aria-expanded','false')});if(on){m.classList.add('open');h.setAttribute('aria-expanded','true');m.scrollIntoView({block:'nearest'})}};
-p.addEventListener('click',e=>{const h=e.target.closest('.admin-module-head');if(h&&!e.target.closest('button'))toggle(h)});
-p.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.admin-module-head')){e.preventDefault();toggle(e.target)}});
-})();
-</script>
+
 <script>
 [["learnBody",()=>L,()=>renderLearn()],["compBody",()=>C,()=>renderComp()]].forEach(([id,state,draw])=>{
  const el=document.getElementById(id);if(!el)return;
@@ -2807,7 +2801,7 @@ p.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.mat
 </style>
 <script>
 (()=>{const p=document.getElementById('jaayuPanel'),m=document.getElementById('jaayuMessages'),v=window.visualViewport;if(!p||!m)return;
-const fit=()=>{p.style.setProperty('--jy-h',(v?v.height:innerHeight)+'px');p.style.setProperty('--jy-top',(v?v.offsetTop:0)+'px');requestAnimationFrame(()=>m.scrollTop=m.scrollHeight)};
+const fit=()=>{p.style.setProperty('--jy-h',(v?v.height:innerHeight)+'px');p.style.setProperty('--jy-top',(v?v.offsetTop:0)+'px');requestAnimationFrame(jyFocus)};
 (v||window).addEventListener('resize',fit);v&&v.addEventListener('scroll',fit);
 new MutationObserver(fit).observe(p,{attributes:true,attributeFilter:['hidden']});fit();
 })();
@@ -2950,7 +2944,7 @@ const apply=n=>{const c=C[n];if(c){st.setProperty('--brand',c);st.setProperty('-
 Object.keys(C).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;if(C[n])b.style.borderBottom='4px solid '+C[n];b.onclick=()=>apply(n);box.append(b)});
 let saved='Default';try{saved=localStorage.getItem('jd-colour')||saved}catch(e){}apply(C[saved]===undefined?'Default':saved)})();
 </script>
-<style>.jpg,.jopen{position:fixed!important;inset:0;z-index:950;overflow:auto;margin:0!important;background:var(--surface);padding:16px 16px 90px!important;border-radius:0!important}.jpg[hidden]{display:none}.jpg .field,.jpg .btn{margin-top:8px;width:100%}.jst{font-size:34px;background:none;border:0;color:#d9a21b;padding:4px}.jsh{text-align:center;color:#fff;padding:28px 16px;border-radius:26px;background:linear-gradient(145deg,#0b5d3b,#123c63 55%,#5b2a86);box-shadow:0 12px 28px #0004;border:2px solid #d9b869}.jsh h2{margin:12px 0 4px;color:#fff}.jsh-ic{width:88px;height:88px;margin:auto;border-radius:24px;background:#ffffff22;font-size:46px;line-height:88px}.jsh-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.jsh-tags span{padding:6px 12px;border-radius:99px;background:#ffffff22;font-size:12px}.jpg .jwa{background:#25d366;border-color:#25d366;color:#06351a;margin-top:18px;min-height:54px}.jpg .jmore{min-height:54px;border:2px solid var(--brand)}.jav{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--brand);display:block;margin:auto;background:var(--soft)}.admin-module.jhide{display:none}</style>
+<style>.jpg{position:fixed!important;inset:0;z-index:950;overflow:auto;margin:0!important;background:var(--surface);padding:16px 16px 90px!important;border-radius:0!important}.jpg[hidden]{display:none}.jpg .field,.jpg .btn{margin-top:8px;width:100%}.jst{font-size:34px;background:none;border:0;color:#d9a21b;padding:4px}.jsh{text-align:center;color:#fff;padding:28px 16px;border-radius:26px;background:linear-gradient(145deg,#0b5d3b,#123c63 55%,#5b2a86);box-shadow:0 12px 28px #0004;border:2px solid #d9b869}.jsh h2{margin:12px 0 4px;color:#fff}.jsh-ic{width:88px;height:88px;margin:auto;border-radius:24px;background:#ffffff22;font-size:46px;line-height:88px}.jsh-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.jsh-tags span{padding:6px 12px;border-radius:99px;background:#ffffff22;font-size:12px}.jpg .jwa{background:#25d366;border-color:#25d366;color:#06351a;margin-top:18px;min-height:54px}.jpg .jmore{min-height:54px;border:2px solid var(--brand)}.jav{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--brand);display:block;margin:auto;background:var(--soft)}.admin-module.jhide{display:none}</style>
 <script>
 (()=>{const q=x=>document.querySelector(x),h=v=>esc(v==null?'':v),pg=document.createElement('div');pg.className='jpg';pg.hidden=true;document.body.append(pg);
 const back=`<div class="backrow"><button type="button" class="ib back-icon" data-jx aria-label="Go back">${ic('back')}</button></div>`;
@@ -2964,14 +2958,50 @@ const link=(id,i,t)=>{const b=document.createElement('button');b.type='button';b
 const me=link('dMe','👤','My Profile'),rate=link('dRate','⭐','Rate & Feedback'),share=link('dShare','📤','Share App');
 const face=()=>{const m=local();me.innerHTML=(m.photo?`<img class="jav" style="width:44px;height:44px;margin:0" src="${h(m.photo)}" alt="">`:'<span>👤</span>')+`<span>${h(m.name||'Register / My Profile')}</span>`};face();
 q('#drawer .d-label').after(me);const set=q('#drawer [data-go="settings"]');set?set.after(rate,share):q('#drawer').append(rate,share);
-me.onclick=async()=>{shut();if(!authUser){toast('Please login first');openAuth();return}let m={};try{m=need(await authClient.from('jd_profiles').select('*').eq('user_id',authUser.id).maybeSingle())||{}}catch(e){}
- let photo=m.photo||'';const f=(k,l,t='text')=>`<input class="field" id="p_${k}" type="${t}" placeholder="${l}" value="${h(m[k]||(k==='email'?authUser.email:''))}">`;
- open('👤','My Profile',`<div class="xcard"><img class="jav" id="pv" src="${h(photo)}" alt="Photo"><input class="field" type="file" accept="image/*" id="pf">${f('name','Name')}${f('father',"Father's name")}${f('place','Place')}${f('email','Email','email')}${f('mobile','Mobile number','tel')}<p class="small muted">Only you and the admin can see these details.</p><button class="btn primary" id="ps">Save</button></div>`);
- q('#pf').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=200;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);photo=q('#pv').src=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)};
- q('#ps').onclick=async()=>{const row={user_id:authUser.id,photo};['name','father','place','email','mobile'].forEach(k=>row[k]=q('#p_'+k).value.trim());if(!row.name)return toast('Enter your name');try{need(await authClient.from('jd_profiles').upsert(row));localStorage.setItem('jd-me',JSON.stringify({name:row.name,photo}));face();toast('Profile saved')}catch(e){say(e)}}};
-rate.onclick=()=>{shut();let n=0;open('⭐','Rate & Feedback',`<div class="xcard" style="text-align:center">${[1,2,3,4,5].map(i=>`<button type="button" class="jst" data-s="${i}" aria-label="${i} star">☆</button>`).join('')}<input class="field" id="fn" maxlength="60" placeholder="Your name" value="${h(local().name)}"><textarea class="field" id="fm" maxlength="500" rows="4" placeholder="Your feedback"></textarea><p class="small muted">Your name, rating and feedback may be shown publicly.</p><button class="btn primary" id="fs">Submit</button></div>`);
- pg.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{n=+b.dataset.s;pg.querySelectorAll('[data-s]').forEach(x=>x.textContent=x.dataset.s<=n?'★':'☆')});
- q('#fs').onclick=async()=>{if(!n)return toast('Tap a star first');try{need(await authClient.from('jd_feedback').insert({rating:n,name:q('#fn').value.trim()||'User',message:q('#fm').value.trim()}));pg.hidden=true;toast('Thank you!');stats()}catch(e){say(e)}}};
+const cropPhoto=file=>new Promise(done=>{const url=URL.createObjectURL(file),img=new Image();
+ img.onerror=()=>{URL.revokeObjectURL(url);toast('This photo could not be opened');done(null)};
+ img.onload=()=>{const S=300,w=document.createElement('div');w.className='jcrop';
+  w.innerHTML=`<div class="jcrop-box"><b>Photo crop karein</b><small>Photo ko ungli se khiskaayein, zoom slider se bada karein</small><div class="jcrop-stage"><canvas width="${S}" height="${S}"></canvas></div><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="jcrop-row"><button type="button" class="btn" data-c="no">Cancel</button><button type="button" class="btn primary" data-c="yes">Crop &amp; use</button></div></div>`;
+  document.body.append(w);const c=w.querySelector('canvas'),g=c.getContext('2d'),base=S/Math.min(img.width,img.height);let z=1,x=0,y=0,last=null;
+  const draw=(ctx=g)=>{const k=base*z,W=img.width*k,H=img.height*k;x=Math.max(-(W-S)/2,Math.min((W-S)/2,x));y=Math.max(-(H-S)/2,Math.min((H-S)/2,y));ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);ctx.drawImage(img,(S-W)/2+x,(S-H)/2+y,W,H)};
+  c.onpointerdown=e=>{last=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!last)return;const r=S/c.getBoundingClientRect().width;x+=(e.clientX-last[0])*r;y+=(e.clientY-last[1])*r;last=[e.clientX,e.clientY];draw()};
+  c.onpointerup=c.onpointercancel=()=>last=null;
+  w.querySelector('input').oninput=e=>{const n=+e.target.value;x*=n/z;y*=n/z;z=n;draw()};
+  const end=v=>{w.remove();URL.revokeObjectURL(url);removeEventListener('hashchange',cancel);done(v)},cancel=()=>end(null);addEventListener('hashchange',cancel);
+  w.querySelector('[data-c="no"]').onclick=cancel;
+  w.querySelector('[data-c="yes"]').onclick=()=>{draw();const o=document.createElement('canvas');o.width=o.height=240;o.getContext('2d').drawImage(c,0,0,240,240);end(o.toDataURL('image/jpeg',.85))};
+  draw()};img.src=url});
+const NOPIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" fill="#ddd"/><circle cx="36" cy="28" r="13" fill="#888"/><path d="M12 66c2-30 46-30 48 0z" fill="#888"/></svg>');
+const FIELDS=[['name','Name','text'],['father',"Father's name",'text'],['place','Place','text'],['email','Email','email'],['mobile','Mobile number','tel']];
+async function profile(){let m={},found=false;try{const d=need(await authClient.from('jd_profiles').select('*').eq('user_id',authUser.id).maybeSingle());if(d){m=d;found=true}}catch(e){toast('Profile load nahi hua: '+(e.message||e))}
+ let editing=!found;
+ const remember=()=>{localStorage.setItem('jd-me',JSON.stringify({name:m.name||'',photo:m.photo||''}));face()};
+ const savePhoto=async p=>{if(found){try{const r=need(await authClient.from('jd_profiles').update({photo:p}).eq('user_id',authUser.id).select('user_id'));if(!r.length)throw new Error('permission nahi hai')}catch(e){say(e);return}m.photo=p;remember();toast(p?'Photo saved':'Photo removed')}else{m.photo=p;toast('Save dabaane par photo save hogi')}draw()};
+ const keep=()=>FIELDS.forEach(([k])=>{const i=q('#p_'+k);if(i)m[k]=i.value});
+ const draw=()=>{open('👤','My Profile',`<div class="xcard" style="text-align:center"><img class="jav" style="width:112px;height:112px" src="${h(m.photo||NOPIC)}" alt="Photo"><input type="file" accept="image/*" id="pf" hidden><div class="jrow"><button type="button" class="btn" id="pc">📷 ${m.photo?'Change photo':'Add photo'}</button>${m.photo?'<button type="button" class="btn jdanger" id="pr">🗑 Remove photo</button>':''}</div></div><div class="xcard">${editing?
+   FIELDS.map(([k,l,t])=>`<label for="p_${k}">${l}</label><input class="field" id="p_${k}" type="${t}" value="${h(m[k]??(k==='email'?authUser.email:''))}">`).join('')+`<div class="jrow">${found?'<button type="button" class="btn" id="px">Cancel</button>':''}<button type="button" class="btn primary" id="ps">Save</button></div>`:
+   FIELDS.map(([k,l])=>`<p class="jline"><small class="muted">${l}</small><br><b>${h(m[k]||'—')}</b></p>`).join('')+'<button type="button" class="btn primary" id="pe">✏️ Edit details</button>'}<p class="small muted">Only you and the admin can see these details.</p></div>`);
+  q('#pc').onclick=()=>q('#pf').click();
+  q('#pf').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;keep();const p=await cropPhoto(file);if(p)savePhoto(p)};
+  if(q('#pr'))q('#pr').onclick=()=>{if(confirm('Profile photo remove karein?')){keep();savePhoto('')}};
+  if(q('#pe'))q('#pe').onclick=()=>{editing=true;draw()};
+  if(q('#px'))q('#px').onclick=profile;
+  if(q('#ps'))q('#ps').onclick=async()=>{const row={user_id:authUser.id,photo:m.photo||''};FIELDS.forEach(([k])=>row[k]=q('#p_'+k).value.trim());if(!row.name)return toast('Enter your name');try{need(await authClient.from('jd_profiles').upsert(row));m=row;found=true;editing=false;remember();draw();toast('Profile saved')}catch(e){say(e)}}};
+ draw()}
+me.onclick=()=>{shut();if(!authUser){toast('Please login first');openAuth();return}profile()};
+async function feedback(editId){let mine=[],err='';try{mine=need(await authClient.from('jd_feedback').select('*').eq('user_id',authUser.id).order('created_at',{ascending:false}))||[]}catch(e){err=e.message||String(e)}
+ const cur=mine.find(x=>String(x.id)===String(editId));let n=cur?cur.rating:0;
+ open('⭐','Rate & Feedback',`<div class="xcard" style="text-align:center"><b>${cur?'Apna feedback edit karein':'Naya feedback'}</b><div>${[1,2,3,4,5].map(i=>`<button type="button" class="jst" data-s="${i}" aria-label="${i} star">☆</button>`).join('')}</div><input class="field" id="fn" maxlength="60" placeholder="Your name" value="${h(cur?cur.name:local().name)}"><textarea class="field" id="fm" maxlength="500" rows="4" placeholder="Your feedback">${h(cur?cur.message:'')}</textarea><p class="small muted">Only you and the admin can see your feedback.</p><button type="button" class="btn primary" id="fs">${cur?'Save changes':'Submit'}</button>${cur?'<button type="button" class="btn" id="fc">Cancel</button>':''}</div>`+
+  (err?`<p class="small muted">Aapka purana feedback load nahi hua (${h(err)}).</p>`:mine.length?'<h3>Aapka feedback</h3>'+mine.map(x=>`<div class="xcard"><span style="color:#d9a21b">${'★'.repeat(x.rating)}</span><br>${h(x.message)}<div class="jrow"><button type="button" class="btn" data-fe="${h(x.id)}">✏️ Edit</button><button type="button" class="btn jdanger" data-fd="${h(x.id)}">🗑 Delete</button></div></div>`).join(''):''));
+ const stars=()=>pg.querySelectorAll('[data-s]').forEach(x=>x.textContent=+x.dataset.s<=n?'★':'☆');stars();
+ pg.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{n=+b.dataset.s;stars()});
+ pg.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>feedback(b.dataset.fe));
+ pg.querySelectorAll('[data-fd]').forEach(b=>b.onclick=async()=>{if(!confirm('Ye feedback delete karein?'))return;try{const r=need(await authClient.from('jd_feedback').delete().eq('id',b.dataset.fd).select('id'));if(!r.length)throw new Error('permission nahi hai, SQL file run karein');toast('Deleted');feedback()}catch(e){toast('Delete nahi hua: '+(e.message||e))}});
+ if(q('#fc'))q('#fc').onclick=()=>feedback();
+ q('#fs').onclick=async()=>{if(!n)return toast('Tap a star first');const row={rating:n,name:q('#fn').value.trim()||'User',message:q('#fm').value.trim()},btn=q('#fs');btn.disabled=true;
+  try{if(cur){const r=need(await authClient.from('jd_feedback').update(row).eq('id',cur.id).select('id'));if(!r.length)throw new Error('permission nahi hai, SQL file run karein')}else need(await authClient.from('jd_feedback').insert(row));toast(cur?'Updated':'Thank you!');feedback()}catch(e){btn.disabled=false;say(e)}}}
+rate.onclick=()=>{shut();if(!authUser){toast('Please login first');openAuth();return}feedback()};
 share.onclick=()=>{shut();
  const url='https://jaydeepsinghofficial.github.io/';let pic=null;fetch('./assets/icon-512.png').then(r=>r.ok?r.blob():null).then(x=>{if(x)pic=new File([x],'jaydeep-singh-app.png',{type:'image/png'})}).catch(()=>{});
  const text='📚 Jaydeep Singh App: classes, competitive exams, AI tests and more.';
@@ -2980,15 +3010,18 @@ share.onclick=()=>{shut();
  q('#smo').onclick=()=>{let d={title:'Jaydeep Singh App',text,url};if(pic&&navigator.canShare&&navigator.canShare({files:[pic]}))d={title:'Jaydeep Singh App',text:text+'\nDownload: '+url,files:[pic]};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(text+' '+url).then(()=>toast('Copied'))}};
 /* installs and feedback under the install card */
 const sec=q('.install-copy')?.closest('.sec'),st=document.createElement('div');sec&&sec.append(st);
-async function stats(){try{const n=need(await authClient.rpc('jd_install_count')),f=need(await authClient.rpc('jd_public_feedback'))||[];st.innerHTML=`<div class="xcard" style="text-align:center"><h2>📥 ${Number(n).toLocaleString('en-IN')}</h2><p>Total installs</p></div>`+f.map(x=>`<div class="xcard"><b>${h(x.name)}</b> <span style="color:#d9a21b">${'★'.repeat(x.rating)}</span><br>${h(x.message)}</div>`).join('')}catch(e){st.innerHTML='<div class="xcard" style="text-align:center"><h2>📥 —</h2><p>Total installs</p><small>Count is not available right now.</small></div>'}}
+async function stats(){try{const n=need(await authClient.rpc('jd_install_count'));st.innerHTML=`<div class="xcard" style="text-align:center"><h2>📥 ${Number(n).toLocaleString('en-IN')}</h2><p>Total installs</p></div>`}catch(e){st.innerHTML='<div class="xcard" style="text-align:center"><h2>📥 —</h2><p>Total installs</p><small>Count is not available right now.</small></div>'}}
 async function count(){try{if(localStorage.getItem('jd-counted'))return;const id=crypto.randomUUID();const r=await authClient.from('jd_installs').insert({device:id});if(!r.error){localStorage.setItem('jd-counted',id);stats()}}catch(e){}}
 addEventListener('appinstalled',count);setTimeout(()=>{if(matchMedia('(display-mode: standalone)').matches)count();stats()},1500);
-/* admin: each tool opens from a box */
+/* admin: each tool opens from a box, as a normal page that scrolls */
 const mods=[...document.querySelectorAll('#s-admin .admin-module')],tiles=document.createElement('div');tiles.className='app-tiles';
+const screen=q('#s-admin');let openMod=null;
+const shutMod=()=>{if(!openMod)return;openMod.classList.remove('jopen');openMod.classList.add('jhide');openMod=null;screen.classList.remove('jfocus');document.body.classList.remove('jadmin-open');window.scrollTo(0,0)};
+const backMod=()=>{if(history.state&&history.state.jdAdmin)history.back();else shutMod()};
 if(mods.length){mods[0].before(tiles);mods.forEach(m=>{m.classList.add('jhide');const b=document.createElement('button');b.type='button';b.className='app-tile';b.innerHTML=`<span class="tile-icon">${h(m.querySelector('.admin-module-icon')?.textContent||'📁')}</span><span>${h(m.querySelector('h3')?.textContent)}</span>`;
- const x=document.createElement('div');x.className='backrow';x.innerHTML=`<button type="button" class="ib back-icon" aria-label="Go back">${ic('back')}</button>`;x.onclick=()=>{m.classList.remove('jopen');m.classList.add('jhide')};m.prepend(x);
- b.onclick=()=>{m.classList.remove('jhide');m.classList.add('jopen');m.scrollTop=0;if(m.querySelector('#adminDocList'))loadStudyDocs()};tiles.append(b)});
- addEventListener('hashchange',()=>mods.forEach(m=>{m.classList.remove('jopen');m.classList.add('jhide')}));
+ const x=document.createElement('div');x.className='backrow';x.innerHTML=`<button type="button" class="ib back-icon" aria-label="Go back">${ic('back')}</button>`;x.firstChild.onclick=backMod;m.prepend(x);
+ b.onclick=()=>{openMod=m;m.classList.remove('jhide');m.classList.add('jopen');screen.classList.add('jfocus');document.body.classList.add('jadmin-open');history.pushState({jdAdmin:1},'',location.href);window.scrollTo(0,0);if(m.querySelector('#adminDocList'))loadStudyDocs()};tiles.append(b)});
+ addEventListener('popstate',shutMod);addEventListener('hashchange',shutMod);
  const u=document.createElement('button');u.type='button';u.className='app-tile';u.innerHTML='<span class="tile-icon">👥</span><span>Users & Feedback</span>';tiles.append(u);
  u.onclick=async()=>{if(!isStudyAdmin())return;open('👥','Users & Feedback','<div id="uf">Loading…</div>');try{const p=need(await authClient.from('jd_profiles').select('*').order('updated_at',{ascending:false})),f=need(await authClient.from('jd_feedback').select('*').order('created_at',{ascending:false}));
   q('#uf').innerHTML=`<h3>Users (${p.length})</h3>`+p.map(x=>`<div class="xcard">${x.photo?`<img class="jav" src="${h(x.photo)}" alt="">`:''}<b>${h(x.name)}</b><br>Father: ${h(x.father)}<br>Place: ${h(x.place)}<br>${h(x.email)}<br>${h(x.mobile)}</div>`).join('')+`<h3>Feedback (${f.length})</h3>`+f.map(x=>`<div class="xcard"><b>${h(x.name)}</b> ${'★'.repeat(x.rating)}<br>${h(x.message)}<br><small>${new Date(x.created_at).toLocaleDateString('en-IN')}</small></div>`).join('')}catch(e){q('#uf').textContent='Could not load: '+e.message}}}
@@ -3011,5 +3044,35 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-note]');if
 #jaayuPanel .jaayu-compose{border-top:2px solid #7a4fd044}
 </style>
 <style>#jaayuFull{display:none!important}</style>
+<style>
+#s-admin.jfocus>.page-h,#s-admin.jfocus .admin-upload-grid>.app-tiles,body.jadmin-open #backBtn{display:none!important}
+#s-admin .admin-upload-grid>.app-tiles{grid-column:1/-1}
+#s-admin .admin-upload-grid>.admin-module.jopen{grid-column:1/-1;overflow:visible}
+#s-admin .admin-module.jopen .backrow{align-self:flex-start}
+.jrow{display:flex;gap:8px;margin-top:10px}.jpg .jrow .btn{flex:1;margin:0;width:auto}.jdanger{color:#c0392b}.jline{margin:0 0 10px}
+.jcrop{position:fixed;inset:0;z-index:12000;background:#000c;display:grid;place-items:center;padding:16px;overflow:auto}
+.jcrop-box{background:var(--surface);color:var(--ink);border-radius:22px;padding:16px;width:min(340px,100%);display:flex;flex-direction:column;gap:10px;text-align:center}
+.jcrop-stage{position:relative;overflow:hidden;border-radius:14px}
+.jcrop-stage canvas{display:block;width:100%;touch-action:none;cursor:move}
+.jcrop-stage:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 200px #0008;border:2px solid #fff;pointer-events:none}
+.jcrop-row{display:flex;gap:8px}.jcrop-row .btn{flex:1}
+#jaayuMessages:has(.jaayu-msg.user)::after{content:"";flex:0 0 60%}
+</style>
+<script>
+/* Skill courses live in AI Studio */
+(()=>{const box=document.getElementById('skillBox');if(!box)return;const S={cat:'',course:null};
+function draw(){const docs=hubDocs(),done=hubProg().done,sub=d=>d.subject||'General';
+ if(!S.cat){box.innerHTML=hubTiles();return}
+ const back=t=>`<button type="button" class="btn" data-sk="back">${ic('back')}${esc(t)}</button>`;
+ if(!S.course){const subs=[...new Set(docs.filter(d=>d.audience===S.cat).map(sub))];
+  box.innerHTML=back('All courses')+`<h3 style="margin:12px 0 8px">${esc(S.cat)}</h3>`+(HUB_PAID.includes(S.cat)?'<div class="card stack" style="margin-bottom:10px;border:2px solid var(--gold)"><b>💎 Paid video lessons</b><p class="small muted">Video access is enabled after payment is verified.</p><img src="./assets/phonepe-qr.png" alt="PhonePe payment QR code" style="display:block;width:min(100%,220px);margin:auto;border-radius:12px" onerror="this.style.display=\'none\'"></div>':'')+
+   (subs.length?`<div class="stack">${subs.map(x=>{const l=docs.filter(d=>d.audience===S.cat&&sub(d)===x),n=l.filter(d=>done[d.id]).length;return`<button type="button" class="card" style="width:100%;text-align:left" data-sk="course" data-v="${esc(x)}"><b>${esc(x)}</b><div class="small muted">${l.length} lesson${l.length>1?'s':''} · ${Math.round(n/l.length*100)}% complete</div></button>`}).join('')}</div>`:'<div class="empty">Courses coming soon.</div>');return}
+ box.innerHTML=back(S.cat)+`<h3 style="margin:12px 0 8px">${esc(S.course)}</h3><div class="stack">${docs.filter(d=>d.audience===S.cat&&sub(d)===S.course).map(hubItem).join('')||'<div class="empty small">No lessons yet.</div>'}</div>`}
+box.addEventListener('click',e=>{const c=e.target.closest('[data-hub="cat"]'),k=e.target.closest('[data-sk]'),d=e.target.closest('[data-hub="done"]');
+ if(d){const p=hubProg(),id=d.dataset.id;if(p.done[id])delete p.done[id];else p.done[id]=Date.now();hubSave(p);d.textContent=p.done[id]?'✓ Completed':'Mark done';return}
+ if(c){S.cat=c.dataset.v;S.course=null}else if(k){if(k.dataset.sk==='course')S.course=k.dataset.v;else if(S.course)S.course=null;else S.cat=''}else return;draw()});
+const old=renderLearn;renderLearn=function(){old();draw()};draw()})();
+</script>
+
 </body>
 </html>
