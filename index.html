@@ -781,7 +781,7 @@ body.game-open{overflow:hidden!important;touch-action:none}
    </form>
    <form id="videoPublishForm" class="admin-module admin-module-video">
     <div class="admin-module-head"><span class="admin-module-icon">🎬</span><div><h3>Upload Video</h3><p>Publish a lesson or YouTube video</p></div></div><div class="admin-module-content">
-     <label for="videoTitle">Video title</label><input class="field" id="videoTitle" required maxlength="120" placeholder="Video title"><div class="grid2"><div><label for="videoAudience">Class / audience</label><select class="field" id="videoAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>All users</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>AI &amp; Technology</option><option>Personal Growth</option><option>Other</option></select></div><div><label for="videoSubject">Subject / category</label><input class="field" id="videoSubject" placeholder="Physics / Maths / General" value="General"></div></div><label for="videoChapter">Chapter / topic (optional)</label><input class="field" id="videoChapter" placeholder="Topic"><label for="videoUrl">YouTube URL (optional)</label><input class="field" id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=..."><label for="videoFile">Or choose MP4 video from phone</label><input class="field" id="videoFile" type="file" accept="video/mp4,.mp4"><small class="muted">MP4 size limit: 500 MB. Supabase bucket must also allow 500 MB.</small><button class="btn primary full" id="videoPublishSubmit" type="submit">Publish video</button><p class="small muted" id="videoStatus" aria-live="polite"></p>
+     <label for="videoTitle">Video title</label><input class="field" id="videoTitle" required maxlength="120" placeholder="Video title"><div class="grid2"><div><label for="videoAudience">Class / audience</label><select class="field" id="videoAudience"><option>CBSE Class 1</option><option>CBSE Class 2</option><option>CBSE Class 3</option><option>CBSE Class 4</option><option>CBSE Class 5</option><option>CBSE Class 6</option><option>CBSE Class 7</option><option>CBSE Class 8</option><option>CBSE Class 9</option><option>CBSE Class 10</option><option>CBSE Class 11</option><option>CBSE Class 12</option><option>All users</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>SSC</option><option>Railway</option><option>Banking</option><option>Defence</option><option>State Exams</option><option>Teaching</option><option>AI &amp; Technology</option><option>Personal Growth</option><option>Other</option></select></div><div><label for="videoSubject">Subject / category</label><input class="field" id="videoSubject" placeholder="Physics / Maths / General" value="General"></div></div><label for="videoChapter">Chapter / topic (optional)</label><input class="field" id="videoChapter" placeholder="Topic"><label for="videoUrl">YouTube URL (optional)</label><input class="field" id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=..."><label for="videoFile">Or choose MP4 video from phone</label><input class="field" id="videoFile" type="file" accept="video/mp4,.mp4"><label for="videoThumb">Thumbnail photo (optional)</label><input class="field" id="videoThumb" type="file" accept="image/*"><small class="muted">MP4 size limit: 500 MB. Supabase bucket must also allow 500 MB.</small><button class="btn primary full" id="videoPublishSubmit" type="submit">Publish video</button><p class="small muted" id="videoStatus" aria-live="polite"></p>
     </div>
    </form>
    <form id="notificationPublishForm" class="admin-module admin-module-notify">
@@ -1389,13 +1389,14 @@ function quizResult(b){
  <div class="grid3">${box(r.c,"Correct","var(--ok)")}${box(r.w,"Wrong","var(--bad)")}${box(r.s,"Skipped","var(--gold)")}${box(acc+"%","Accuracy","var(--brand)")}${box(Math.round(r.used/n)+"s","Per question","var(--brand)")}${box(lost,"Negative marks","var(--bad)")}</div>
  <p class="muted small">Time used: ${fmtT(r.used)} of ${QZ.dur} min</p>
  <div class="row" style="justify-content:center"><button class="btn primary" data-q="retake">Retake (new set)</button><button class="btn soft" id="rsAI">Analyse with Jaayu</button><button class="btn" id="rsShare">Share result</button><button class="btn" data-q="quit">Back</button></div></div>
- <div class="card"><b>Answer review</b><div class="row" style="margin:8px 0">${[["all","All"],["w","Wrong"],["s","Skipped"],["c","Correct"]].map(([k,l])=>`<button class="btn" data-rf="${k}">${l}</button>`).join("")}</div>${QZ.qs.map((q,i)=>{const a=QZ.ans[i],k=a==null?"s":a===q.a?"c":"w";return`<div class="rv" data-k="${k}"><b>${i+1}. ${esc(q.q)}</b><br>${a==null?`<span class="muted">Not answered</span>`:`<span class="${k==="c"?"okc":"bdc"}">Your answer: ${esc(q.o[a])}</span>`}${k==="c"?"":`<br><span class="okc">Correct: ${esc(q.o[q.a])}</span>`}${q.e?`<br><span class="muted small">${esc(q.e)}</span>`:""}</div>`}).join("")}</div>`;
- b.querySelectorAll("[data-rf]").forEach(x=>x.onclick=()=>b.querySelectorAll(".rv").forEach(v=>v.hidden=x.dataset.rf!=="all"&&v.dataset.k!==x.dataset.rf));
+ <div class="qa-head"><h2>📋 Answer review</h2><div class="qa-filter">${[["all","All",n],["w","✗ Wrong",r.w],["s","○ Skipped",r.s],["c","✓ Correct",r.c]].map(([k,l,num])=>`<button class="qa-f qa-f-${k}${k==="all"?" on":""}" data-rf="${k}">${l}<b>${num}</b></button>`).join("")}</div></div>
+ ${QZ.qs.map((q,i)=>{const a=QZ.ans[i],k=a==null?"s":a===q.a?"c":"w";return`<article class="qa qa-${k}" data-k="${k}"><div class="qa-top"><span class="qa-no">Q${i+1}</span><span class="qa-badge">${k==="c"?"✓ Sahi":k==="w"?"✗ Galat":"○ Chhoda"}</span></div><h3>${esc(q.q)}</h3>${q.o.map((o,j)=>`<div class="qa-opt${j===q.a?" right":j===a?" wrong":""}"><i>${String.fromCharCode(65+j)}</i><span>${esc(o)}</span>${j===q.a?`<em>${j===a?"Aapka jawab ✓":"Sahi jawab"}</em>`:j===a?"<em>Aapka jawab</em>":""}</div>`).join("")}${q.e?`<div class="qa-why">💡 <b>Samjhiye:</b> ${esc(q.e)}</div>`:""}</article>`}).join("")}`;
+ b.querySelectorAll("[data-rf]").forEach(x=>x.onclick=()=>{b.querySelectorAll("[data-rf]").forEach(y=>y.classList.toggle("on",y===x));b.querySelectorAll(".qa").forEach(v=>v.hidden=x.dataset.rf!=="all"&&v.dataset.k!==x.dataset.rf)});
  const text=`${QZ.title}: ${r.score}/${r.max} (${pc}%), accuracy ${acc}%, correct ${r.c}, wrong ${r.w}, skipped ${r.s}`;
  b.querySelector("#rsShare").onclick=()=>{if(navigator.share)navigator.share({text}).catch(()=>{});else navigator.clipboard?.writeText(text).then(()=>toast("Result copied"))};
  const bad=QZ.qs.map((q,i)=>({q,i})).filter(x=>QZ.ans[x.i]!==x.q.a),cap=Math.max(40,Math.floor(10000/(bad.length||1))-4);
  const wrong=bad.map(({q,i})=>`${i+1}) ${QZ.ans[i]==null?"[skipped]":"[wrong]"} ${q.q} = ${q.o[q.a]}`.slice(0,cap)).join("\n");
- b.querySelector("#rsAI").onclick=e=>{e.stopPropagation();const p=$("#jaayuPanel"),send=$("#jaayuSend");if(p.hidden)$("#jaayuFab").click();if(send.disabled)return;$("#jaayuInput").value="Analyse my test result and tell me what to revise. "+text+(wrong?". Cover EVERY one of these "+bad.length+" wrong or skipped questions by number, one short line each, then what to revise:\n"+wrong:"");send.click()};
+ b.querySelector("#rsAI").onclick=e=>{e.stopPropagation();const p=$("#jaayuPanel"),send=$("#jaayuSend");if(p.hidden)$("#jaayuFab").click();if(send.disabled)return;$("#jaayuInput").value="Analyse my test result and tell me what to revise. "+text+(wrong?". Cover EVERY one of these "+bad.length+" wrong or skipped questions by number. Decorate it: start each with a bold heading like **❌ Q3** (or **⭕ Q3** if skipped), then **✅ Sahi jawab:** in bold, then one line **💡 Tip**, with a blank line between questions. End with a bold **📌 Revise** list:\n"+wrong:"");send.click()};
 }
 $("#quizBody").addEventListener("click",e=>{
  const el=e.target.closest("[data-q]");if(!el||!QZ||el.disabled)return;const a=el.dataset.q;
@@ -1452,6 +1453,7 @@ function renderResourceCards(audience,subject=""){
  return order.filter(t=>rows.some(d=>(d.content_type||"Other")===t)).map(type=>{
   const group=rows.filter(d=>(d.content_type||"Other")===type);
   return `<details class="card" style="padding:0;margin-top:8px"><summary><b>${esc(type==="Syllabus"?"Syllabus":type==="Notification"?"Notifications":type.startsWith("Video ")?"Videos":type)}</b><span class="muted small" style="margin-left:auto">${group.length}</span></summary><div class="stack">${group.map(d=>{
+   if(/^Video/.test(type))return vidCard(d);
    if(d.file_path){const url=publicFileUrl(d);return `<article class="lib-item"><b>${esc(d.title)}</b><p>${esc(d.subject||"General")}${d.chapter?" · "+esc(d.chapter):""}</p><div class="row"><a class="btn soft" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${type==="Video MP4"?"Watch video":"Open"}</a><a class="btn" href="${esc(url)}" download>Download</a></div></article>`}
    if(type==="Video YouTube"){return `<article class="lib-item"><b>${esc(d.title)}</b><p>${esc(d.subject||"General")}${d.chapter?" · "+esc(d.chapter):""}</p><a class="btn primary" href="${esc(d.body)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></article>`}
    if(type==="Notification"){return `<article class="lib-item"><b>${esc(d.title)}</b><p>${esc(d.body||"")}</p></article>`}
@@ -1465,7 +1467,8 @@ const SECS=[["syllabus","📖","Syllabus"],["pdf","📚","Study Material"],["not
 const secOf=d=>{const t=d.content_type||"";return t==="Notification"?"":/Online Test|Daily Practice/.test(t)?"tests":/^Video/.test(t)?"video":t==="Notes"?"notes":t==="Syllabus"?"syllabus":"pdf"};
 const norm=x=>subjKey(x);
 const box=(attr,v,icon,label,note)=>`<button class="app-tile" data-${attr}="${esc(v)}"><span class="tile-icon">${icon}</span><span>${esc(label)}</span><small>${esc(note)}</small></button>`;
-function docCard(d){const head=`<b>${esc(d.title)}</b><p>${esc(d.subject||"General")}${d.chapter?" · "+esc(d.chapter):""}</p>`;let act="";
+function docCard(d){if(/^Video/.test(d.content_type||""))return vidCard(d);
+ const head=`<b>${esc(d.title)}</b><p>${esc(d.subject||"General")}${d.chapter?" · "+esc(d.chapter):""}</p>`;let act="";
  if(d.file_path){const u=esc(publicFileUrl(d));act=`<div class="row"><a class="btn primary" href="${u}" target="_blank" rel="noopener noreferrer">${secOf(d)==="video"?"Watch":"Open"}</a><a class="btn soft" href="${u}" download>Download</a></div>`}
  else if(d.content_type==="Video YouTube")act=`<a class="btn primary" href="${esc(d.body)}" target="_blank" rel="noopener noreferrer">Watch</a>`;
  else act=`<details><summary class="btn soft">Read</summary><p style="white-space:pre-wrap">${esc(d.body||"")}</p></details>`;
@@ -1540,6 +1543,7 @@ const hubLang=d=>{const s=(d.title||"")+" "+(d.chapter||""),hi=/hindi|हिन�
 const hubUrl=d=>{try{return publicFileUrl(d)}catch(e){return"#"}};
 const MTYPES={all:["All",()=>true],pdf:["PDFs",d=>d.file_path&&!isVid(d)],notes:["Notes",d=>!d.file_path&&!isVid(d)],qp:["Question Papers",d=>["Question Paper","Sample Paper","Question Bank","Mock Test"].includes(d.content_type)],vid:["Videos",isVid]};
 function hubItem(d){
+ if(isVid(d)){const ok=!(HUB_PAID.includes(d.audience)&&!isAdm());if(ok)return`<div>${vidCard(d)}<button class="btn" data-hub="done" data-id="${esc(String(d.id))}" style="margin-top:6px">${hubProg().done[d.id]?"✓ Completed":"Mark done"}</button></div>`}
  const t=d.content_type||"Other",lang=hubLang(d),done=!!hubProg().done[d.id],paid=HUB_PAID.includes(d.audience)&&!isAdm();let act;
  if(paid)act=`<div class="card stack" style="border:1px solid var(--gold);background:var(--goldsoft);width:100%"><b>🔒 Paid video</b><p class="small muted">Scan the PhonePe QR code. Access is enabled after payment verification.</p><img src="./assets/phonepe-qr.jng" alt="PhonePe payment QR code" style="display:block;width:min(100%,190px);aspect-ratio:1;object-fit:contain;margin:6px auto;border-radius:12px;background:#fff;padding:7px" onerror="this.style.display='none'"><small class="muted">QR image: assets/phonepe-qr.png</small></div>`;
  else if(d.file_path&&!isVid(d))act=`<a class="btn soft" href="${esc(hubUrl(d))}" target="_blank" rel="noopener noreferrer">Open PDF</a>`;
@@ -1587,6 +1591,7 @@ ${histHtml()}`}
 function renderLearn(){
  const bar=$("#hubBar"),b=$("#learnBody");if(!bar||!b)return;
  bar.hidden=true;
+ $("#s-learning>.page-h").hidden=H.t==="practice"||H.t==="myl";
  if(H.t==="practice"||H.t==="myl")renderHub(b);else renderLearnClassic();
  if(H.t==="myl")b.insertAdjacentHTML("afterbegin",'<h2 style="margin:0 0 12px">My Progress</h2>');
 }
@@ -2265,7 +2270,8 @@ function renderNotifications(){
 function renderUploadedVideos(){
  const box=$("#adminVideoList");if(!box)return;
  const rows=studyDocsCache.filter(d=>(d.content_type||"").startsWith("Video "));
- box.innerHTML=rows.length?`<div class="sec-h"><div><h2>Videos</h2><p>Latest learning videos</p></div></div>`+rows.map(d=>`<article class="card vcard"><div class="vinfo"><b>${esc(d.title)}</b><p class="muted small">${esc(d.audience)} · ${esc(d.subject||"General")}</p>${d.content_type==="Video YouTube"?`<a class="btn primary" href="${esc(d.body)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>`:`<video controls playsinline preload="metadata" style="width:100%;max-height:260px;border-radius:12px;margin-top:8px" src="${esc(publicFileUrl(d))}"></video>`}</div></article>`).join(""):'';
+ box.innerHTML=rows.length?`<div class="sec-h"><div><h2>Videos</h2><p>Latest learning videos</p></div></div>`+rows.map(vidCard).join(""):'';
+ const soon=$("#vList .empty");if(soon)soon.hidden=rows.length>0;
 }
 const LAST_SYSTEM_NOTIFICATION_KEY="jd-last-system-notification-v1";
 async function maybeShowSystemNotification(){
@@ -2277,7 +2283,7 @@ async function maybeShowSystemNotification(){
  if(previous===String(latest.id))return;
  try{
   const reg=await navigator.serviceWorker?.ready;
-  if(reg&&reg.showNotification)await reg.showNotification(latest.title||"New announcement",{body:String(latest.body||"New study content has been published."),icon:"./assets/icon-192.png",badge:"./assets/icon-192.png",tag:"jd-announcement-"+latest.id,data:{url:"/#updates"}});
+  if(reg&&reg.showNotification)await reg.showNotification(latest.title||"New announcement",{body:String(latest.body||"New study content has been published."),icon:"./assets/icon-192.png",badge:"data:image/png;base64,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",tag:"jd-announcement-"+latest.id,data:{url:"/#updates"}});
   else new Notification(latest.title||"New announcement",{body:String(latest.body||"New study content has been published.")});
   localStorage.setItem(LAST_SYSTEM_NOTIFICATION_KEY,String(latest.id));
  }catch(e){console.warn("System notification could not be shown:",e)}
@@ -2387,10 +2393,12 @@ $("#videoPublishForm").addEventListener("submit",async e=>{
  try{
   let row={title,audience,subject,chapter,created_by:authUser.id};
   if(url){row.content_type="Video YouTube";row.body=url}
+  if(url&&$("#videoThumb").files[0])row.body=url+"\n"+await makeThumb($("#videoThumb").files[0]);
   else{
    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=`${Date.now()}-${crypto.randomUUID()}-${safe}`;
    const up=await authClient.storage.from(MEDIA_BUCKET).upload(path,file,{contentType:"video/mp4",upsert:false});if(up.error)throw up.error;
    row.content_type="Video MP4";row.file_path=path;
+   row.body=await makeThumb($("#videoThumb").files[0],file);
   }
   const {error}=await authClient.from("study_documents").insert(row);if(error)throw error;
   await announce("video",title,audience,subject);e.target.reset();$("#videoSubject").value="General";adminStatus("videoStatus","Video published successfully.");await loadStudyDocs();await loadStudentStudyDocs();
@@ -2948,8 +2956,8 @@ let saved='Default';try{saved=localStorage.getItem('jd-colour')||saved}catch(e){
 <script>
 (()=>{const q=x=>document.querySelector(x),h=v=>esc(v==null?'':v),pg=document.createElement('div');pg.className='jpg';pg.hidden=true;document.body.append(pg);
 const back=`<div class="backrow"><button type="button" class="ib back-icon" data-jx aria-label="Go back">${ic('back')}</button></div>`;
-const open=(icon,title,html)=>{pg.innerHTML=back+`<div class="xhero"><span>${icon}</span><h2>${title}</h2></div>`+html;pg.hidden=false;pg.scrollTop=0};
-pg.addEventListener('click',e=>{if(e.target.closest('[data-jx]'))pg.hidden=true});addEventListener('hashchange',()=>pg.hidden=true);
+let up=null;const open=(icon,title,html,onBack)=>{up=onBack||null;pg.innerHTML=back+`<div class="xhero"><span>${icon}</span><h2>${title}</h2></div>`+html;pg.hidden=false;pg.scrollTop=0};
+pg.addEventListener('click',e=>{if(e.target.closest('[data-jx]')){if(up)up();else pg.hidden=true}});addEventListener('hashchange',()=>pg.hidden=true);
 const need=r=>{if(r.error)throw r.error;return r.data},say=e=>toast('Could not save: '+(e.message||e));
 const shut=()=>closeDrawer();
 const local=()=>{try{return JSON.parse(localStorage.getItem('jd-me'))||{}}catch(e){return{}}};
@@ -3021,16 +3029,41 @@ const backMod=()=>{if(history.state&&history.state.jdAdmin)history.back();else s
 if(mods.length){mods[0].before(tiles);mods.forEach(m=>{m.classList.add('jhide');const b=document.createElement('button');b.type='button';b.className='app-tile';b.innerHTML=`<span class="tile-icon">${h(m.querySelector('.admin-module-icon')?.textContent||'📁')}</span><span>${h(m.querySelector('h3')?.textContent)}</span>`;
  const x=document.createElement('div');x.className='backrow';x.innerHTML=`<button type="button" class="ib back-icon" aria-label="Go back">${ic('back')}</button>`;x.firstChild.onclick=backMod;m.prepend(x);
  b.onclick=()=>{openMod=m;m.classList.remove('jhide');m.classList.add('jopen');screen.classList.add('jfocus');document.body.classList.add('jadmin-open');history.pushState({jdAdmin:1},'',location.href);window.scrollTo(0,0);if(m.querySelector('#adminDocList'))loadStudyDocs()};tiles.append(b)});
- addEventListener('popstate',shutMod);addEventListener('hashchange',shutMod);
+ addEventListener('popstate',()=>{if(history.state&&history.state.jdAdmin)return;/* closed a video */
+  if(!pg.hidden&&up){history.pushState({jdAdmin:1},'',location.href);up()}else shutMod()});addEventListener('hashchange',shutMod);
  const u=document.createElement('button');u.type='button';u.className='app-tile';u.innerHTML='<span class="tile-icon">👥</span><span>Users & Feedback</span>';tiles.append(u);
  u.onclick=async()=>{if(!isStudyAdmin())return;open('👥','Users & Feedback','<div id="uf">Loading…</div>');try{const p=need(await authClient.from('jd_profiles').select('*').order('updated_at',{ascending:false})),f=need(await authClient.from('jd_feedback').select('*').order('created_at',{ascending:false}));
   q('#uf').innerHTML=`<h3>Users (${p.length})</h3>`+p.map(x=>`<div class="xcard">${x.photo?`<img class="jav" src="${h(x.photo)}" alt="">`:''}<b>${h(x.name)}</b><br>Father: ${h(x.father)}<br>Place: ${h(x.place)}<br>${h(x.email)}<br>${h(x.mobile)}</div>`).join('')+`<h3>Feedback (${f.length})</h3>`+f.map(x=>`<div class="xcard"><b>${h(x.name)}</b> ${'★'.repeat(x.rating)}<br>${h(x.message)}<br><small>${new Date(x.created_at).toLocaleDateString('en-IN')}</small></div>`).join('')}catch(e){q('#uf').textContent='Could not load: '+e.message}}}
 /* published content: by class or exam, with date and edit */
-window.jdGroup=data=>{const list=q('#adminDocList'),items=[...list.children],groups={};items.forEach((el,i)=>{const d=data[i];if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Edit';b.onclick=()=>edit(d);const s=document.createElement('small');s.textContent=new Date(d.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});el.append(s,b);(groups[d.audience]=groups[d.audience]||[]).push(el)});
- list.replaceChildren(...Object.keys(groups).sort().map(k=>{const g=document.createElement('details');g.className='xcard';g.innerHTML=`<summary><b>${h(k)}</b> (${groups[k].length})</summary>`;g.append(...groups[k]);return g}))};
+let pub=[],view=null;
+const when=d=>new Date(d.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const row=(attr,val,title,sub)=>`<button type="button" class="jbox" ${attr}="${h(val)}"><span><b>${title}</b><small>${sub}</small></span><i>›</i></button>`;
+const groupsOf=()=>pub.reduce((g,d)=>((g[d.audience]=g[d.audience]||[]).push(d),g),{});
+window.jdGroup=data=>{pub=data;const g=groupsOf();q('#adminDocList').innerHTML=Object.keys(g).sort().map(k=>row('data-pg',k,h(k),g[k].length+' items')).join('')};
+q('#adminDocList').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)showGroup(b.dataset.pg)});
+const hide=()=>{pg.hidden=true;view=null};
+function showGroup(aud){const items=groupsOf()[aud]||[];if(!items.length)return hide();view={aud};
+ open('🗂️',h(aud),items.map(d=>row('data-pi',d.id,h(d.title),h(d.content_type||'Notes')+' · '+h(d.subject||'General')+' · '+when(d))).join(''),hide);
+ pg.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>showItem(b.dataset.pi))}
+function showItem(id){const d=pub.find(x=>String(x.id)===String(id));if(!d)return view?showGroup(view.aud):hide();view={aud:d.audience,id};
+ const t=d.content_type||'Notes';let body;
+ if(/^Video/.test(t))body=vidCard(d);
+ else if(/Online Test|Daily Practice/.test(t)){try{const j=JSON.parse(d.body);body=`<p><b>${(j.questions||[]).length}</b> questions · ${j.duration||60} minutes</p>`+(j.questions||[]).map((x,i)=>`<p><b>${i+1}. ${h(x.question)}</b><br>${(x.options||[]).map((o,k)=>'ABCD'[k]+') '+h(o)).join('<br>')}</p>`).join('')}catch(e){body='<p>Question data could not be read</p>'}}
+ else body=(d.file_path?`<a class="btn primary" href="${h(publicFileUrl(d))}" target="_blank" rel="noopener noreferrer">📄 Open file</a>`:'')+(d.body?`<p style="white-space:pre-wrap">${h(d.body)}</p>`:'');
+ open('📌',h(d.title),`<div class="xcard"><small class="muted">${h(d.audience)} · ${h(d.subject||'General')} · ${h(t)} · ${when(d)}</small>${body}</div><div class="jrow"><button type="button" class="btn primary" id="ie">✏️ Edit</button><button type="button" class="btn jdanger" id="idl">🗑 Delete</button></div>`,()=>showGroup(d.audience));
+ q('#ie').onclick=()=>edit(d);
+ q('#idl').onclick=async()=>{if(!confirm('Delete this published content?'))return;const btn=q('#idl');btn.disabled=true;
+  try{if(d.file_path){const bucket=t.startsWith('Video MP4')?MEDIA_BUCKET:STUDY_BUCKET;const r=await authClient.storage.from(bucket).remove([d.file_path]);if(r.error)throw r.error}
+   need(await authClient.from('study_documents').delete().eq('id',d.id));toast('Content deleted');pub=pub.filter(x=>x!==d);showGroup(d.audience);await loadStudyDocs();loadStudentStudyDocs()}catch(e){btn.disabled=false;toast('Delete failed: '+(e.message||e))}}}
 function edit(d){const aud=[...(q('#notesPublishForm select[id$="Audience"]')?.options||[])].map(o=>o.value);if(!aud.includes(d.audience))aud.unshift(d.audience);
- open('✏️','Edit Content',`<div class="xcard"><label>Title<input class="field" id="et" value="${h(d.title)}"></label><label>Class or exam<select class="field" id="ea">${aud.map(a=>`<option${a===d.audience?' selected':''}>${h(a)}</option>`).join('')}</select></label><label>Subject<input class="field" id="es" value="${h(d.subject)}"></label><label>Content<textarea class="field" id="eb" rows="8">${h(d.body)}</textarea></label><button class="btn primary" id="ev">Save changes</button></div>`);
- q('#ev').onclick=async()=>{const row={title:q('#et').value.trim(),audience:q('#ea').value,subject:q('#es').value.trim(),body:q('#eb').value};try{if(/Online Test|Daily Practice/.test(d.content_type))JSON.parse(row.body);const r=need(await authClient.from('study_documents').update(row).eq('id',d.id).select('id'));if(!r.length)throw new Error('no permission, run the SQL file');pg.hidden=true;toast('Updated');loadStudyDocs();loadStudentStudyDocs()}catch(e){say(e)}}}
+ const t=d.content_type||'',vid=/^Video/.test(t),link=t==='Video YouTube'?vidBody(d)[0]:'';
+ open('✏️','Edit Content',`<div class="xcard"><label>Title<input class="field" id="et" value="${h(d.title)}"></label><label>Class or exam<select class="field" id="ea">${aud.map(a=>`<option${a===d.audience?' selected':''}>${h(a)}</option>`).join('')}</select></label><label>Subject<input class="field" id="es" value="${h(d.subject)}"></label>${vid?(link?`<label>YouTube link<input class="field" id="el" type="url" value="${h(link)}"></label>`:'')+'<label>Nayi thumbnail photo (optional)<input class="field" id="eth" type="file" accept="image/*"></label>':`<label>Content<textarea class="field" id="eb" rows="8">${h(d.body)}</textarea></label>`}<button class="btn primary" id="ev">Save changes</button></div>`,()=>showItem(d.id));
+ q('#ev').onclick=async()=>{const row={title:q('#et').value.trim(),audience:q('#ea').value,subject:q('#es').value.trim()};try{
+   if(vid){const file=q('#eth').files[0],thumb=file?await makeThumb(file):vidBody(d)[1];if(t==='Video YouTube'){const u=q('#el').value.trim();if(!ytId(u))throw new Error('valid YouTube link daaliye');row.body=thumb?u+'\n'+thumb:u}else row.body=thumb}
+   else{row.body=q('#eb').value;if(/Online Test|Daily Practice/.test(t))JSON.parse(row.body)}
+   const r=need(await authClient.from('study_documents').update(row).eq('id',d.id).select('id'));if(!r.length)throw new Error('no permission, run the SQL file');Object.assign(d,row);toast('Updated');showItem(d.id);await loadStudyDocs();loadStudentStudyDocs()}catch(e){say(e)}}}
+/* phone back button: one step up inside these pages */
+
 /* notifications: heading first, details on tap */
 document.addEventListener('click',e=>{const n=e.target.closest('[data-note]');if(!n)return;const d=studyDocsCache.find(x=>String(x.id)===n.dataset.note);if(d)open('🔔',h(d.title),`<div class="xcard" style="white-space:pre-wrap">${h(d.body)}</div><small>${new Date(d.created_at).toLocaleDateString('en-IN')}</small>`)})})();
 </script>
@@ -3044,6 +3077,54 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-note]');if
 #jaayuPanel .jaayu-compose{border-top:2px solid #7a4fd044}
 </style>
 <style>#jaayuFull{display:none!important}</style>
+<style>
+.vbx{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--sh);margin:0 0 10px;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.vbx-th{position:relative;flex:0 0 40%;max-width:220px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1b1650,#4a2a9a)}
+.vbx-th img,.vbx-th video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.vbx-tx{flex:1;min-width:0}.vbx-tx b{display:block;font-size:14px;line-height:1.4}.vbx-tx small{display:block;color:var(--muted);margin-top:4px}
+.vbx-go{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand,#fff);font-size:16px}
+#refreshStudyDocs{flex:none;white-space:nowrap}
+.vpl{position:fixed;inset:0;z-index:12000;background:#000;color:#fff;display:flex;flex-direction:column;padding:14px;gap:12px}
+.vpl>button{align-self:flex-start;background:#222;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-size:15px}
+.vpl-box{margin:auto 0;width:100%}.vpl iframe,.vpl video{width:100%;aspect-ratio:16/9;max-height:75vh;border:0;background:#000}.vpl a{color:#8fd8ff}
+.jbox{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:15px;margin-top:10px;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;background:var(--surface);color:var(--ink)}
+.jbox b{display:block}.jbox small{color:var(--muted)}.jbox i{font-style:normal;font-size:26px;color:var(--brand)}
+.qa-head h2{margin:18px 0 10px}.qa-filter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qa-f{--c:var(--brand);border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-weight:700;font-size:12px;padding:8px 2px}.qa-f b{display:block;font-size:20px;color:var(--c)}.qa-f.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}.qa-f-w{--c:var(--bad)}.qa-f-s{--c:var(--gold)}.qa-f-c{--c:var(--ok)}
+.qa{--c:var(--ok);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;background:var(--surface);padding:14px;margin-top:14px;box-shadow:0 8px 22px #0002}.qa[hidden]{display:none}.qa-w{--c:var(--bad)}.qa-s{--c:var(--gold)}
+.qa-top{display:flex;justify-content:space-between;align-items:center}.qa-no{font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;background:var(--surface2)}.qa-badge{font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.qa h3{font-size:17px;font-weight:800;line-height:1.5;margin:12px 0}
+.qa-opt{display:flex;align-items:center;gap:10px;padding:10px;margin-top:7px;border:2px solid var(--line);border-radius:14px;font-weight:600}.qa-opt i{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-style:normal;font-weight:800;font-size:13px}.qa-opt span{flex:1;min-width:0}.qa-opt em{font-style:normal;font-size:11px;font-weight:800;text-align:right}
+.qa-opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}.qa-opt.right i{background:var(--ok);color:#fff}.qa-opt.right em{color:var(--ok)}
+.qa-opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--surface))}.qa-opt.wrong i{background:var(--bad);color:#fff}.qa-opt.wrong em{color:var(--bad)}
+.qa-why{margin-top:12px;padding:12px;border-radius:14px;background:var(--goldsoft);line-height:1.6;font-size:14px}
+</style>
+<script>
+/* video boxes, thumbnails and in-app player */
+const ytId=u=>(String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/)||[])[1]||'';
+/* body holds: YouTube link [+ newline + custom thumbnail], or an MP4 thumbnail */
+const vidBody=d=>{const p=String(d.body||'').split('\n');return d.content_type==='Video YouTube'?[p[0].trim(),p[1]||'']:['',/^data:image\//.test(p[0])?p[0]:'']};
+function vidCard(d){const [link,own]=vidBody(d),id=ytId(link),paid=HUB_PAID.includes(d.audience)&&!isAdm();
+ const src=own||(id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:'');
+ const th=src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.hidden=true">`:d.file_path?`<video preload="metadata" muted playsinline src="${esc(hubUrl(d))}#t=1"></video>`:'';
+ return`<button type="button" class="vbx" data-play="${esc(String(d.id))}"><span class="vbx-th">${th}</span><span class="vbx-tx"><b>${esc(d.title)}</b><small>${esc(d.subject||'General')}${d.chapter?' · '+esc(d.chapter):''}${paid?' · 🔒 Paid':''}</small></span><span class="vbx-go">${paid?'🔒':'▶'}</span></button>`}
+function makeThumb(img,video){return new Promise(done=>{const url=URL.createObjectURL(img||video),el=img?new Image():document.createElement('video');let over=false;
+ const end=v=>{if(over)return;over=true;URL.revokeObjectURL(url);done(v)};
+ const snap=()=>{try{const W=el.videoWidth||el.width,H=el.videoHeight||el.height,c=document.createElement('canvas'),k=Math.max(320/W,180/H);c.width=320;c.height=180;c.getContext('2d').drawImage(el,(320-W*k)/2,(180-H*k)/2,W*k,H*k);end(c.toDataURL('image/jpeg',.7))}catch(e){end('')}};
+ el.onerror=()=>end('');setTimeout(()=>end(''),10000);
+ if(img)el.onload=snap;else{el.muted=true;el.preload='auto';el.onloadeddata=()=>{el.currentTime=Math.min(2,(el.duration||4)/4)};el.onseeked=snap}
+ el.src=url})}
+(()=>{let box=null;
+const close=()=>{if(box){box.remove();box=null}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const d=studyDocsCache.find(x=>String(x.id)===b.dataset.play)||null;
+ const go=d=>{if(!d)return toast('Video nahi mila, Refresh karein');if(HUB_PAID.includes(d.audience)&&!isAdm())return toast('Ye paid video hai. Payment verify hone ke baad chalega.');
+  const [link]=vidBody(d),id=ytId(link);close();box=document.createElement('div');box.className='vpl';
+  box.innerHTML=`<button type="button">← Back</button><div class="vpl-box">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(d.title)}"></iframe>`:`<video controls autoplay playsinline src="${esc(hubUrl(d))}"></video>`}<h3>${esc(d.title)}</h3>${id?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">YouTube me kholein</a>`:''}</div>`;
+  document.body.append(box);history.pushState({...history.state,jdVideo:1},'',location.href);box.firstChild.onclick=()=>history.back()};
+ if(d)go(d);else authClient.from('study_documents').select('*').eq('id',b.dataset.play).maybeSingle().then(r=>go(r.data))});
+addEventListener('popstate',close);addEventListener('hashchange',close)})();
+</script>
+
 <style>
 #s-admin.jfocus>.page-h,#s-admin.jfocus .admin-upload-grid>.app-tiles,body.jadmin-open #backBtn{display:none!important}
 #s-admin .admin-upload-grid>.app-tiles{grid-column:1/-1}
